@@ -39,6 +39,7 @@ import (
 	_ "github.com/ForceCLI/force-md/metadata/flexipages"
 	_ "github.com/ForceCLI/force-md/metadata/flow"
 	_ "github.com/ForceCLI/force-md/metadata/flowDefinitions"
+	_ "github.com/ForceCLI/force-md/metadata/flowTest"
 	_ "github.com/ForceCLI/force-md/metadata/globalValueSetTranslations"
 	_ "github.com/ForceCLI/force-md/metadata/globalvalueset"
 	_ "github.com/ForceCLI/force-md/metadata/groups"
