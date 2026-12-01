@@ -367,12 +367,20 @@ type RecordCreate struct {
 		} `xml:"isGoTo"`
 		TargetReference ElementName `xml:"targetReference"`
 	} `xml:"connector"`
-	FaultConnector *struct {
+	DoesUpsert          *BooleanText `xml:"doesUpsert"`
+	DoesUpsertAllOrNone *BooleanText `xml:"doesUpsertAllOrNone"`
+	FaultConnector      *struct {
 		IsGoTo *struct {
 			Text string `xml:",chardata"`
 		} `xml:"isGoTo"`
 		TargetReference ElementName `xml:"targetReference"`
 	} `xml:"faultConnector"`
+	FilterLogic *string `xml:"filterLogic"`
+	Filters     []struct {
+		Field    string `xml:"field"`
+		Operator string `xml:"operator"`
+		Value    *Value `xml:"value"`
+	} `xml:"filters"`
 	InputReference *struct {
 		Text string `xml:",chardata"`
 	} `xml:"inputReference"`
@@ -386,9 +394,40 @@ type RecordCreate struct {
 	Object *struct {
 		Text string `xml:",chardata"`
 	} `xml:"object"`
+	OperationMultMatchingRecords *struct {
+		Text string `xml:",chardata"`
+	} `xml:"operationMultMatchingRecords"`
+	OperationOneMatchingRecord *struct {
+		Text string `xml:",chardata"`
+	} `xml:"operationOneMatchingRecord"`
+	OperationZeroMatchingRecords *struct {
+		Text string `xml:",chardata"`
+	} `xml:"operationZeroMatchingRecords"`
 	StoreOutputAutomatically *struct {
 		Text string `xml:",chardata"`
 	} `xml:"storeOutputAutomatically"`
+	UpsertExternalIdField *struct {
+		Text string `xml:",chardata"`
+	} `xml:"upsertExternalIdField"`
+	UpsertStandardIdField *struct {
+		Text string `xml:",chardata"`
+	} `xml:"upsertStandardIdField"`
+}
+
+// End is an explicit end of a path. Flow Builder writes one for each path
+// that ends, and connectors name it like any other element.
+type End struct {
+	Description *TextLiteral `xml:"description"`
+	Name        ElementName  `xml:"name"`
+	Label       *struct {
+		Text string `xml:",chardata"`
+	} `xml:"label"`
+	LocationX struct {
+		Text string `xml:",chardata"`
+	} `xml:"locationX"`
+	LocationY struct {
+		Text string `xml:",chardata"`
+	} `xml:"locationY"`
 }
 
 type RecordDelete struct {
@@ -1078,6 +1117,7 @@ type Flow struct {
 			Text string `xml:",chardata"`
 		} `xml:"valueField"`
 	} `xml:"dynamicChoiceSets"`
+	Ends         []End `xml:"ends"`
 	Environments *struct {
 		Text string `xml:",chardata"`
 	} `xml:"environments"`

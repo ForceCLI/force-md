@@ -431,3 +431,71 @@ func TestScreenFieldDescriptionVisibilityAndTemplateRoundTrip(t *testing.T) {
 </Flow>
 `)
 }
+
+// End elements, which flows saved at API 68.0 write for each path that ends,
+// are kept, and so are the duplicate check fields of a Create Records element.
+func TestEndsAndCreateRecordsMatchingRoundTrip(t *testing.T) {
+	assertFlowRoundTrip(t, `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <label>Follow-up</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Task</name>
+        <label>Create Task</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Subject</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Call</stringValue>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>Subject</field>
+            <value>
+                <stringValue>Call</stringValue>
+            </value>
+        </inputAssignments>
+        <object>Task</object>
+        <operationMultMatchingRecords>None</operationMultMatchingRecords>
+        <operationOneMatchingRecord>None</operationOneMatchingRecord>
+        <operationZeroMatchingRecords>AddRecord</operationZeroMatchingRecords>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+</Flow>
+`)
+}
+
+// The upsert settings of a Create Records element are kept.
+func TestCreateRecordsUpsertRoundTrip(t *testing.T) {
+	assertFlowRoundTrip(t, `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Upsert</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Upsert_Accounts</name>
+        <label>Upsert Accounts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <doesUpsert>true</doesUpsert>
+        <doesUpsertAllOrNone>false</doesUpsertAllOrNone>
+        <inputReference>accounts</inputReference>
+        <object>Account</object>
+        <upsertExternalIdField>External_Id__c</upsertExternalIdField>
+    </recordCreates>
+</Flow>
+`)
+}
