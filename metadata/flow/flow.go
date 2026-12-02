@@ -912,6 +912,14 @@ type ActionCall struct {
 		} `xml:"isGoTo"`
 		TargetReference ElementName `xml:"targetReference"`
 	} `xml:"connector"`
+	DataTypeMappings []struct {
+		TypeName struct {
+			Text string `xml:",chardata"`
+		} `xml:"typeName"`
+		TypeValue struct {
+			Text string `xml:",chardata"`
+		} `xml:"typeValue"`
+	} `xml:"dataTypeMappings"`
 	FaultConnector *struct {
 		IsGoTo *struct {
 			Text string `xml:",chardata"`

@@ -499,3 +499,43 @@ func TestCreateRecordsUpsertRoundTrip(t *testing.T) {
 </Flow>
 `)
 }
+
+// The data type mappings of an action call, which give a generic SObject
+// input or output of an invocable action its object type, are kept in their
+// place between the connector and the transaction model.
+func TestActionCallDataTypeMappingsRoundTrip(t *testing.T) {
+	assertFlowRoundTrip(t, `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Get_Contacts</name>
+        <label>Get Contacts</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>GenericQueryAction</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Each_Contact</targetReference>
+        </connector>
+        <dataTypeMappings>
+            <typeName>U__record</typeName>
+            <typeValue>Contact</typeValue>
+        </dataTypeMappings>
+        <dataTypeMappings>
+            <typeName>U__records</typeName>
+            <typeValue>Contact</typeValue>
+        </dataTypeMappings>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>query</name>
+            <value>
+                <elementReference>contactQuery</elementReference>
+            </value>
+        </inputParameters>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>68.0</apiVersion>
+    <label>Typed Outputs</label>
+    <processType>AutoLaunchedFlow</processType>
+</Flow>
+`)
+}
