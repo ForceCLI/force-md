@@ -231,9 +231,9 @@ type SortOption struct {
 	} `xml:"sortOrder"`
 }
 
-// CustomError is a Custom Error element. It ends the path it sits on and
-// blocks the save, reporting each of its messages against either the record or
-// a named field.
+// CustomError is a Custom Error element. It blocks the save, reporting each of
+// its messages against either the record or a named field. Connector names the
+// element that follows it, when one does.
 type CustomError struct {
 	Description *TextLiteral `xml:"description"`
 	Name        struct {
@@ -248,6 +248,12 @@ type CustomError struct {
 	LocationY struct {
 		Text string `xml:",chardata"`
 	} `xml:"locationY"`
+	Connector *struct {
+		IsGoTo *struct {
+			Text string `xml:",chardata"`
+		} `xml:"isGoTo"`
+		TargetReference ElementName `xml:"targetReference"`
+	} `xml:"connector"`
 	CustomErrorMessages []CustomErrorMessage `xml:"customErrorMessages"`
 }
 

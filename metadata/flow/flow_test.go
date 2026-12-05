@@ -37,6 +37,9 @@ const customErrorFlow = `<?xml version="1.0" encoding="UTF-8"?>
         <label>Field Error</label>
         <locationX>200</locationX>
         <locationY>300</locationY>
+        <connector>
+            <targetReference>Mark_Pending</targetReference>
+        </connector>
         <customErrorMessages>
             <errorMessage>Pick a rating.</errorMessage>
             <fieldSelection>Rating</fieldSelection>
@@ -80,6 +83,9 @@ func TestCustomErrors(t *testing.T) {
 	if recordError.CustomErrorMessages[0].IsFieldError.ToBool() {
 		t.Error("IsFieldError = true, want false")
 	}
+	if recordError.Connector != nil {
+		t.Errorf("Connector = %v, want nil for an element with no connector", recordError.Connector)
+	}
 	if recordError.CustomErrorMessages[0].FieldSelection != nil {
 		t.Errorf("FieldSelection = %v, want nil for a record-level message", recordError.CustomErrorMessages[0].FieldSelection)
 	}
@@ -92,6 +98,12 @@ func TestCustomErrors(t *testing.T) {
 	}
 	if fieldError.Description != nil {
 		t.Errorf("Description = %v, want nil", fieldError.Description)
+	}
+	if fieldError.Connector == nil {
+		t.Fatal("Connector = nil, want Mark_Pending")
+	}
+	if got := fieldError.Connector.TargetReference; got != "Mark_Pending" {
+		t.Errorf("Connector.TargetReference = %q, want Mark_Pending", got)
 	}
 	for i, want := range []struct {
 		message string
