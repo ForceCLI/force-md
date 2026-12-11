@@ -1874,3 +1874,90 @@ func TestCopyObjectHierarchyRelationshipToSourceFormat(t *testing.T) {
 		t.Errorf("copied %s differs from source:\n%s", path, got)
 	}
 }
+
+func TestCopyDecisionMetadataToSourceFormat(t *testing.T) {
+	files := map[string]string{
+		filepath.Join("decisionMatrixDefinition", "Shipping_Rate.decisionMatrixDefinition"): `<?xml version="1.0" encoding="UTF-8"?>
+<DecisionMatrixDefinition xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>Shipping Rate</label>
+    <processType>Bre</processType>
+    <type>Standard</type>
+    <versions>
+        <fullName>Shipping_Rate_V1</fullName>
+        <columns>
+            <columnType>Input</columnType>
+            <dataType>Text</dataType>
+            <displaySequence>1</displaySequence>
+            <isWildcardColumn>false</isWildcardColumn>
+            <name>Region</name>
+        </columns>
+        <decisionMatrixDefinition>Shipping_Rate</decisionMatrixDefinition>
+        <label>Shipping Rate V1</label>
+        <rank>1</rank>
+        <startDate>2026-10-29T00:00:00.000Z</startDate>
+        <status>Active</status>
+        <versionNumber>1</versionNumber>
+    </versions>
+</DecisionMatrixDefinition>
+`,
+		filepath.Join("decisionTables", "Region_Owner.decisionTable"): `<?xml version="1.0" encoding="UTF-8"?>
+<DecisionTable xmlns="http://soap.sforce.com/2006/04/metadata">
+    <collectOperator>None</collectOperator>
+    <conditionCriteria>1</conditionCriteria>
+    <conditionType>All</conditionType>
+    <dataSourceType>SingleSobject</dataSourceType>
+    <decisionTableParameters>
+        <dataType>String</dataType>
+        <fieldName>Region</fieldName>
+        <fieldPath>Region</fieldPath>
+        <isGroupByField>false</isGroupByField>
+        <isRequired>true</isRequired>
+        <operator>Equals</operator>
+        <sequence>1</sequence>
+        <usage>INPUT</usage>
+    </decisionTableParameters>
+    <doesConsiderNullValue>false</doesConsiderNullValue>
+    <executionType>Hbase</executionType>
+    <filterResultBy>OutputOrder</filterResultBy>
+    <setupName>Region Owner</setupName>
+    <sourceObject>Account</sourceObject>
+    <status>Active</status>
+    <type>MediumVolume</type>
+    <usageType>Bre</usageType>
+</DecisionTable>
+`,
+		filepath.Join("decisionTableDatasetLinks", "Region_Owner_Default.decisionTableDatasetLink"): `<?xml version="1.0" encoding="UTF-8"?>
+<DecisionTableDatasetLink xmlns="http://soap.sforce.com/2006/04/metadata">
+    <decisionTableName>Region_Owner</decisionTableName>
+    <isDefault>true</isDefault>
+    <setupName>Default Payload</setupName>
+    <sourceObject>Account</sourceObject>
+</DecisionTableDatasetLink>
+`,
+	}
+	tempDir := t.TempDir()
+	sourceDir := filepath.Join(tempDir, "src")
+	targetDir := filepath.Join(tempDir, "sfdx")
+	for name, content := range files {
+		path := filepath.Join(sourceDir, name)
+		if err := os.MkdirAll(filepath.Dir(path), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := CopyMetadata(sourceDir, targetDir, "source", ""); err != nil {
+		t.Fatal(err)
+	}
+	for name, content := range files {
+		got, err := os.ReadFile(filepath.Join(targetDir, name+"-meta.xml"))
+		if err != nil {
+			t.Errorf("%s was not copied: %v", name, err)
+			continue
+		}
+		if string(got) != content {
+			t.Errorf("copied %s differs from the source:\n%s", name, got)
+		}
+	}
+}
