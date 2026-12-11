@@ -37,7 +37,8 @@ type SharingSet struct {
 	Name struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	Profiles struct {
+	// Profiles holds one entry for each profile the sharing set applies to.
+	Profiles []struct {
 		Text string `xml:",chardata"`
 	} `xml:"profiles"`
 }
