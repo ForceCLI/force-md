@@ -1065,3 +1065,28 @@ func TestCollectionElementsValue(t *testing.T) {
 		t.Errorf("second element = %+v", value.CollectionElements[1])
 	}
 }
+
+func TestApexValue(t *testing.T) {
+	f := openFlow(t, `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Sms</name>
+        <actionName>sendConversationMessages</actionName>
+        <actionType>sendConversationMessages</actionType>
+        <inputParameters>
+            <name>messagingDefinitionInputParameters</name>
+            <value>
+                <apexValue>[{&quot;name&quot;: &quot;FirstName&quot;, &quot;textValue&quot;: &quot;{!FirstName}&quot;}]</apexValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+</Flow>
+`)
+	value := f.ActionCalls[0].InputParameters[0].Value
+	if value == nil || value.ApexValue == nil {
+		t.Fatalf("apexValue not read: %+v", value)
+	}
+	if got, want := value.ApexValue.String(), `[{"name": "FirstName", "textValue": "{!FirstName}"}]`; got != want {
+		t.Errorf("apexValue = %q, want %q", got, want)
+	}
+}

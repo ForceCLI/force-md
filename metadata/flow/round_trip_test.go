@@ -539,3 +539,38 @@ func TestActionCallDataTypeMappingsRoundTrip(t *testing.T) {
 </Flow>
 `)
 }
+
+// An Apex-defined action input keeps its JSON, with its quotes, newlines and
+// merge fields as written.
+func TestActionCallApexValueRoundTrip(t *testing.T) {
+	assertFlowRoundTrip(t, `<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Sms</name>
+        <label>Send Sms</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>sendConversationMessages</actionName>
+        <actionType>sendConversationMessages</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>messagingDefinitionInputParameters</name>
+            <value>
+                <apexValue>[
+  {
+    &quot;name&quot;: &quot;FirstName&quot;,
+    &quot;textValue&quot;: &quot;{!FirstName}&quot;
+  }
+]</apexValue>
+            </value>
+        </inputParameters>
+        <nameSegment>sendConversationMessages</nameSegment>
+        <offset>0</offset>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </actionCalls>
+    <apiVersion>65.0</apiVersion>
+    <label>Apex Value</label>
+    <processType>AutoLaunchedFlow</processType>
+</Flow>
+`)
+}

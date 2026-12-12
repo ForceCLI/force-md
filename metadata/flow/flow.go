@@ -141,6 +141,10 @@ type Decision struct {
 }
 
 type Value struct {
+	// An action input of an Apex-defined type, such as Send Conversation
+	// Messages' messagingDefinitionInputParameters, carries its value as JSON,
+	// whose strings may hold merge fields.
+	ApexValue        *TextLiteral `xml:"apexValue"`
 	ElementReference *struct {
 		Text string `xml:",chardata"`
 	} `xml:"elementReference"`
