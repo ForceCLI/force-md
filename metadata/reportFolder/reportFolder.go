@@ -75,8 +75,8 @@ func (c *ReportFolder) Files(format metadata.Format) (map[string][]byte, error) 
 	var fileName string
 	switch format {
 	case metadata.SourceFormat:
-		// Source format: preserve folder structure and add -meta.xml suffix
-		fileName = relativePath + "-meta.xml"
+		// Source format: preserve folder structure and add .reportFolder-meta.xml
+		fileName = relativePath + ".reportFolder-meta.xml"
 	case metadata.MetadataFormat:
 		// Metadata format: preserve folder structure, add -meta.xml suffix
 		fileName = relativePath + "-meta.xml"

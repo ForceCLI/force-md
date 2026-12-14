@@ -63,7 +63,10 @@ type Field struct {
 	// external system.
 	ExternalDeveloperName *TextLiteral `xml:"externalDeveloperName"`
 	ExternalId            *BooleanText `xml:"externalId"`
-	FieldManageability    *struct {
+	// ExternalName is the name of an external object field's column in the
+	// external system.
+	ExternalName       *TextLiteral `xml:"externalName"`
+	FieldManageability *struct {
 		Text string `xml:",chardata"`
 	} `xml:"fieldManageability"`
 	Formula              *TextLiteral `xml:"formula"`

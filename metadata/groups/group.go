@@ -20,7 +20,7 @@ type Group struct {
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
-	DoesIncludeBosses struct {
+	DoesIncludeBosses *struct {
 		Text string `xml:",chardata"`
 	} `xml:"doesIncludeBosses"`
 	Name struct {

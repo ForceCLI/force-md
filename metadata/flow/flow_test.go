@@ -216,10 +216,10 @@ func TestCollectionProcessors(t *testing.T) {
 	if got := filter.CollectionReference.Text; got != "Get_Jobs" {
 		t.Errorf("CollectionReference = %q, want Get_Jobs", got)
 	}
-	if got := filter.AssignNextValueToReference.Text; got != "currentItem_Open_Jobs" {
+	if got := filter.AssignNextValueToReference.String(); got != "currentItem_Open_Jobs" {
 		t.Errorf("AssignNextValueToReference = %q, want currentItem_Open_Jobs", got)
 	}
-	if got := filter.ConditionLogic.Text; got != "and" {
+	if got := filter.ConditionLogic.String(); got != "and" {
 		t.Errorf("ConditionLogic = %q, want and", got)
 	}
 	if got := filter.Description.String(); got != "Keeps the open ones" {
@@ -429,8 +429,8 @@ func TestWaits(t *testing.T) {
 	if second.EventType.Text != "AlarmEvent" {
 		t.Errorf("event 1 EventType = %q, want AlarmEvent", second.EventType.Text)
 	}
-	if second.Offset.Text != "2" || second.OffsetUnit.Text != "Hours" {
-		t.Errorf("event 1 offset = %q %q, want 2 Hours", second.Offset.Text, second.OffsetUnit.Text)
+	if second.Offset.String() != "2" || second.OffsetUnit.String() != "Hours" {
+		t.Errorf("event 1 offset = %q %q, want 2 Hours", second.Offset.String(), second.OffsetUnit.String())
 	}
 }
 

@@ -17,12 +17,8 @@ func init() {
 type ElementName string
 
 type Start struct {
-	LocationX struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationX"`
-	LocationY struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationY"`
+	LocationX *TextLiteral `xml:"locationX"`
+	LocationY *TextLiteral `xml:"locationY"`
 	Connector *struct {
 		TargetReference ElementName `xml:"targetReference"`
 	} `xml:"connector"`
@@ -187,10 +183,8 @@ type CollectionProcessor struct {
 	Name        struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	ElementSubtype struct {
-		Text string `xml:",chardata"`
-	} `xml:"elementSubtype"`
-	Label struct {
+	ElementSubtype *TextLiteral `xml:"elementSubtype"`
+	Label          struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	LocationX struct {
@@ -199,23 +193,19 @@ type CollectionProcessor struct {
 	LocationY struct {
 		Text string `xml:",chardata"`
 	} `xml:"locationY"`
-	AssignNextValueToReference struct {
-		Text string `xml:",chardata"`
-	} `xml:"assignNextValueToReference"`
-	CollectionProcessorType struct {
+	AssignNextValueToReference *TextLiteral `xml:"assignNextValueToReference"`
+	CollectionProcessorType    struct {
 		Text string `xml:",chardata"`
 	} `xml:"collectionProcessorType"`
 	CollectionReference struct {
 		Text string `xml:",chardata"`
 	} `xml:"collectionReference"`
-	ConditionLogic struct {
-		Text string `xml:",chardata"`
-	} `xml:"conditionLogic"`
-	Conditions  []Condition  `xml:"conditions"`
-	Formula     *TextLiteral `xml:"formula"`
-	Limit       *IntegerText `xml:"limit"`
-	SortOptions []SortOption `xml:"sortOptions"`
-	Connector   struct {
+	ConditionLogic *TextLiteral `xml:"conditionLogic"`
+	Conditions     []Condition  `xml:"conditions"`
+	Formula        *TextLiteral `xml:"formula"`
+	Limit          *IntegerText `xml:"limit"`
+	SortOptions    []SortOption `xml:"sortOptions"`
+	Connector      *struct {
 		IsGoTo *struct {
 			Text string `xml:",chardata"`
 		} `xml:"isGoTo"`
@@ -288,8 +278,8 @@ type RecordLookup struct {
 	LocationY struct {
 		Text string `xml:",chardata"`
 	} `xml:"locationY"`
-	AssignNullValuesIfNoRecordsFound BooleanText `xml:"assignNullValuesIfNoRecordsFound"`
-	Connector                        struct {
+	AssignNullValuesIfNoRecordsFound *BooleanText `xml:"assignNullValuesIfNoRecordsFound"`
+	Connector                        *struct {
 		TargetReference ElementName `xml:"targetReference"`
 	} `xml:"connector"`
 	FaultConnector *struct {
@@ -362,12 +352,8 @@ type RecordCreate struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
-	LocationX struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationX"`
-	LocationY struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationY"`
+	LocationX                 *TextLiteral `xml:"locationX"`
+	LocationY                 *TextLiteral `xml:"locationY"`
 	AssignRecordIdToReference *struct {
 		Text string `xml:",chardata"`
 	} `xml:"assignRecordIdToReference"`
@@ -630,12 +616,8 @@ type Screen struct {
 	Label       struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
-	LocationX struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationX"`
-	LocationY struct {
-		Text string `xml:",chardata"`
-	} `xml:"locationY"`
+	LocationX *TextLiteral   `xml:"locationX"`
+	LocationY *TextLiteral   `xml:"locationY"`
 	Actions   []ScreenAction `xml:"actions"`
 	AllowBack struct {
 		Text string `xml:",chardata"`
@@ -661,12 +643,8 @@ type Screen struct {
 	PausedText *struct {
 		Text string `xml:",chardata"`
 	} `xml:"pausedText"`
-	ShowFooter struct {
-		Text string `xml:",chardata"`
-	} `xml:"showFooter"`
-	ShowHeader struct {
-		Text string `xml:",chardata"`
-	} `xml:"showHeader"`
+	ShowFooter     *TextLiteral `xml:"showFooter"`
+	ShowHeader     *TextLiteral `xml:"showHeader"`
 	StageReference *struct {
 		ElementReference struct {
 			Text string `xml:",chardata"`
@@ -946,10 +924,12 @@ type ActionCall struct {
 		} `xml:"name"`
 		Value *Value `xml:"value"`
 	} `xml:"inputParameters"`
-	NameSegment *struct {
+	IsWaitUntilCompleted *TextLiteral `xml:"isWaitUntilCompleted"`
+	NameSegment          *struct {
 		Text string `xml:",chardata"`
 	} `xml:"nameSegment"`
 	Offset           *TextLiteral `xml:"offset"`
+	OffsetUnit       *TextLiteral `xml:"offsetUnit"`
 	OutputParameters []struct {
 		AssignToReference struct {
 			Text string `xml:",chardata"`
@@ -961,7 +941,8 @@ type ActionCall struct {
 	StoreOutputAutomatically *struct {
 		Text string `xml:",chardata"`
 	} `xml:"storeOutputAutomatically"`
-	VersionSegment *struct {
+	TimeoutPathUsage *TextLiteral `xml:"timeoutPathUsage"`
+	VersionSegment   *struct {
 		Text string `xml:",chardata"`
 	} `xml:"versionSegment"`
 	VersionString *TextLiteral `xml:"versionString"`
@@ -1297,10 +1278,8 @@ type Wait struct {
 	Name                  struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	ElementSubtype struct {
-		Text string `xml:",chardata"`
-	} `xml:"elementSubtype"`
-	Label struct {
+	ElementSubtype *TextLiteral `xml:"elementSubtype"`
+	Label          struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	LocationX struct {
@@ -1361,12 +1340,8 @@ type WaitEvent struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
-	Offset struct {
-		Text string `xml:",chardata"`
-	} `xml:"offset"`
-	OffsetUnit struct {
-		Text string `xml:",chardata"`
-	} `xml:"offsetUnit"`
+	Offset     *TextLiteral `xml:"offset"`
+	OffsetUnit *TextLiteral `xml:"offsetUnit"`
 }
 
 // KeepEmptyElements marks flows as written with empty text elements open, as

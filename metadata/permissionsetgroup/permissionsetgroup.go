@@ -32,7 +32,7 @@ type PermissionSetGroup struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	PermissionSets PermissionSetList `xml:"permissionSets"`
-	Status         struct {
+	Status         *struct {
 		Text string `xml:",chardata"`
 	} `xml:"status"`
 }

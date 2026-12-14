@@ -198,6 +198,9 @@ type Report struct {
 	RoleHierarchyFilter []struct {
 		Text string `xml:",chardata"`
 	} `xml:"roleHierarchyFilter"`
+	RowLimit *struct {
+		Text string `xml:",chardata"`
+	} `xml:"rowLimit"`
 	Scope *struct {
 		Text string `xml:",chardata"`
 	} `xml:"scope"`

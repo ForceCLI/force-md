@@ -32,7 +32,7 @@ type ApprovalProcess struct {
 			Text string `xml:",chardata"`
 		} `xml:"submitter"`
 	} `xml:"allowedSubmitters"`
-	ApprovalPageFields struct {
+	ApprovalPageFields *struct {
 		Field []struct {
 			Text string `xml:",chardata"`
 		} `xml:"field"`
@@ -72,14 +72,14 @@ type ApprovalProcess struct {
 				Operation struct {
 					Text string `xml:",chardata"`
 				} `xml:"operation"`
-				Value struct {
+				Value *struct {
 					Text string `xml:",chardata"`
 				} `xml:"value"`
 			} `xml:"criteriaItems"`
 			Formula *struct {
 				Text string `xml:",chardata"`
 			} `xml:"formula"`
-			BooleanFilter struct {
+			BooleanFilter *struct {
 				Text string `xml:",chardata"`
 			} `xml:"booleanFilter"`
 		} `xml:"entryCriteria"`
@@ -114,7 +114,7 @@ type ApprovalProcess struct {
 	EnableMobileDeviceAccess struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableMobileDeviceAccess"`
-	EntryCriteria struct {
+	EntryCriteria *struct {
 		CriteriaItems []struct {
 			Field struct {
 				Text string `xml:",chardata"`
@@ -122,14 +122,14 @@ type ApprovalProcess struct {
 			Operation struct {
 				Text string `xml:",chardata"`
 			} `xml:"operation"`
-			Value struct {
+			Value *struct {
 				Text string `xml:",chardata"`
 			} `xml:"value"`
 		} `xml:"criteriaItems"`
 		Formula *struct {
 			Text string `xml:",chardata"`
 		} `xml:"formula"`
-		BooleanFilter struct {
+		BooleanFilter *struct {
 			Text string `xml:",chardata"`
 		} `xml:"booleanFilter"`
 	} `xml:"entryCriteria"`
@@ -142,7 +142,7 @@ type ApprovalProcess struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
-	ProcessOrder struct {
+	ProcessOrder *struct {
 		Text string `xml:",chardata"`
 	} `xml:"processOrder"`
 	RecordEditability struct {

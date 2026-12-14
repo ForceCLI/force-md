@@ -26,18 +26,18 @@ type Network struct {
 	ChangePasswordTemplate struct {
 		Text string `xml:",chardata"`
 	} `xml:"changePasswordTemplate"`
-	CommunityRoles struct {
-		CustomerUserRole struct {
+	CommunityRoles *struct {
+		CustomerUserRole *struct {
 			Text string `xml:",chardata"`
 		} `xml:"customerUserRole"`
-		EmployeeUserRole struct {
+		EmployeeUserRole *struct {
 			Text string `xml:",chardata"`
 		} `xml:"employeeUserRole"`
-		PartnerUserRole struct {
+		PartnerUserRole *struct {
 			Text string `xml:",chardata"`
 		} `xml:"partnerUserRole"`
 	} `xml:"communityRoles"`
-	DisableReputationRecordConversations struct {
+	DisableReputationRecordConversations *struct {
 		Text string `xml:",chardata"`
 	} `xml:"disableReputationRecordConversations"`
 	EmailSenderAddress struct {
@@ -46,13 +46,13 @@ type Network struct {
 	EmailSenderName struct {
 		Text string `xml:",chardata"`
 	} `xml:"emailSenderName"`
-	EnableCustomVFErrorPageOverrides struct {
+	EnableCustomVFErrorPageOverrides *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableCustomVFErrorPageOverrides"`
-	EnableDirectMessages struct {
+	EnableDirectMessages *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableDirectMessages"`
-	EnableExperienceBundleBasedSnaOverrideEnabled struct {
+	EnableExperienceBundleBasedSnaOverrideEnabled *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableExperienceBundleBasedSnaOverrideEnabled"`
 	EnableGuestChatter struct {
@@ -61,7 +61,7 @@ type Network struct {
 	EnableGuestFileAccess struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableGuestFileAccess"`
-	EnableGuestMemberVisibility struct {
+	EnableGuestMemberVisibility *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableGuestMemberVisibility"`
 	EnableInvitation struct {
@@ -70,7 +70,7 @@ type Network struct {
 	EnableKnowledgeable struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableKnowledgeable"`
-	EnableMemberVisibility struct {
+	EnableMemberVisibility *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableMemberVisibility"`
 	EnableNicknameDisplay struct {
@@ -106,29 +106,29 @@ type Network struct {
 	GatherCustomerSentimentData struct {
 		Text string `xml:",chardata"`
 	} `xml:"gatherCustomerSentimentData"`
-	NetworkMemberGroups struct {
+	NetworkMemberGroups *struct {
 		Profile []struct {
 			Text string `xml:",chardata"`
 		} `xml:"profile"`
 	} `xml:"networkMemberGroups"`
-	NetworkPageOverrides struct {
-		ChangePasswordPageOverrideSetting struct {
+	NetworkPageOverrides *struct {
+		ChangePasswordPageOverrideSetting *struct {
 			Text string `xml:",chardata"`
 		} `xml:"changePasswordPageOverrideSetting"`
-		ForgotPasswordPageOverrideSetting struct {
+		ForgotPasswordPageOverrideSetting *struct {
 			Text string `xml:",chardata"`
 		} `xml:"forgotPasswordPageOverrideSetting"`
-		HomePageOverrideSetting struct {
+		HomePageOverrideSetting *struct {
 			Text string `xml:",chardata"`
 		} `xml:"homePageOverrideSetting"`
-		LoginPageOverrideSetting struct {
+		LoginPageOverrideSetting *struct {
 			Text string `xml:",chardata"`
 		} `xml:"loginPageOverrideSetting"`
-		SelfRegProfilePageOverrideSetting struct {
+		SelfRegProfilePageOverrideSetting *struct {
 			Text string `xml:",chardata"`
 		} `xml:"selfRegProfilePageOverrideSetting"`
 	} `xml:"networkPageOverrides"`
-	PicassoSite struct {
+	PicassoSite *struct {
 		Text string `xml:",chardata"`
 	} `xml:"picassoSite"`
 	SelfRegistration struct {

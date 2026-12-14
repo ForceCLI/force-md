@@ -364,6 +364,12 @@ func getDefaultFiles(m metadata.RegisterableMetadata, name metadata.MetadataObje
 
 	switch format {
 	case metadata.SourceFormat:
+		// A child component read from decomposed source keeps its place under
+		// its parent's folder
+		if childPath, ok := registry.GetSourceChildPath(string(metadataType), fileName); ok {
+			files[filepath.FromSlash(childPath)] = xmlContent
+			break
+		}
 		// Source format: add -meta.xml suffix
 		if !strings.HasSuffix(fileName, "-meta.xml") {
 			// Add the appropriate extension and -meta.xml

@@ -18,7 +18,7 @@ type LeadConvertSettings struct {
 
 	XMLName          xml.Name `xml:"LeadConvertSettings"`
 	Xmlns            string   `xml:"xmlns,attr"`
-	AllowOwnerChange struct {
+	AllowOwnerChange *struct {
 		Text string `xml:",chardata"`
 	} `xml:"allowOwnerChange"`
 	ObjectMapping []struct {
@@ -37,7 +37,7 @@ type LeadConvertSettings struct {
 			Text string `xml:",chardata"`
 		} `xml:"outputObject"`
 	} `xml:"objectMapping"`
-	OpportunityCreationOptions struct {
+	OpportunityCreationOptions *struct {
 		Text string `xml:",chardata"`
 	} `xml:"opportunityCreationOptions"`
 }

@@ -26,7 +26,7 @@ type DocumentFolder struct {
 	Name struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	PublicFolderAccess struct {
+	PublicFolderAccess *struct {
 		Text string `xml:",chardata"`
 	} `xml:"publicFolderAccess"`
 }

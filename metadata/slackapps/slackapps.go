@@ -2,9 +2,12 @@ package slackapps
 
 import (
 	"encoding/xml"
+	"fmt"
 
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
+	"github.com/ForceCLI/force-md/metadata/helpers"
+	"github.com/ForceCLI/force-md/registry"
 )
 
 const NAME = "SlackApp"
@@ -16,7 +19,8 @@ func init() {
 // SlackApp represents the SlackApp metadata type. The accompanying
 // .slackapp file (YAML, holding the app's command/shortcut/event handler
 // definitions) sits next to the .slackapp-meta.xml file in the slackapps
-// directory and is read separately by consumers.
+// directory. Files() reads it from beside the file the app was opened from
+// and writes it with the metadata file.
 type SlackApp struct {
 	metadata.MetadataInfo
 	XMLName xml.Name `xml:"SlackApp"`
@@ -49,6 +53,9 @@ type SlackApp struct {
 	UserScopes *struct {
 		Text string `xml:",chardata"`
 	} `xml:"userScopes,omitempty"`
+
+	AppDefinition []byte `xml:"-"`
+	SourcePath    string `xml:"-"`
 }
 
 func (s *SlackApp) SetMetadata(m metadata.MetadataInfo) {
@@ -57,7 +64,33 @@ func (s *SlackApp) SetMetadata(m metadata.MetadataInfo) {
 
 func Open(path string) (*SlackApp, error) {
 	p := &SlackApp{}
-	return p, metadata.ParseMetadataXml(p, path)
+	if err := metadata.ParseMetadataXml(p, path); err != nil {
+		return nil, err
+	}
+	p.SourcePath = path
+	return p, nil
+}
+
+// Files returns the .slackapp-meta.xml file and the .slackapp file. Both
+// formats use the same file names.
+func (s *SlackApp) Files(format metadata.Format) (map[string][]byte, error) {
+	name := s.MetadataInfo.Name()
+	if name == "" {
+		return nil, fmt.Errorf("slack app name is empty")
+	}
+	if s.AppDefinition == nil {
+		s.AppDefinition = helpers.LoadCompanionFile(s.SourcePath, "-meta.xml", ".slackapp")
+	}
+	xmlContent, err := internal.Marshal(s)
+	if err != nil {
+		return nil, fmt.Errorf("failed to marshal slack app metadata: %w", err)
+	}
+	switch format {
+	case metadata.SourceFormat, metadata.MetadataFormat:
+		return helpers.GenerateMetadataFilePaths(registry.GetCanonicalDirectoryName(NAME), string(name), ".slackapp-meta.xml", ".slackapp", xmlContent, s.AppDefinition), nil
+	default:
+		return nil, fmt.Errorf("unsupported format: %v", format)
+	}
 }
 
 func (s *SlackApp) Type() metadata.MetadataType {

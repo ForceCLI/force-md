@@ -3,6 +3,7 @@ package autoResponseRules
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 )
@@ -24,7 +25,25 @@ type AutoResponseRules struct {
 		Active struct {
 			Text string `xml:",chardata"`
 		} `xml:"active"`
+		RuleEntry []struct {
+			BooleanFilter      *TextLiteral `xml:"booleanFilter"`
+			CriteriaItems      []FilterItem `xml:"criteriaItems"`
+			Formula            *TextLiteral `xml:"formula"`
+			NotifyCcRecipients *TextLiteral `xml:"notifyCcRecipients"`
+			ReplyToEmail       *TextLiteral `xml:"replyToEmail"`
+			SenderEmail        *TextLiteral `xml:"senderEmail"`
+			SenderName         *TextLiteral `xml:"senderName"`
+			Template           *TextLiteral `xml:"template"`
+		} `xml:"ruleEntry"`
 	} `xml:"autoResponseRule"`
+}
+
+// FilterItem is one criterion of a rule entry
+type FilterItem struct {
+	Field      TextLiteral  `xml:"field"`
+	Operation  TextLiteral  `xml:"operation"`
+	Value      *TextLiteral `xml:"value"`
+	ValueField *TextLiteral `xml:"valueField"`
 }
 
 func (c *AutoResponseRules) SetMetadata(m metadata.MetadataInfo) {

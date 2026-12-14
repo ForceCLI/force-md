@@ -45,7 +45,7 @@ type NamedCredential struct {
 		Text string `xml:",chardata"`
 	} `xml:"authProvider"`
 	NamedCredentialParameters []NamedCredentialParameter `xml:"namedCredentialParameters"`
-	NamedCredentialType       struct {
+	NamedCredentialType       *struct {
 		Text string `xml:",chardata"`
 	} `xml:"namedCredentialType"`
 }

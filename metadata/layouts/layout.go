@@ -119,6 +119,9 @@ type Layout struct {
 				Text string `xml:",chardata"`
 			} `xml:"sortOrder"`
 		} `xml:"platformActionListItems"`
+		RelatedSourceEntity *struct {
+			Text string `xml:",chardata"`
+		} `xml:"relatedSourceEntity"`
 	} `xml:"platformActionList"`
 	QuickActionList *struct {
 		QuickActionListItems []struct {
@@ -165,7 +168,7 @@ type Layout struct {
 	RunAssignmentRulesDefault *struct {
 		Text string `xml:",chardata"`
 	} `xml:"runAssignmentRulesDefault"`
-	ShowEmailCheckbox struct {
+	ShowEmailCheckbox *struct {
 		Text string `xml:",chardata"`
 	} `xml:"showEmailCheckbox"`
 	ShowHighlightsPanel *struct {
@@ -183,7 +186,7 @@ type Layout struct {
 	ShowSolutionSection *struct {
 		Text string `xml:",chardata"`
 	} `xml:"showSolutionSection"`
-	ShowSubmitAndAttachButton struct {
+	ShowSubmitAndAttachButton *struct {
 		Text string `xml:",chardata"`
 	} `xml:"showSubmitAndAttachButton"`
 	SummaryLayout *struct {

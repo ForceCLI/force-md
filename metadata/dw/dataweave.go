@@ -23,7 +23,7 @@ type DataWeaveResource struct {
 	ApiVersion struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion"`
-	IsGlobal struct {
+	IsGlobal *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isGlobal"`
 

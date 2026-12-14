@@ -49,13 +49,16 @@ type Queue struct {
 	Name  struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	QueueMembers struct {
-		PublicGroups        *PublicGroups        `xml:"publicGroups"`
-		RoleAndSubordinates *RoleAndSubordinates `xml:"roleAndSubordinates"`
-		Roles               *Roles               `xml:"roles"`
-		Users               *Users               `xml:"users"`
-	} `xml:"queueMembers"`
-	QueueSobject SobjectTypes `xml:"queueSobject"`
+	QueueMembers *QueueMembers `xml:"queueMembers"`
+	QueueSobject SobjectTypes  `xml:"queueSobject"`
+}
+
+// QueueMembers lists the roles, groups and users that are members of a queue.
+type QueueMembers struct {
+	PublicGroups        *PublicGroups        `xml:"publicGroups"`
+	RoleAndSubordinates *RoleAndSubordinates `xml:"roleAndSubordinates"`
+	Roles               *Roles               `xml:"roles"`
+	Users               *Users               `xml:"users"`
 }
 
 func (c *Queue) SetMetadata(m metadata.MetadataInfo) {

@@ -59,13 +59,13 @@ type CustomSite struct {
 	ContentSniffingProtection struct {
 		Text string `xml:",chardata"`
 	} `xml:"contentSniffingProtection"`
-	Description struct {
+	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
 	EnableAuraRequests struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableAuraRequests"`
-	FavoriteIcon struct {
+	FavoriteIcon *struct {
 		Text string `xml:",chardata"`
 	} `xml:"favoriteIcon"`
 	FileNotFoundPage struct {
@@ -92,19 +92,19 @@ type CustomSite struct {
 	ReferrerPolicyOriginWhenCrossOrigin struct {
 		Text string `xml:",chardata"`
 	} `xml:"referrerPolicyOriginWhenCrossOrigin"`
-	RobotsTxtPage struct {
+	RobotsTxtPage *struct {
 		Text string `xml:",chardata"`
 	} `xml:"robotsTxtPage"`
-	SelfRegPage struct {
+	SelfRegPage *struct {
 		Text string `xml:",chardata"`
 	} `xml:"selfRegPage"`
-	ServerIsDown struct {
+	ServerIsDown *struct {
 		Text string `xml:",chardata"`
 	} `xml:"serverIsDown"`
-	SiteAdmin struct {
+	SiteAdmin *struct {
 		Text string `xml:",chardata"`
 	} `xml:"siteAdmin"`
-	SiteGuestRecordDefaultOwner struct {
+	SiteGuestRecordDefaultOwner *struct {
 		Text string `xml:",chardata"`
 	} `xml:"siteGuestRecordDefaultOwner"`
 	SiteRedirectMappings []struct {
@@ -121,7 +121,7 @@ type CustomSite struct {
 			Text string `xml:",chardata"`
 		} `xml:"target"`
 	} `xml:"siteRedirectMappings"`
-	SiteTemplate struct {
+	SiteTemplate *struct {
 		Text string `xml:",chardata"`
 	} `xml:"siteTemplate"`
 	SiteType struct {
@@ -130,7 +130,7 @@ type CustomSite struct {
 	UrlPathPrefix struct {
 		Text string `xml:",chardata"`
 	} `xml:"urlPathPrefix"`
-	Subdomain struct {
+	Subdomain *struct {
 		Text string `xml:",chardata"`
 	} `xml:"subdomain"`
 }

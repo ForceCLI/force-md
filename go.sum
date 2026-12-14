@@ -83,8 +83,8 @@ github.com/nbio/xml v0.0.0-20260302224236-9f64bb3b5a9e h1:OMgr90nBmSVKJNpeowtWts
 github.com/nbio/xml v0.0.0-20260302224236-9f64bb3b5a9e/go.mod h1:990JnYmJZFrx1vI1TALoD6/fCqnWlTx2FrPbYy2wi5I=
 github.com/octoberswimmer/apexfmt v0.69.0 h1:+wzdHeyHA9Yzx6DOf8ckKzsmt9PfQgTvzbxIpW8iVDM=
 github.com/octoberswimmer/apexfmt v0.69.0/go.mod h1:gvLk7k7LJA4YibjYUR2RrSpRkzkzXnPRz0sIkxUEvA0=
-github.com/octoberswimmer/sformula v0.18.0 h1:opUqpwNAAHH62eFl9WABBBn3fyCnVPST17XQOPXu++8=
-github.com/octoberswimmer/sformula v0.18.0/go.mod h1:jj/jQdckA8mXgz9vOT8B1vfF5Jf9MrPuSQVAjLUr8Yo=
+github.com/octoberswimmer/sformula v0.23.0 h1:YdCgi3DlfPrSbxfF0alJS8JzJKmcUX+pJ7AWeWqAWm8=
+github.com/octoberswimmer/sformula v0.23.0/go.mod h1:jj/jQdckA8mXgz9vOT8B1vfF5Jf9MrPuSQVAjLUr8Yo=
 github.com/oklog/ulid v1.3.1/go.mod h1:CirwcVhetQ6Lv90oh/F+FBtV6XMibvdAFo93nm5qn4U=
 github.com/olekukonko/tablewriter v0.0.5 h1:P2Ga83D34wi1o9J6Wh1mRuqd4mF/x/lgBS7N7AbDhec=
 github.com/olekukonko/tablewriter v0.0.5/go.mod h1:hPp6KlRPjbx+hW8ykQs1w3UBbZlj6HuIJcUGPhkA7kY=

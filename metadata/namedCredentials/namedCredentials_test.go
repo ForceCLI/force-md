@@ -49,7 +49,9 @@ func TestNamedCredentialMarshalOmitsUnsetLegacyRootFields(t *testing.T) {
 	namedCredential := &NamedCredential{}
 	namedCredential.Xmlns = "http://soap.sforce.com/2006/04/metadata"
 	namedCredential.Label.Text = "Modern Credential"
-	namedCredential.NamedCredentialType.Text = "SecuredEndpoint"
+	namedCredential.NamedCredentialType = &struct {
+		Text string `xml:",chardata"`
+	}{Text: "SecuredEndpoint"}
 	namedCredential.GenerateAuthorizationHeader.Text = "true"
 	namedCredential.NamedCredentialParameters = []NamedCredentialParameter{
 		{

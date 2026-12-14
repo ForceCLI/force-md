@@ -7,66 +7,72 @@ import (
 var MemberExistsError = errors.New("member already exists")
 var SobjectExistsError = errors.New("sobject already exists")
 
-func (q *Queue) AddRole(memberName string) error {
-	if q.QueueMembers.Roles == nil {
-		q.QueueMembers.Roles = &Roles{}
+// members returns the queue's members, adding an empty member list to a queue
+// that has none.
+func (q *Queue) members() *QueueMembers {
+	if q.QueueMembers == nil {
+		q.QueueMembers = &QueueMembers{}
 	}
-	for _, c := range q.QueueMembers.Roles.Role {
+	return q.QueueMembers
+}
+
+func (q *Queue) AddRole(memberName string) error {
+	if q.members().Roles == nil {
+		q.members().Roles = &Roles{}
+	}
+	for _, c := range q.members().Roles.Role {
 		if c == memberName {
 			return MemberExistsError
 		}
 	}
-	q.QueueMembers.Roles.Role = append(q.QueueMembers.Roles.Role, memberName)
-	q.QueueMembers.Roles.Tidy()
+	q.members().Roles.Role = append(q.members().Roles.Role, memberName)
+	q.members().Roles.Tidy()
 	return nil
 }
 
 func (q *Queue) AddRoleAndSubordinate(memberName string) error {
-	if q.QueueMembers.RoleAndSubordinates == nil {
-		q.QueueMembers.RoleAndSubordinates = &RoleAndSubordinates{}
+	if q.members().RoleAndSubordinates == nil {
+		q.members().RoleAndSubordinates = &RoleAndSubordinates{}
 	}
-	for _, c := range q.QueueMembers.RoleAndSubordinates.RoleAndSubordinate {
+	for _, c := range q.members().RoleAndSubordinates.RoleAndSubordinate {
 		if c == memberName {
 			return MemberExistsError
 		}
 	}
-	q.QueueMembers.RoleAndSubordinates.RoleAndSubordinate = append(q.QueueMembers.RoleAndSubordinates.RoleAndSubordinate, memberName)
-	q.QueueMembers.RoleAndSubordinates.Tidy()
+	q.members().RoleAndSubordinates.RoleAndSubordinate = append(q.members().RoleAndSubordinates.RoleAndSubordinate, memberName)
+	q.members().RoleAndSubordinates.Tidy()
 	return nil
 }
 
 func (q *Queue) AddPublicGroup(memberName string) error {
-	if q.QueueMembers.PublicGroups == nil {
-		q.QueueMembers.PublicGroups = &PublicGroups{}
+	if q.members().PublicGroups == nil {
+		q.members().PublicGroups = &PublicGroups{}
 	}
-	for _, c := range q.QueueMembers.PublicGroups.PublicGroup {
+	for _, c := range q.members().PublicGroups.PublicGroup {
 		if c == memberName {
 			return MemberExistsError
 		}
 	}
-	q.QueueMembers.PublicGroups.PublicGroup = append(q.QueueMembers.PublicGroups.PublicGroup, memberName)
-	q.QueueMembers.PublicGroups.Tidy()
+	q.members().PublicGroups.PublicGroup = append(q.members().PublicGroups.PublicGroup, memberName)
+	q.members().PublicGroups.Tidy()
 	return nil
 }
 
 func (q *Queue) AddUser(memberName string) error {
-	if q.QueueMembers.Users == nil {
-		q.QueueMembers.Users = &Users{}
+	if q.members().Users == nil {
+		q.members().Users = &Users{}
 	}
-	for _, c := range q.QueueMembers.Users.User {
+	for _, c := range q.members().Users.User {
 		if c == memberName {
 			return MemberExistsError
 		}
 	}
-	q.QueueMembers.Users.User = append(q.QueueMembers.Users.User, memberName)
-	q.QueueMembers.Users.Tidy()
+	q.members().Users.User = append(q.members().Users.User, memberName)
+	q.members().Users.Tidy()
 	return nil
 }
 
 func (q *Queue) AddSobject(sobject string) error {
-	if q.QueueSobject == nil {
-		q.QueueMembers.Users = &Users{}
-	}
 	for _, c := range q.QueueSobject {
 		if c.SobjectType == sobject {
 			return SobjectExistsError

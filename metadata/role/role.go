@@ -17,22 +17,22 @@ type Role struct {
 	metadata.MetadataInfo
 	XMLName         xml.Name `xml:"Role"`
 	Xmlns           string   `xml:"xmlns,attr"`
-	CaseAccessLevel struct {
+	CaseAccessLevel *struct {
 		Text string `xml:",chardata"`
 	} `xml:"caseAccessLevel"`
-	ContactAccessLevel struct {
+	ContactAccessLevel *struct {
 		Text string `xml:",chardata"`
 	} `xml:"contactAccessLevel"`
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
-	MayForecastManagerShare struct {
+	MayForecastManagerShare *struct {
 		Text string `xml:",chardata"`
 	} `xml:"mayForecastManagerShare"`
 	Name struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	OpportunityAccessLevel struct {
+	OpportunityAccessLevel *struct {
 		Text string `xml:",chardata"`
 	} `xml:"opportunityAccessLevel"`
 	ParentRole *struct {

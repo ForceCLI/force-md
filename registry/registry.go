@@ -4,6 +4,7 @@ package registry
 import (
 	_ "embed"
 	"encoding/json"
+	"path"
 	"strings"
 )
 
@@ -13,11 +14,24 @@ import (
 var metadataRegistryJSON []byte
 
 type MetadataTypeInfo struct {
-	DirectoryName       string `json:"directoryName"`
-	Id                  string `json:"id"`
-	Name                string `json:"name"`
-	Suffix              string `json:"suffix,omitempty"`
-	StrictDirectoryName bool   `json:"strictDirectoryName"`
+	DirectoryName       string            `json:"directoryName"`
+	Id                  string            `json:"id"`
+	Name                string            `json:"name"`
+	Suffix              string            `json:"suffix,omitempty"`
+	StrictDirectoryName bool              `json:"strictDirectoryName"`
+	Children            *ChildTypesInfo   `json:"children,omitempty"`
+	Strategies          *TypeStrategyInfo `json:"strategies,omitempty"`
+}
+
+// ChildTypesInfo lists the child types of a parent type, keyed by lowercase id.
+type ChildTypesInfo struct {
+	Types map[string]*MetadataTypeInfo `json:"types"`
+}
+
+// TypeStrategyInfo describes how source format splits a type into files.
+type TypeStrategyInfo struct {
+	Adapter       string `json:"adapter"`
+	Decomposition string `json:"decomposition"`
 }
 
 type MetadataRegistry struct {
@@ -97,4 +111,43 @@ func GetMetadataSuffix(metadataType string) string {
 
 	// No suffix for this type
 	return ""
+}
+
+// GetSourceChildPath returns the path, relative to the target directory, of
+// the source format file of a child component whose parent type source
+// format decomposes into one file per child. name is the child's full name,
+// "<Parent>.<Child>", optionally followed by the child type's suffix
+// ("<Parent>.<Child>.field"). It returns false when the child is stored inside
+// its parent's file.
+//
+// A parent with "folderPerType" decomposition (CustomObject) stores a child at
+// <parent directory>/<Parent>/<child directory>/<Child>.<suffix>-meta.xml. A
+// parent with "topLevel" decomposition (Bot, CustomObjectTranslation) stores
+// it at <parent directory>/<Parent>/<Child>.<suffix>-meta.xml.
+func GetSourceChildPath(childType string, name string) (string, bool) {
+	parentId := GetParentType(childType)
+	if parentId == "" {
+		return "", false
+	}
+	parent, ok := registry.Types[parentId]
+	if !ok || parent.Strategies == nil || parent.Children == nil {
+		return "", false
+	}
+	child, ok := parent.Children.Types[strings.ToLower(childType)]
+	if !ok || child.Suffix == "" {
+		return "", false
+	}
+	parentName, childName, ok := strings.Cut(strings.TrimSuffix(name, "."+child.Suffix), ".")
+	if !ok || parentName == "" || childName == "" {
+		return "", false
+	}
+	fileName := childName + "." + child.Suffix + "-meta.xml"
+	switch parent.Strategies.Decomposition {
+	case "folderPerType":
+		return path.Join(parent.DirectoryName, parentName, child.DirectoryName, fileName), true
+	case "topLevel":
+		return path.Join(parent.DirectoryName, parentName, fileName), true
+	default:
+		return "", false
+	}
 }

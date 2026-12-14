@@ -203,6 +203,37 @@ func TestStaticResourceDirectory(t *testing.T) {
 	assert.True(t, foundZip, "Should have zipped resource file")
 }
 
+func TestStaticResourceDirectorySourceFormat(t *testing.T) {
+	tmpDir := t.TempDir()
+
+	metadataPath := filepath.Join(tmpDir, "FontAwesome.resource-meta.xml")
+	metadataContent := `<?xml version="1.0" encoding="UTF-8"?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+    <cacheControl>Public</cacheControl>
+    <contentType>application/zip</contentType>
+</StaticResource>`
+	require.NoError(t, os.WriteFile(metadataPath, []byte(metadataContent), 0644))
+
+	resourceDir := filepath.Join(tmpDir, "FontAwesome")
+	require.NoError(t, os.MkdirAll(filepath.Join(resourceDir, "css"), 0755))
+	require.NoError(t, os.MkdirAll(filepath.Join(resourceDir, "fonts"), 0755))
+	cssContent := "body { font-family: FontAwesome; }"
+	require.NoError(t, os.WriteFile(filepath.Join(resourceDir, "css", "font-awesome.css"), []byte(cssContent), 0644))
+	fontContent := "binary font data"
+	require.NoError(t, os.WriteFile(filepath.Join(resourceDir, "fonts", "fontawesome.woff"), []byte(fontContent), 0644))
+
+	sr, err := Open(metadataPath)
+	require.NoError(t, err)
+
+	files, err := sr.Files(metadata.SourceFormat)
+	require.NoError(t, err)
+
+	assert.Len(t, files, 3)
+	assert.Contains(t, string(files[filepath.Join("staticresources", "FontAwesome.resource-meta.xml")]), "StaticResource")
+	assert.Equal(t, cssContent, string(files[filepath.Join("staticresources", "FontAwesome", "css", "font-awesome.css")]))
+	assert.Equal(t, fontContent, string(files[filepath.Join("staticresources", "FontAwesome", "fonts", "fontawesome.woff")]))
+}
+
 func TestZipDirectory(t *testing.T) {
 	// Create a temporary directory structure
 	tmpDir, err := ioutil.TempDir("", "zipdir-test")

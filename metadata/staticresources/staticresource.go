@@ -47,6 +47,31 @@ func (c *StaticResource) Type() metadata.MetadataType {
 }
 
 // zipDirectory creates a zip archive from a directory
+// readDirectoryFiles returns the content of every file under dirPath, keyed
+// by its path relative to dirPath.
+func readDirectoryFiles(dirPath string) (map[string][]byte, error) {
+	files := make(map[string][]byte)
+	err := filepath.Walk(dirPath, func(path string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		if info.IsDir() {
+			return nil
+		}
+		relPath, err := filepath.Rel(dirPath, path)
+		if err != nil {
+			return err
+		}
+		content, err := os.ReadFile(path)
+		if err != nil {
+			return err
+		}
+		files[relPath] = content
+		return nil
+	})
+	return files, err
+}
+
 func zipDirectory(dirPath string) ([]byte, error) {
 	var buf bytes.Buffer
 	zipWriter := zip.NewWriter(&buf)
@@ -150,6 +175,9 @@ func (c *StaticResource) Files(format metadata.Format) (map[string][]byte, error
 
 	// Try to find and read the resource content
 	var resourceContent []byte
+	// Files of an expanded static resource directory, keyed by path relative
+	// to that directory, written as a directory in source format
+	var resourceDirFiles map[string][]byte
 
 	// First check if there's a directory with the resource name (unzipped static resource in SFDX)
 	resourceDirPath := filepath.Join(metadataDir, string(resourceName))
@@ -161,9 +189,13 @@ func (c *StaticResource) Files(format metadata.Format) (map[string][]byte, error
 				return nil, fmt.Errorf("failed to zip directory %s: %w", resourceDirPath, err)
 			}
 			resourceContent = zipContent
+		} else {
+			dirFiles, err := readDirectoryFiles(resourceDirPath)
+			if err != nil {
+				return nil, fmt.Errorf("failed to read directory %s: %w", resourceDirPath, err)
+			}
+			resourceDirFiles = dirFiles
 		}
-		// For source format, we would need to handle directory copying differently
-		// but that's not typically how static resources work in source format
 	} else {
 		// Try to find .resource file
 		resourcePath := filepath.Join(metadataDir, string(resourceName)+".resource")
@@ -203,6 +235,9 @@ func (c *StaticResource) Files(format metadata.Format) (map[string][]byte, error
 		// Add the resource content if we found it
 		if resourceContent != nil {
 			files[filepath.Join(dirName, string(resourceName)+".resource")] = resourceContent
+		}
+		for relativePath, content := range resourceDirFiles {
+			files[filepath.Join(dirName, string(resourceName), relativePath)] = content
 		}
 
 	case metadata.MetadataFormat:
