@@ -25,3 +25,19 @@ func TestGetSourceChildPath(t *testing.T) {
 		}
 	}
 }
+
+func TestLightningOutMetadataTypes(t *testing.T) {
+	for _, tt := range []struct {
+		metadataType, directory, suffix string
+	}{
+		{"CorsWhitelistOrigin", "corsWhitelistOrigins", "corsWhitelistOrigin"},
+		{"LightningOutApp", "lightningOutApps", "lightningOutApp"},
+	} {
+		if got := GetMetadataDirectory(tt.metadataType); got != tt.directory {
+			t.Errorf("GetMetadataDirectory(%q) = %q, want %q", tt.metadataType, got, tt.directory)
+		}
+		if got := GetMetadataSuffix(tt.metadataType); got != tt.suffix {
+			t.Errorf("GetMetadataSuffix(%q) = %q, want %q", tt.metadataType, got, tt.suffix)
+		}
+	}
+}

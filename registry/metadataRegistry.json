@@ -339,6 +339,7 @@
     "lightningBolt": "lightningbolt",
     "lightningExperienceTheme": "lightningexperiencetheme",
     "lightningOnboardingConfig": "lightningonboardingconfig",
+    "lightningOutApp": "lightningoutapp",
     "liveChatAgentConfig": "livechatagentconfig",
     "liveChatButton": "livechatbutton",
     "liveChatDeployment": "livechatdeployment",
@@ -3062,6 +3063,14 @@
       "name": "LightningOnboardingConfig",
       "strictDirectoryName": false,
       "suffix": "lightningOnboardingConfig"
+    },
+    "lightningoutapp": {
+      "directoryName": "lightningOutApps",
+      "id": "lightningoutapp",
+      "inFolder": false,
+      "name": "LightningOutApp",
+      "strictDirectoryName": false,
+      "suffix": "lightningOutApp"
     },
     "livechatagentconfig": {
       "directoryName": "liveChatAgentConfigs",
