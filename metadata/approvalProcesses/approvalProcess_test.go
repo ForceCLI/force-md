@@ -2,7 +2,11 @@ package approvalProcesses
 
 import (
 	"encoding/xml"
+	"os"
+	"path/filepath"
 	"testing"
+
+	"github.com/ForceCLI/force-md/internal"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -102,4 +106,117 @@ func TestParseActionLists(t *testing.T) {
 	require.NotNil(t, process.RecallActions)
 	require.Len(t, process.RecallActions.Action, 2)
 	assert.Equal(t, "Recalled_Two", process.RecallActions.Action[1].Name.Text)
+}
+
+const orderedApprovalProcess = `<?xml version="1.0" encoding="UTF-8"?>
+<ApprovalProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <allowRecall>true</allowRecall>
+    <allowedSubmitters>
+        <type>owner</type>
+    </allowedSubmitters>
+    <approvalPageFields>
+        <field>Name</field>
+    </approvalPageFields>
+    <approvalStep>
+        <allowDelegate>false</allowDelegate>
+        <approvalActions>
+            <action>
+                <name>Step_Approved</name>
+                <type>FieldUpdate</type>
+            </action>
+        </approvalActions>
+        <assignedApprover>
+            <approver>
+                <name>Reviewer__c</name>
+                <type>relatedUserField</type>
+            </approver>
+            <whenMultipleApprovers>FirstResponse</whenMultipleApprovers>
+        </assignedApprover>
+        <description>Routes the request to its reviewer.</description>
+        <entryCriteria>
+            <booleanFilter>1 OR 2</booleanFilter>
+            <criteriaItems>
+                <field>Request__c.Status__c</field>
+                <operation>equals</operation>
+                <value>New</value>
+            </criteriaItems>
+            <criteriaItems>
+                <field>Request__c.Status__c</field>
+                <operation>equals</operation>
+                <value>Reopened</value>
+            </criteriaItems>
+        </entryCriteria>
+        <ifCriteriaNotMet>ApproveRecord</ifCriteriaNotMet>
+        <label>Review</label>
+        <name>Review</name>
+        <rejectBehavior>
+            <type>RejectRequest</type>
+        </rejectBehavior>
+        <rejectionActions>
+            <action>
+                <name>Step_Rejected</name>
+                <type>Alert</type>
+            </action>
+        </rejectionActions>
+    </approvalStep>
+    <description>Approves requests.</description>
+    <emailTemplate>Approvals/Request_Submitted</emailTemplate>
+    <enableMobileDeviceAccess>false</enableMobileDeviceAccess>
+    <entryCriteria>
+        <booleanFilter>1 OR 2</booleanFilter>
+        <criteriaItems>
+            <field>Request__c.Status__c</field>
+            <operation>equals</operation>
+            <value>New</value>
+        </criteriaItems>
+        <criteriaItems>
+            <field>Request__c.Status__c</field>
+            <operation>equals</operation>
+            <value>Reopened</value>
+        </criteriaItems>
+    </entryCriteria>
+    <finalApprovalActions>
+        <action>
+            <name>Final_Approved</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalApprovalActions>
+    <finalApprovalRecordLock>true</finalApprovalRecordLock>
+    <finalRejectionActions>
+        <action>
+            <name>Final_Rejected</name>
+            <type>FieldUpdate</type>
+        </action>
+    </finalRejectionActions>
+    <finalRejectionRecordLock>false</finalRejectionRecordLock>
+    <initialSubmissionActions>
+        <action>
+            <name>Submitted</name>
+            <type>FieldUpdate</type>
+        </action>
+    </initialSubmissionActions>
+    <label>Request Approval</label>
+    <processOrder>1</processOrder>
+    <recallActions>
+        <action>
+            <name>Recalled</name>
+            <type>FieldUpdate</type>
+        </action>
+    </recallActions>
+    <recordEditability>AdminOnly</recordEditability>
+    <showApprovalHistory>true</showApprovalHistory>
+</ApprovalProcess>
+`
+
+// Salesforce writes an approval process's elements, and those of its steps
+// and entry criteria, in alphabetical order.
+func TestWriteKeepsTheOrderSalesforceWrites(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Request__c.Request_Approval.approvalProcess")
+	require.NoError(t, os.WriteFile(path, []byte(orderedApprovalProcess), 0644))
+	process, err := Open(path)
+	require.NoError(t, err)
+	written, err := internal.Marshal(process)
+	require.NoError(t, err)
+	assert.Equal(t, orderedApprovalProcess, string(written))
 }

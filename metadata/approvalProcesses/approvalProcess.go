@@ -64,7 +64,13 @@ type ApprovalProcess struct {
 				Text string `xml:",chardata"`
 			} `xml:"whenMultipleApprovers"`
 		} `xml:"assignedApprover"`
+		Description *struct {
+			Text string `xml:",chardata"`
+		} `xml:"description"`
 		EntryCriteria *struct {
+			BooleanFilter *struct {
+				Text string `xml:",chardata"`
+			} `xml:"booleanFilter"`
 			CriteriaItems []struct {
 				Field struct {
 					Text string `xml:",chardata"`
@@ -79,9 +85,6 @@ type ApprovalProcess struct {
 			Formula *struct {
 				Text string `xml:",chardata"`
 			} `xml:"formula"`
-			BooleanFilter *struct {
-				Text string `xml:",chardata"`
-			} `xml:"booleanFilter"`
 		} `xml:"entryCriteria"`
 		IfCriteriaNotMet *struct {
 			Text string `xml:",chardata"`
@@ -92,6 +95,11 @@ type ApprovalProcess struct {
 		Name struct {
 			Text string `xml:",chardata"`
 		} `xml:"name"`
+		RejectBehavior *struct {
+			Type struct {
+				Text string `xml:",chardata"`
+			} `xml:"type"`
+		} `xml:"rejectBehavior"`
 		RejectionActions *struct {
 			Action []struct {
 				Name struct {
@@ -102,19 +110,20 @@ type ApprovalProcess struct {
 				} `xml:"type"`
 			} `xml:"action"`
 		} `xml:"rejectionActions"`
-		RejectBehavior *struct {
-			Type struct {
-				Text string `xml:",chardata"`
-			} `xml:"type"`
-		} `xml:"rejectBehavior"`
 	} `xml:"approvalStep"`
 	Description struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
+	EmailTemplate *struct {
+		Text string `xml:",chardata"`
+	} `xml:"emailTemplate"`
 	EnableMobileDeviceAccess struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableMobileDeviceAccess"`
 	EntryCriteria *struct {
+		BooleanFilter *struct {
+			Text string `xml:",chardata"`
+		} `xml:"booleanFilter"`
 		CriteriaItems []struct {
 			Field struct {
 				Text string `xml:",chardata"`
@@ -129,28 +138,7 @@ type ApprovalProcess struct {
 		Formula *struct {
 			Text string `xml:",chardata"`
 		} `xml:"formula"`
-		BooleanFilter *struct {
-			Text string `xml:",chardata"`
-		} `xml:"booleanFilter"`
 	} `xml:"entryCriteria"`
-	FinalApprovalRecordLock *struct {
-		Text string `xml:",chardata"`
-	} `xml:"finalApprovalRecordLock"`
-	FinalRejectionRecordLock *struct {
-		Text string `xml:",chardata"`
-	} `xml:"finalRejectionRecordLock"`
-	Label struct {
-		Text string `xml:",chardata"`
-	} `xml:"label"`
-	ProcessOrder *struct {
-		Text string `xml:",chardata"`
-	} `xml:"processOrder"`
-	RecordEditability struct {
-		Text string `xml:",chardata"`
-	} `xml:"recordEditability"`
-	ShowApprovalHistory struct {
-		Text string `xml:",chardata"`
-	} `xml:"showApprovalHistory"`
 	FinalApprovalActions *struct {
 		Action []struct {
 			Name struct {
@@ -161,6 +149,9 @@ type ApprovalProcess struct {
 			} `xml:"type"`
 		} `xml:"action"`
 	} `xml:"finalApprovalActions"`
+	FinalApprovalRecordLock *struct {
+		Text string `xml:",chardata"`
+	} `xml:"finalApprovalRecordLock"`
 	FinalRejectionActions *struct {
 		Action []struct {
 			Name struct {
@@ -171,6 +162,9 @@ type ApprovalProcess struct {
 			} `xml:"type"`
 		} `xml:"action"`
 	} `xml:"finalRejectionActions"`
+	FinalRejectionRecordLock *struct {
+		Text string `xml:",chardata"`
+	} `xml:"finalRejectionRecordLock"`
 	InitialSubmissionActions *struct {
 		Action []struct {
 			Name struct {
@@ -181,9 +175,9 @@ type ApprovalProcess struct {
 			} `xml:"type"`
 		} `xml:"action"`
 	} `xml:"initialSubmissionActions"`
-	EmailTemplate *struct {
+	Label struct {
 		Text string `xml:",chardata"`
-	} `xml:"emailTemplate"`
+	} `xml:"label"`
 	NextAutomatedApprover *struct {
 		UseApproverFieldOfRecordOwner struct {
 			Text string `xml:",chardata"`
@@ -192,6 +186,9 @@ type ApprovalProcess struct {
 			Text string `xml:",chardata"`
 		} `xml:"userHierarchyField"`
 	} `xml:"nextAutomatedApprover"`
+	ProcessOrder *struct {
+		Text string `xml:",chardata"`
+	} `xml:"processOrder"`
 	RecallActions *struct {
 		Action []struct {
 			Name struct {
@@ -202,6 +199,12 @@ type ApprovalProcess struct {
 			} `xml:"type"`
 		} `xml:"action"`
 	} `xml:"recallActions"`
+	RecordEditability struct {
+		Text string `xml:",chardata"`
+	} `xml:"recordEditability"`
+	ShowApprovalHistory struct {
+		Text string `xml:",chardata"`
+	} `xml:"showApprovalHistory"`
 }
 
 func (c *ApprovalProcess) SetMetadata(m metadata.MetadataInfo) {

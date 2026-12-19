@@ -107,6 +107,9 @@ type Network struct {
 		Text string `xml:",chardata"`
 	} `xml:"gatherCustomerSentimentData"`
 	NetworkMemberGroups *struct {
+		PermissionSet []struct {
+			Text string `xml:",chardata"`
+		} `xml:"permissionSet"`
 		Profile []struct {
 			Text string `xml:",chardata"`
 		} `xml:"profile"`
