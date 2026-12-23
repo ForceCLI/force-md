@@ -185,6 +185,45 @@ func TestCopyToSourceFormatPreservesEveryElement(t *testing.T) {
     </milestones>
 </EntitlementProcess>
 `,
+		"entitlementProcesses/work_order_sla.entitlementProcess-meta.xml": `<?xml version="1.0" encoding="UTF-8"?>
+<EntitlementProcess xmlns="http://soap.sforce.com/2006/04/metadata">
+    <SObjectType>WorkOrder</SObjectType>
+    <active>true</active>
+    <entitlementRules>
+        <criteriaBooleanFilter>1</criteriaBooleanFilter>
+        <criteriaFilterItems>
+            <field>WorkOrder.Priority</field>
+            <operation>equals</operation>
+            <value>High</value>
+        </criteriaFilterItems>
+        <entitlementName>Premium</entitlementName>
+        <order>1</order>
+    </entitlementRules>
+    <entryStartDateField>WorkOrder.CreatedDate</entryStartDateField>
+    <exitCriteriaFormula>WorkOrder.IsClosed</exitCriteriaFormula>
+    <isRecordTypeApplied>true</isRecordTypeApplied>
+    <milestones>
+        <agreementType>SLA</agreementType>
+        <isAgentic>false</isAgentic>
+        <milestoneCompletionCriteria>
+            <criteriaBooleanFilter>1</criteriaBooleanFilter>
+            <criteriaObjectName>Status</criteriaObjectName>
+            <criteriaObjectType>WorkOrder</criteriaObjectType>
+            <milestoneCriteriaFilterItems>
+                <field>WorkOrder.Status</field>
+                <operation>equals</operation>
+                <value>Completed</value>
+            </milestoneCriteriaFilterItems>
+        </milestoneCompletionCriteria>
+        <milestoneName>First_Response</milestoneName>
+        <milestonePauseCriteria>
+            <milestoneCriteriaFormula>WorkOrder.IsStopped</milestoneCriteriaFormula>
+        </milestonePauseCriteria>
+        <minutesToComplete>30</minutesToComplete>
+    </milestones>
+    <recordType>Repair</recordType>
+</EntitlementProcess>
+`,
 		"featureParameters/Enabled.featureParameterBoolean-meta.xml": `<?xml version="1.0" encoding="UTF-8"?>
 <FeatureParameterBoolean xmlns="http://soap.sforce.com/2006/04/metadata">
     <dataflowDirection>SubscriberToLmo</dataflowDirection>

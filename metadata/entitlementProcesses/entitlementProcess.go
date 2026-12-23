@@ -25,13 +25,16 @@ type EntitlementProcess struct {
 	Active                    *BooleanText                  `xml:"active"`
 	BusinessHours             *TextLiteral                  `xml:"businessHours"`
 	Description               *TextLiteral                  `xml:"description"`
+	EntitlementRules          []EntitlementRule             `xml:"entitlementRules"`
 	EntryStartDateField       *TextLiteral                  `xml:"entryStartDateField"`
 	ExitCriteriaBooleanFilter *TextLiteral                  `xml:"exitCriteriaBooleanFilter"`
 	ExitCriteriaFilterItems   []FilterItem                  `xml:"exitCriteriaFilterItems"`
 	ExitCriteriaFormula       *TextLiteral                  `xml:"exitCriteriaFormula"`
+	IsRecordTypeApplied       *BooleanText                  `xml:"isRecordTypeApplied"`
 	IsVersionDefault          *BooleanText                  `xml:"isVersionDefault"`
 	Milestones                []EntitlementProcessMilestone `xml:"milestones"`
 	Name                      *TextLiteral                  `xml:"name"`
+	RecordType                *TextLiteral                  `xml:"recordType"`
 	VersionMaster             *TextLiteral                  `xml:"versionMaster"`
 	VersionNotes              *TextLiteral                  `xml:"versionNotes"`
 	VersionNumber             *IntegerText                  `xml:"versionNumber"`
@@ -39,17 +42,45 @@ type EntitlementProcess struct {
 
 // EntitlementProcessMilestone is one milestone of an entitlement process.
 type EntitlementProcessMilestone struct {
+	AgreementType                *TextLiteral                             `xml:"agreementType"`
 	BusinessHours                *TextLiteral                             `xml:"businessHours"`
 	CriteriaBooleanFilter        *TextLiteral                             `xml:"criteriaBooleanFilter"`
+	IsAgentic                    *BooleanText                             `xml:"isAgentic"`
 	IsDisplayedOnLinkedEntity    *BooleanText                             `xml:"isDisplayedOnLinkedEntity"`
+	MilestoneCompletionCriteria  []MilestoneCompletionCriteria            `xml:"milestoneCompletionCriteria"`
 	MilestoneCriteriaFilterItems []FilterItem                             `xml:"milestoneCriteriaFilterItems"`
 	MilestoneCriteriaFormula     *TextLiteral                             `xml:"milestoneCriteriaFormula"`
 	MilestoneName                *TextLiteral                             `xml:"milestoneName"`
+	MilestonePauseCriteria       []MilestonePauseCriteria                 `xml:"milestonePauseCriteria"`
 	MinutesCustomClass           *TextLiteral                             `xml:"minutesCustomClass"`
 	MinutesToComplete            *IntegerText                             `xml:"minutesToComplete"`
 	SuccessActions               []WorkflowActionReference                `xml:"successActions"`
 	TimeTriggers                 []EntitlementProcessMilestoneTimeTrigger `xml:"timeTriggers"`
 	UseCriteriaStartTime         *BooleanText                             `xml:"useCriteriaStartTime"`
+}
+
+// EntitlementRule selects the records an entitlement applies to.
+type EntitlementRule struct {
+	CriteriaBooleanFilter *TextLiteral `xml:"criteriaBooleanFilter"`
+	CriteriaFilterItems   []FilterItem `xml:"criteriaFilterItems"`
+	EntitlementName       *TextLiteral `xml:"entitlementName"`
+	Order                 *IntegerText `xml:"order"`
+}
+
+// MilestoneCompletionCriteria is a condition that completes a milestone.
+type MilestoneCompletionCriteria struct {
+	CriteriaBooleanFilter        *TextLiteral `xml:"criteriaBooleanFilter"`
+	CriteriaObjectName           *TextLiteral `xml:"criteriaObjectName"`
+	CriteriaObjectType           *TextLiteral `xml:"criteriaObjectType"`
+	MilestoneCriteriaFilterItems []FilterItem `xml:"milestoneCriteriaFilterItems"`
+	MilestoneCriteriaFormula     *TextLiteral `xml:"milestoneCriteriaFormula"`
+}
+
+// MilestonePauseCriteria is a condition that pauses a milestone.
+type MilestonePauseCriteria struct {
+	CriteriaBooleanFilter        *TextLiteral `xml:"criteriaBooleanFilter"`
+	MilestoneCriteriaFilterItems []FilterItem `xml:"milestoneCriteriaFilterItems"`
+	MilestoneCriteriaFormula     *TextLiteral `xml:"milestoneCriteriaFormula"`
 }
 
 // EntitlementProcessMilestoneTimeTrigger runs workflow actions at a time
