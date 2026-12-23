@@ -77,3 +77,19 @@ type Template struct {
 	Name       TextLiteral        `xml:"name"`
 	Properties []TemplateProperty `xml:"properties"`
 }
+
+// PlatformActionList is the list of actions of a Lightning app page, in the
+// order they appear.
+type PlatformActionList struct {
+	ActionListContext       TextLiteral              `xml:"actionListContext"`
+	PlatformActionListItems []PlatformActionListItem `xml:"platformActionListItems"`
+	RelatedSourceEntity     *TextLiteral             `xml:"relatedSourceEntity"`
+}
+
+// PlatformActionListItem is one action of a PlatformActionList.
+type PlatformActionListItem struct {
+	ActionName TextLiteral  `xml:"actionName"`
+	ActionType TextLiteral  `xml:"actionType"`
+	SortOrder  TextLiteral  `xml:"sortOrder"`
+	Subtype    *TextLiteral `xml:"subtype"`
+}

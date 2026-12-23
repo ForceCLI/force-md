@@ -23,9 +23,12 @@ type FlexiPage struct {
 	FlexiPageRegions []FlexiPageRegion `xml:"flexiPageRegions"`
 	MasterLabel      TextLiteral       `xml:"masterLabel"`
 	ParentFlexiPage  *TextLiteral      `xml:"parentFlexiPage"`
-	SobjectType      *TextLiteral      `xml:"sobjectType"`
-	Template         Template          `xml:"template"`
-	FlexiPageType    TextLiteral       `xml:"type"`
+	// Salesforce spells the element platformActionlist, with a lowercase l,
+	// at every API version; a Layout's is platformActionList.
+	PlatformActionlist *PlatformActionList `xml:"platformActionlist"`
+	SobjectType        *TextLiteral        `xml:"sobjectType"`
+	Template           Template            `xml:"template"`
+	FlexiPageType      TextLiteral         `xml:"type"`
 }
 
 func (c *FlexiPage) SetMetadata(m metadata.MetadataInfo) {
