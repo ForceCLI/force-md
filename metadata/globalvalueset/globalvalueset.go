@@ -18,10 +18,12 @@ func init() {
 type ValueFilter func(CustomValue) bool
 
 type CustomValue struct {
-	FullName string       `xml:"fullName"`
-	Default  BooleanText  `xml:"default"`
-	IsActive *BooleanText `xml:"isActive"`
-	Label    string       `xml:"label"`
+	FullName    string       `xml:"fullName"`
+	Color       *TextLiteral `xml:"color"`
+	Default     BooleanText  `xml:"default"`
+	Description *TextLiteral `xml:"description"`
+	IsActive    *BooleanText `xml:"isActive"`
+	Label       string       `xml:"label"`
 }
 
 type GlobalValueSet struct {
