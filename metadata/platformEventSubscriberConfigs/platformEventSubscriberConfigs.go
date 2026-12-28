@@ -18,7 +18,7 @@ type PlatformEventSubscriberConfig struct {
 	metadata.MetadataInfo
 	XMLName   xml.Name `xml:"PlatformEventSubscriberConfig"`
 	Xmlns     string   `xml:"xmlns,attr"`
-	BatchSize struct {
+	BatchSize *struct {
 		Text string `xml:",chardata"`
 	} `xml:"batchSize"`
 	IsProtected *BooleanText `xml:"isProtected"`

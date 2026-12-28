@@ -51,7 +51,7 @@ type CustomNotificationType struct {
 	Mobile struct {
 		Text string `xml:",chardata"`
 	} `xml:"mobile"`
-	Slack struct {
+	Slack *struct {
 		Text string `xml:",chardata"`
 	} `xml:"slack"`
 }

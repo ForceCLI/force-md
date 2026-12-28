@@ -167,3 +167,54 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 		})
 	}
 }
+
+// An element a component may leave out is written only when its file has it.
+// These were written empty (<slack/>) for a file without them.
+func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
+	cases := []struct {
+		name    string
+		root    string
+		body    string
+		open    func(string) (metadata.RegisterableMetadata, error)
+		element string
+	}{
+		{
+			name: "CustomNotificationType", root: "CustomNotificationType",
+			body:    `<customNotifTypeName>Type</customNotifTypeName><desktop>true</desktop><masterLabel>Type</masterLabel><mobile>false</mobile>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return notificationtypes.Open(p) },
+			element: "<slack",
+		},
+		{
+			name: "ExternalDataSource", root: "ExternalDataSource",
+			body:    `<label>Source</label><principalType>Anonymous</principalType><protocol>NoAuthentication</protocol><type>OData4</type>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return dataSources.Open(p) },
+			element: "<isWritable",
+		},
+		{
+			name: "PlatformEventSubscriberConfig", root: "PlatformEventSubscriberConfig",
+			body:    `<masterLabel>Config</masterLabel><platformEventConsumer>OrderTrigger</platformEventConsumer>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return platformEventSubscriberConfigs.Open(p) },
+			element: "<batchSize",
+		},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "Component")
+			content := `<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<` + c.root + ` xmlns="http://soap.sforce.com/2006/04/metadata">` + c.body + `</` + c.root + ">\n"
+			if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+				t.Fatal(err)
+			}
+			component, err := c.open(path)
+			if err != nil {
+				t.Fatalf("Open: %v", err)
+			}
+			written, err := writer.Marshal(component)
+			if err != nil {
+				t.Fatalf("Marshal: %v", err)
+			}
+			if strings.Contains(string(written), c.element) {
+				t.Errorf("written file has %s>, which its file lacks:\n%s", c.element, written)
+			}
+		})
+	}
+}

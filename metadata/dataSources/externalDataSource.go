@@ -39,7 +39,7 @@ type ExternalDataSource struct {
 		SystemVersion      *TextLiteral `xml:"systemVersion"`
 		Type               *TextLiteral `xml:"type"`
 	} `xml:"externalDataSrcDescriptors"`
-	IsWritable struct {
+	IsWritable *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isWritable"`
 	Label struct {
