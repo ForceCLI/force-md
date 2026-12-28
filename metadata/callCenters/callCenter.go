@@ -16,16 +16,35 @@ func init() {
 
 type CallCenter struct {
 	metadata.MetadataInfo
-	XMLName           xml.Name            `xml:"CallCenter"`
-	Xmlns             string              `xml:"xmlns,attr"`
-	Xsi               string              `xml:"xmlns:xsi,attr,omitempty"`
-	AdapterUrl        *TextLiteral        `xml:"adapterUrl"`
-	CustomSettings    *TextLiteral        `xml:"customSettings"`
-	DisplayName       *TextLiteral        `xml:"displayName"`
-	DisplayNameLabel  *TextLiteral        `xml:"displayNameLabel"`
-	InternalNameLabel *TextLiteral        `xml:"internalNameLabel"`
-	Sections          []CallCenterSection `xml:"sections"`
-	Version           *TextLiteral        `xml:"version"`
+	XMLName                    xml.Name                         `xml:"CallCenter"`
+	Xmlns                      string                           `xml:"xmlns,attr"`
+	Xsi                        string                           `xml:"xmlns:xsi,attr,omitempty"`
+	AdapterUrl                 *TextLiteral                     `xml:"adapterUrl"`
+	ContactCenterChannels      []CallCenterContactCenterChannel `xml:"contactCenterChannels"`
+	CustomSettings             *TextLiteral                     `xml:"customSettings"`
+	DisplayName                *TextLiteral                     `xml:"displayName"`
+	DisplayNameLabel           *TextLiteral                     `xml:"displayNameLabel"`
+	InternalNameLabel          *TextLiteral                     `xml:"internalNameLabel"`
+	Sections                   []CallCenterSection              `xml:"sections"`
+	VendorCallCenterStatusMaps []CallCenterVendorStatusMap      `xml:"vendorCallCenterStatusMaps"`
+	Version                    *TextLiteral                     `xml:"version"`
+}
+
+// CallCenterContactCenterChannel is a channel of a contact center.
+type CallCenterContactCenterChannel struct {
+	Channel                   *TextLiteral `xml:"channel"`
+	ContactCenter             *TextLiteral `xml:"contactCenter"`
+	OmniCallbackFallbackQueue *TextLiteral `xml:"omniCallbackFallbackQueue"`
+	OmniCallbackHandler       *TextLiteral `xml:"omniCallbackHandler"`
+	VoiceMailFallbackQueue    *TextLiteral `xml:"voiceMailFallbackQueue"`
+	VoiceMailHandler          *TextLiteral `xml:"voiceMailHandler"`
+}
+
+// CallCenterVendorStatusMap maps a status of the telephony vendor to a
+// presence status.
+type CallCenterVendorStatusMap struct {
+	ExternalStatus        *TextLiteral `xml:"externalStatus"`
+	ServicePresenceStatus *TextLiteral `xml:"servicePresenceStatus"`
 }
 
 type CallCenterSection struct {

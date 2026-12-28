@@ -23,13 +23,14 @@ type Value struct {
 
 type CustomMetadata struct {
 	metadata.MetadataInfo
-	XMLName   xml.Name    `xml:"CustomMetadata"`
-	Xmlns     string      `xml:"xmlns,attr"`
-	Xsi       string      `xml:"xmlns:xsi,attr,omitempty"`
-	Xsd       string      `xml:"xmlns:xsd,attr,omitempty"`
-	Label     string      `xml:"label"`
-	Protected BooleanText `xml:"protected"`
-	Values    []Value     `xml:"values"`
+	XMLName     xml.Name     `xml:"CustomMetadata"`
+	Xmlns       string       `xml:"xmlns,attr"`
+	Xsi         string       `xml:"xmlns:xsi,attr,omitempty"`
+	Xsd         string       `xml:"xmlns:xsd,attr,omitempty"`
+	Description *TextLiteral `xml:"description"`
+	Label       string       `xml:"label"`
+	Protected   BooleanText  `xml:"protected"`
+	Values      []Value      `xml:"values"`
 }
 
 func (c *CustomMetadata) SetMetadata(m metadata.MetadataInfo) {

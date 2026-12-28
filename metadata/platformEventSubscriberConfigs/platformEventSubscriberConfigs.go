@@ -21,6 +21,7 @@ type PlatformEventSubscriberConfig struct {
 	BatchSize struct {
 		Text string `xml:",chardata"`
 	} `xml:"batchSize"`
+	IsProtected *BooleanText `xml:"isProtected"`
 	MasterLabel struct {
 		Text string `xml:",chardata"`
 	} `xml:"masterLabel"`

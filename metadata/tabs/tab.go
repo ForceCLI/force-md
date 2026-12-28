@@ -64,6 +64,9 @@ type CustomTab struct {
 	Page *struct {
 		Text string `xml:",chardata"`
 	} `xml:"page"`
+	Scontrol *struct {
+		Text string `xml:",chardata"`
+	} `xml:"scontrol"`
 	SplashPageLink *struct {
 		Text string `xml:",chardata"`
 	} `xml:"splashPageLink"`

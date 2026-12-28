@@ -27,7 +27,18 @@ type ExternalDataSource struct {
 		HeaderFieldValue TextLiteral  `xml:"headerFieldValue"`
 		IsActive         *TextLiteral `xml:"isActive"`
 	} `xml:"customHttpHeaders"`
-	Endpoint   *TextLiteral `xml:"endpoint"`
+	Endpoint                   *TextLiteral `xml:"endpoint"`
+	ExternalDataSrcDescriptors []struct {
+		FullName           *TextLiteral `xml:"fullName"`
+		CustomObject       *TextLiteral `xml:"customObject"`
+		Descriptor         *TextLiteral `xml:"descriptor"`
+		DescriptorVersion  *TextLiteral `xml:"descriptorVersion"`
+		DeveloperName      *TextLiteral `xml:"developerName"`
+		ExternalDataSource *TextLiteral `xml:"externalDataSource"`
+		Subtype            *TextLiteral `xml:"subtype"`
+		SystemVersion      *TextLiteral `xml:"systemVersion"`
+		Type               *TextLiteral `xml:"type"`
+	} `xml:"externalDataSrcDescriptors"`
 	IsWritable struct {
 		Text string `xml:",chardata"`
 	} `xml:"isWritable"`

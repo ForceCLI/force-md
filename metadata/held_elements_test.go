@@ -1,0 +1,169 @@
+package metadata_test
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/ForceCLI/force-md/metadata"
+	"github.com/ForceCLI/force-md/metadata/callCenters"
+	"github.com/ForceCLI/force-md/metadata/customPermissions"
+	"github.com/ForceCLI/force-md/metadata/custommetadata"
+	dataSources "github.com/ForceCLI/force-md/metadata/dataSources"
+	externalCredentials "github.com/ForceCLI/force-md/metadata/externalCredentials"
+	"github.com/ForceCLI/force-md/metadata/lightningOutApps"
+	notificationtypes "github.com/ForceCLI/force-md/metadata/notificationtypes"
+	"github.com/ForceCLI/force-md/metadata/permissionsetgroup"
+	"github.com/ForceCLI/force-md/metadata/platformEventSubscriberConfigs"
+	queues "github.com/ForceCLI/force-md/metadata/queues"
+	"github.com/ForceCLI/force-md/metadata/skills"
+	tabs "github.com/ForceCLI/force-md/metadata/tabs"
+	"github.com/ForceCLI/force-md/writer"
+)
+
+// Each file holds the elements of the Metadata API WSDL that these types'
+// structures did not have, and writing the structure read from it keeps them.
+func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
+	cases := []struct {
+		name     string
+		root     string
+		body     string
+		open     func(string) (metadata.RegisterableMetadata, error)
+		elements []string
+	}{
+		{
+			name: "PermissionSetGroup", root: "PermissionSetGroup",
+			body:     `<label>Group</label><mutingPermissionSets>Muted</mutingPermissionSets><permissionSets>Granted</permissionSets>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return permissionsetgroup.Open(p) },
+			elements: []string{"<mutingPermissionSets>Muted</mutingPermissionSets>"},
+		},
+		{
+			name: "PlatformEventSubscriberConfig", root: "PlatformEventSubscriberConfig",
+			body:     `<batchSize>100</batchSize><isProtected>false</isProtected><masterLabel>Config</masterLabel><platformEventConsumer>OrderTrigger</platformEventConsumer>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return platformEventSubscriberConfigs.Open(p) },
+			elements: []string{"<isProtected>false</isProtected>"},
+		},
+		{
+			name: "LightningOutApp", root: "LightningOutApp",
+			body:     `<isEnabled>true</isEnabled><isProtected>false</isProtected>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return lightningOutApps.Open(p) },
+			elements: []string{"<isProtected>false</isProtected>"},
+		},
+		{
+			name: "CustomMetadata", root: "CustomMetadata",
+			body:     `<description>About the record</description><label>Record</label><protected>false</protected>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return custommetadata.Open(p) },
+			elements: []string{"<description>About the record</description>"},
+		},
+		{
+			name: "Skill", root: "Skill",
+			body:     `<label>Spanish</label><skillType>Language</skillType>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return skills.Open(p) },
+			elements: []string{"<skillType>Language</skillType>"},
+		},
+		{
+			name: "CustomTab", root: "CustomTab",
+			body:     `<label>Tab</label><motif>Custom1: Heart</motif><scontrol>Control</scontrol>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return tabs.Open(p) },
+			elements: []string{"<scontrol>Control</scontrol>"},
+		},
+		{
+			name: "Queue", root: "Queue",
+			body: `<doesIncludeBosses>true</doesIncludeBosses><doesSendEmailToMembers>false</doesSendEmailToMembers><name>Queue</name><queueMembers><roleAndSubordinatesInternal><roleAndSubordinateInternal>CEO</roleAndSubordinateInternal></roleAndSubordinatesInternal></queueMembers><queueRoutingConfig>Routing</queueRoutingConfig>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return queues.Open(p) },
+			elements: []string{
+				"<doesIncludeBosses>true</doesIncludeBosses>",
+				"<roleAndSubordinateInternal>CEO</roleAndSubordinateInternal>",
+				"<queueRoutingConfig>Routing</queueRoutingConfig>",
+			},
+		},
+		{
+			name: "CustomPermission", root: "CustomPermission",
+			body: `<connectedApp>App</connectedApp><externalClientApplication>Client</externalClientApplication><isLicensed>false</isLicensed><label>Permission</label><requiredPermission><customPermission>Other</customPermission><dependency>true</dependency></requiredPermission>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return customPermissions.Open(p) },
+			elements: []string{
+				"<connectedApp>App</connectedApp>",
+				"<externalClientApplication>Client</externalClientApplication>",
+				"<customPermission>Other</customPermission>",
+				"<dependency>true</dependency>",
+			},
+		},
+		{
+			name: "ExternalCredential", root: "ExternalCredential",
+			body: `<authenticationProtocol>Custom</authenticationProtocol><description>About it</description><externalCredentialParameters><authProvider>Provider</authProvider><externalAuthIdentityProvider>Identity</externalAuthIdentityProvider><parameterName>Name</parameterName><parameterType>AuthProvider</parameterType></externalCredentialParameters><label>Credential</label>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return externalCredentials.Open(p) },
+			elements: []string{
+				"<description>About it</description>",
+				"<authProvider>Provider</authProvider>",
+				"<externalAuthIdentityProvider>Identity</externalAuthIdentityProvider>",
+			},
+		},
+		{
+			name: "CustomNotificationType", root: "CustomNotificationType",
+			body: `<actionGroups><actions><actionLabel>Open</actionLabel><actionName>Open_It</actionName><actionTarget>Target</actionTarget><actionType>Link</actionType></actions><groupName>Group</groupName></actionGroups><customNotifTypeName>Type</customNotifTypeName><description>About it</description><desktop>true</desktop><masterLabel>Type</masterLabel><mobile>true</mobile><slack>false</slack>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return notificationtypes.Open(p) },
+			elements: []string{
+				"<actionLabel>Open</actionLabel>",
+				"<actionName>Open_It</actionName>",
+				"<actionTarget>Target</actionTarget>",
+				"<actionType>Link</actionType>",
+				"<groupName>Group</groupName>",
+				"<description>About it</description>",
+			},
+		},
+		{
+			name: "CallCenter", root: "CallCenter",
+			body: `<adapterUrl>https://example.com</adapterUrl><contactCenterChannels><channel>Voice</channel><contactCenter>Center</contactCenter><omniCallbackFallbackQueue>Fallback</omniCallbackFallbackQueue><omniCallbackHandler>Handler</omniCallbackHandler><voiceMailFallbackQueue>Mail</voiceMailFallbackQueue><voiceMailHandler>MailHandler</voiceMailHandler></contactCenterChannels><displayName>Center</displayName><vendorCallCenterStatusMaps><externalStatus>Busy</externalStatus><servicePresenceStatus>Away</servicePresenceStatus></vendorCallCenterStatusMaps><version>1</version>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return callCenters.Open(p) },
+			elements: []string{
+				"<channel>Voice</channel>",
+				"<contactCenter>Center</contactCenter>",
+				"<omniCallbackFallbackQueue>Fallback</omniCallbackFallbackQueue>",
+				"<omniCallbackHandler>Handler</omniCallbackHandler>",
+				"<voiceMailFallbackQueue>Mail</voiceMailFallbackQueue>",
+				"<voiceMailHandler>MailHandler</voiceMailHandler>",
+				"<externalStatus>Busy</externalStatus>",
+				"<servicePresenceStatus>Away</servicePresenceStatus>",
+			},
+		},
+		{
+			name: "ExternalDataSource", root: "ExternalDataSource",
+			body: `<endpoint>https://example.com</endpoint><externalDataSrcDescriptors><fullName>Source.Descriptor</fullName><customObject>Thing__x</customObject><descriptor>{}</descriptor><descriptorVersion>1</descriptorVersion><developerName>Descriptor</developerName><externalDataSource>Source</externalDataSource><subtype>Sub</subtype><systemVersion>2</systemVersion><type>Kind</type></externalDataSrcDescriptors><isWritable>false</isWritable><label>Source</label><principalType>Anonymous</principalType><protocol>NoAuthentication</protocol><type>OData4</type>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return dataSources.Open(p) },
+			elements: []string{
+				"<fullName>Source.Descriptor</fullName>",
+				"<customObject>Thing__x</customObject>",
+				"<descriptor>{}</descriptor>",
+				"<descriptorVersion>1</descriptorVersion>",
+				"<developerName>Descriptor</developerName>",
+				"<externalDataSource>Source</externalDataSource>",
+				"<subtype>Sub</subtype>",
+				"<systemVersion>2</systemVersion>",
+				"<type>Kind</type>",
+			},
+		},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			path := filepath.Join(t.TempDir(), "Component")
+			content := `<?xml version="1.0" encoding="UTF-8"?>` + "\n" + `<` + c.root + ` xmlns="http://soap.sforce.com/2006/04/metadata">` + c.body + `</` + c.root + ">\n"
+			if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+				t.Fatal(err)
+			}
+			component, err := c.open(path)
+			if err != nil {
+				t.Fatalf("Open: %v", err)
+			}
+			written, err := writer.Marshal(component)
+			if err != nil {
+				t.Fatalf("Marshal: %v", err)
+			}
+			for _, element := range c.elements {
+				if !strings.Contains(string(written), element) {
+					t.Errorf("written file has no %s:\n%s", element, written)
+				}
+			}
+		})
+	}
+}

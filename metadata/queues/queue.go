@@ -17,6 +17,9 @@ type RoleAndSubordinates struct {
 	RoleAndSubordinate []string `xml:"roleAndSubordinate"`
 }
 
+type RoleAndSubordinatesInternal struct {
+	RoleAndSubordinateInternal []string `xml:"roleAndSubordinateInternal"`
+}
 type Roles struct {
 	Role []string `xml:"role"`
 }
@@ -42,6 +45,9 @@ type Queue struct {
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
+	DoesIncludeBosses *struct {
+		Text string `xml:",chardata"`
+	} `xml:"doesIncludeBosses"`
 	DoesSendEmailToMembers struct {
 		Text string `xml:",chardata"`
 	} `xml:"doesSendEmailToMembers"`
@@ -49,16 +55,20 @@ type Queue struct {
 	Name  struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	QueueMembers *QueueMembers `xml:"queueMembers"`
-	QueueSobject SobjectTypes  `xml:"queueSobject"`
+	QueueMembers       *QueueMembers `xml:"queueMembers"`
+	QueueRoutingConfig *struct {
+		Text string `xml:",chardata"`
+	} `xml:"queueRoutingConfig"`
+	QueueSobject SobjectTypes `xml:"queueSobject"`
 }
 
 // QueueMembers lists the roles, groups and users that are members of a queue.
 type QueueMembers struct {
-	PublicGroups        *PublicGroups        `xml:"publicGroups"`
-	RoleAndSubordinates *RoleAndSubordinates `xml:"roleAndSubordinates"`
-	Roles               *Roles               `xml:"roles"`
-	Users               *Users               `xml:"users"`
+	PublicGroups                *PublicGroups                `xml:"publicGroups"`
+	RoleAndSubordinates         *RoleAndSubordinates         `xml:"roleAndSubordinates"`
+	RoleAndSubordinatesInternal *RoleAndSubordinatesInternal `xml:"roleAndSubordinatesInternal"`
+	Roles                       *Roles                       `xml:"roles"`
+	Users                       *Users                       `xml:"users"`
 }
 
 func (c *Queue) SetMetadata(m metadata.MetadataInfo) {

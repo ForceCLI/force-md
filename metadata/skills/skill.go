@@ -21,6 +21,7 @@ type Skill struct {
 	Assignments *SkillAssignments `xml:"assignments"`
 	Description *TextLiteral      `xml:"description"`
 	Label       *TextLiteral      `xml:"label"`
+	SkillType   *TextLiteral      `xml:"skillType"`
 }
 
 type SkillAssignments struct {

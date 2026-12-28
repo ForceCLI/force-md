@@ -26,6 +26,7 @@ type LightningOutApp struct {
 	ApplicationName *TextLiteral                `xml:"applicationName"`
 	Components      []LightningOutAppComponents `xml:"components"`
 	IsEnabled       *BooleanText                `xml:"isEnabled"`
+	IsProtected     *BooleanText                `xml:"isProtected"`
 	Runtime         *TextLiteral                `xml:"runtime"`
 }
 

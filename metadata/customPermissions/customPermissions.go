@@ -15,17 +15,31 @@ func init() {
 
 type CustomPermission struct {
 	metadata.MetadataInfo
-	XMLName     xml.Name `xml:"CustomPermission"`
-	Xmlns       string   `xml:"xmlns,attr"`
+	XMLName      xml.Name `xml:"CustomPermission"`
+	Xmlns        string   `xml:"xmlns,attr"`
+	ConnectedApp *struct {
+		Text string `xml:",chardata"`
+	} `xml:"connectedApp"`
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
+	ExternalClientApplication *struct {
+		Text string `xml:",chardata"`
+	} `xml:"externalClientApplication"`
 	IsLicensed struct {
 		Text string `xml:",chardata"`
 	} `xml:"isLicensed"`
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
+	RequiredPermission []struct {
+		CustomPermission struct {
+			Text string `xml:",chardata"`
+		} `xml:"customPermission"`
+		Dependency struct {
+			Text string `xml:",chardata"`
+		} `xml:"dependency"`
+	} `xml:"requiredPermission"`
 }
 
 func (c *CustomPermission) SetMetadata(m metadata.MetadataInfo) {

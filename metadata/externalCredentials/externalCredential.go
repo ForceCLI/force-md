@@ -20,13 +20,22 @@ type ExternalCredential struct {
 	AuthenticationProtocol struct {
 		Text string `xml:",chardata"`
 	} `xml:"authenticationProtocol"`
+	Description *struct {
+		Text string `xml:",chardata"`
+	} `xml:"description"`
 	ExternalCredentialParameters []struct {
+		AuthProvider *struct {
+			Text string `xml:",chardata"`
+		} `xml:"authProvider"`
 		Certificate *struct {
 			Text string `xml:",chardata"`
 		} `xml:"certificate"`
 		Description *struct {
 			Text string `xml:",chardata"`
 		} `xml:"description"`
+		ExternalAuthIdentityProvider *struct {
+			Text string `xml:",chardata"`
+		} `xml:"externalAuthIdentityProvider"`
 		ParameterGroup *struct {
 			Text string `xml:",chardata"`
 		} `xml:"parameterGroup"`
