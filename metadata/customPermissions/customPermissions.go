@@ -26,10 +26,10 @@ type CustomPermission struct {
 	ExternalClientApplication *struct {
 		Text string `xml:",chardata"`
 	} `xml:"externalClientApplication"`
-	IsLicensed struct {
+	IsLicensed *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isLicensed"`
-	Label struct {
+	Label *struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	RequiredPermission []struct {

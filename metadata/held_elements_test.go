@@ -169,7 +169,8 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 }
 
 // An element a component may leave out is written only when its file has it.
-// These were written empty (<slack/>) for a file without them.
+// These were written empty (<slack/>) for a file without them. An org
+// accepts a custom permission or a permission set group without a label.
 func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -195,6 +196,24 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    `<masterLabel>Config</masterLabel><platformEventConsumer>OrderTrigger</platformEventConsumer>`,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return platformEventSubscriberConfigs.Open(p) },
 			element: "<batchSize",
+		},
+		{
+			name: "CustomPermission isLicensed", root: "CustomPermission",
+			body:    `<label>Permission</label>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return customPermissions.Open(p) },
+			element: "<isLicensed",
+		},
+		{
+			name: "CustomPermission label", root: "CustomPermission",
+			body:    `<description>Permission</description>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return customPermissions.Open(p) },
+			element: "<label",
+		},
+		{
+			name: "PermissionSetGroup label", root: "PermissionSetGroup",
+			body:    `<permissionSets>Sales</permissionSets>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return permissionsetgroup.Open(p) },
+			element: "<label",
 		},
 	}
 	for _, c := range cases {

@@ -28,7 +28,7 @@ type PermissionSetGroup struct {
 	HasActivationRequired *struct {
 		Text string `xml:",chardata"`
 	} `xml:"hasActivationRequired"`
-	Label struct {
+	Label *struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	MutingPermissionSets PermissionSetList `xml:"mutingPermissionSets"`
