@@ -90,3 +90,27 @@ func TestDuplicateRuleObjectMappingRoundTrip(t *testing.T) {
 </DuplicateRule>
 `)
 }
+
+// A filter item that compares a field with another field has a valueField
+// and no value.
+func TestDuplicateRuleFilterItemWithValueFieldRoundTrip(t *testing.T) {
+	assertRoundTrip(t, `<?xml version="1.0" encoding="UTF-8"?>
+<DuplicateRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionOnInsert>Allow</actionOnInsert>
+    <actionOnUpdate>Allow</actionOnUpdate>
+    <duplicateRuleFilter>
+        <duplicateRuleFilterItems>
+            <field>BillingCity</field>
+            <operation>equals</operation>
+            <valueField>ShippingCity</valueField>
+            <sortOrder>1</sortOrder>
+            <table>Account</table>
+        </duplicateRuleFilterItems>
+    </duplicateRuleFilter>
+    <isActive>true</isActive>
+    <masterLabel>City</masterLabel>
+    <securityOption>EnforceSharingRules</securityOption>
+    <sortOrder>1</sortOrder>
+</DuplicateRule>
+`)
+}

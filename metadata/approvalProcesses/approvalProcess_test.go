@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 
 	"github.com/ForceCLI/force-md/internal"
@@ -219,4 +220,20 @@ func TestWriteKeepsTheOrderSalesforceWrites(t *testing.T) {
 	written, err := internal.Marshal(process)
 	require.NoError(t, err)
 	assert.Equal(t, orderedApprovalProcess, string(written))
+}
+
+// A criteria item that compares a field with another field keeps its
+// valueField, and the process keeps its post template.
+func TestWriteKeepsValueFieldsAndThePostTemplate(t *testing.T) {
+	contents := strings.Replace(orderedApprovalProcess, `                <value>Reopened</value>`, `                <valueField>Request__c.Prior_Status__c</valueField>`, 1)
+	contents = strings.Replace(contents, `            <value>Reopened</value>`, `            <valueField>Request__c.Prior_Status__c</valueField>`, 1)
+	contents = strings.Replace(contents, `    <processOrder>1</processOrder>`, "    <postTemplate>Approvals/Posted</postTemplate>\n    <processOrder>1</processOrder>", 1)
+	require.Equal(t, 2, strings.Count(contents, "<valueField>"))
+	path := filepath.Join(t.TempDir(), "Request__c.Request_Approval.approvalProcess")
+	require.NoError(t, os.WriteFile(path, []byte(contents), 0644))
+	process, err := Open(path)
+	require.NoError(t, err)
+	written, err := internal.Marshal(process)
+	require.NoError(t, err)
+	assert.Equal(t, contents, string(written))
 }

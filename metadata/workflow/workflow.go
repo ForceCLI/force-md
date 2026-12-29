@@ -70,7 +70,8 @@ type Rule struct {
 		Operation struct {
 			Text string `xml:",chardata"`
 		} `xml:"operation"`
-		Value *TextLiteral `xml:"value"`
+		Value      *TextLiteral `xml:"value"`
+		ValueField *TextLiteral `xml:"valueField"`
 	} `xml:"criteriaItems"`
 	Description                *TextLiteral `xml:"description"`
 	FailedMigrationToolVersion *TextLiteral `xml:"failedMigrationToolVersion"`

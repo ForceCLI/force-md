@@ -3,6 +3,7 @@ package standardvalueset
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 )
@@ -18,6 +19,7 @@ type StandardValue struct {
 	FullName struct {
 		Text string `xml:",chardata"`
 	} `xml:"fullName"`
+	Color   *TextLiteral `xml:"color"`
 	Default struct {
 		Text string `xml:",chardata"`
 	} `xml:"default"`
@@ -54,6 +56,7 @@ type StandardValue struct {
 	ReverseRole *struct {
 		Text string `xml:",chardata"`
 	} `xml:"reverseRole"`
+	Reviewed   *TextLiteral `xml:"reviewed"`
 	AllowEmail *struct {
 		Text string `xml:",chardata"`
 	} `xml:"allowEmail"`

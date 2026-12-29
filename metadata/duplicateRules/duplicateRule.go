@@ -27,11 +27,12 @@ type DuplicateRule struct {
 		Nil           string        `xml:"xsi:nil,attr,omitempty"`
 		BooleanFilter *NillableText `xml:"booleanFilter"`
 		Items         []struct {
-			Field     TextLiteral `xml:"field"`
-			Operation TextLiteral `xml:"operation"`
-			Value     TextLiteral `xml:"value"`
-			SortOrder TextLiteral `xml:"sortOrder"`
-			Table     TextLiteral `xml:"table"`
+			Field      TextLiteral  `xml:"field"`
+			Operation  TextLiteral  `xml:"operation"`
+			Value      *TextLiteral `xml:"value"`
+			ValueField *TextLiteral `xml:"valueField"`
+			SortOrder  TextLiteral  `xml:"sortOrder"`
+			Table      TextLiteral  `xml:"table"`
 		} `xml:"duplicateRuleFilterItems"`
 	} `xml:"duplicateRuleFilter"`
 	DuplicateRuleMatchRules []struct {

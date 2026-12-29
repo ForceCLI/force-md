@@ -66,3 +66,37 @@ func TestWorkflowRoundTrip(t *testing.T) {
 		t.Errorf("round trip changed the workflow:\n%s", out)
 	}
 }
+
+// A rule's criteria item that compares a field with another field keeps its
+// valueField.
+func TestWorkflowRuleCriteriaItemWithValueFieldRoundTrip(t *testing.T) {
+	contents := `<?xml version="1.0" encoding="UTF-8"?>
+<Workflow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <rules>
+        <fullName>City Changed</fullName>
+        <active>true</active>
+        <criteriaItems>
+            <field>Account.BillingCity</field>
+            <operation>notEqual</operation>
+            <valueField>Account.ShippingCity</valueField>
+        </criteriaItems>
+        <triggerType>onAllChanges</triggerType>
+    </rules>
+</Workflow>
+`
+	path := filepath.Join(t.TempDir(), "Account.workflow")
+	if err := os.WriteFile(path, []byte(contents), 0644); err != nil {
+		t.Fatal(err)
+	}
+	w, err := Open(path)
+	if err != nil {
+		t.Fatalf("Open: %v", err)
+	}
+	out, err := internal.Marshal(w)
+	if err != nil {
+		t.Fatalf("Marshal: %v", err)
+	}
+	if string(out) != contents {
+		t.Errorf("round trip changed the workflow:\n%s", out)
+	}
+}

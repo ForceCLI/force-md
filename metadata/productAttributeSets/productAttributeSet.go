@@ -25,8 +25,9 @@ type ProductAttributeSet struct {
 }
 
 type ProductAttributeSetItem struct {
-	Field    *TextLiteral `xml:"field"`
-	Sequence *TextLiteral `xml:"sequence"`
+	Field       *TextLiteral `xml:"field"`
+	IsGroupedBy *TextLiteral `xml:"isGroupedBy"`
+	Sequence    *TextLiteral `xml:"sequence"`
 }
 
 func (p *ProductAttributeSet) SetMetadata(m metadata.MetadataInfo) {

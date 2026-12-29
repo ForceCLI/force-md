@@ -3,6 +3,7 @@ package approvalProcesses
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 )
@@ -81,6 +82,7 @@ type ApprovalProcess struct {
 				Value *struct {
 					Text string `xml:",chardata"`
 				} `xml:"value"`
+				ValueField *TextLiteral `xml:"valueField"`
 			} `xml:"criteriaItems"`
 			Formula *struct {
 				Text string `xml:",chardata"`
@@ -134,6 +136,7 @@ type ApprovalProcess struct {
 			Value *struct {
 				Text string `xml:",chardata"`
 			} `xml:"value"`
+			ValueField *TextLiteral `xml:"valueField"`
 		} `xml:"criteriaItems"`
 		Formula *struct {
 			Text string `xml:",chardata"`
@@ -186,6 +189,7 @@ type ApprovalProcess struct {
 			Text string `xml:",chardata"`
 		} `xml:"userHierarchyField"`
 	} `xml:"nextAutomatedApprover"`
+	PostTemplate *TextLiteral `xml:"postTemplate"`
 	ProcessOrder *struct {
 		Text string `xml:",chardata"`
 	} `xml:"processOrder"`
