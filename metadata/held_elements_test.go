@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/ForceCLI/force-md/metadata"
+	"github.com/ForceCLI/force-md/metadata/approvalProcesses"
 	"github.com/ForceCLI/force-md/metadata/callCenters"
 	"github.com/ForceCLI/force-md/metadata/customPermissions"
 	"github.com/ForceCLI/force-md/metadata/custommetadata"
@@ -174,7 +175,12 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 // These were written empty (<slack/>) for a file without them. An org
 // accepts a custom permission or a permission set group without a label, a
 // queue without doesSendEmailToMembers, a report type without category or
-// deployed, and a remote site setting without disableProtocolSecurity.
+// deployed, a remote site setting without disableProtocolSecurity, and an
+// approval process without the elements of approvalProcessBody's cases.
+// approvalProcessBody is an approval process with the elements an org
+// requires and no other, whose step has an approver and nothing else.
+const approvalProcessBody = `<approvalStep><assignedApprover><approver><type>adhoc</type></approver></assignedApprover></approvalStep><label>Process</label><nextAutomatedApprover><userHierarchyField>Manager</userHierarchyField></nextAutomatedApprover><recordEditability>AdminOnly</recordEditability>`
+
 func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -236,6 +242,60 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    `<baseObject>Account</baseObject><category>accounts</category><label>Accounts</label><sections><columns><field>Name</field><table>Account</table></columns><masterLabel>Accounts</masterLabel></sections>`,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return reportType.Open(p) },
 			element: "<deployed",
+		},
+		{
+			name: "ApprovalProcess active", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<active",
+		},
+		{
+			name: "ApprovalProcess allowRecall", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<allowRecall",
+		},
+		{
+			name: "ApprovalProcess description", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<description",
+		},
+		{
+			name: "ApprovalProcess enableMobileDeviceAccess", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<enableMobileDeviceAccess",
+		},
+		{
+			name: "ApprovalProcess showApprovalHistory", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<showApprovalHistory",
+		},
+		{
+			name: "ApprovalProcess allowDelegate", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<allowDelegate",
+		},
+		{
+			name: "ApprovalProcess name", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<name",
+		},
+		{
+			name: "ApprovalProcess useApproverFieldOfRecordOwner", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<useApproverFieldOfRecordOwner",
+		},
+		{
+			name: "ApprovalProcess step label", root: "ApprovalProcess",
+			body:    approvalProcessBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
+			element: "<label/>",
 		},
 		{
 			name: "RemoteSiteSetting disableProtocolSecurity", root: "RemoteSiteSetting",

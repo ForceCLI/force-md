@@ -19,10 +19,10 @@ type ApprovalProcess struct {
 	metadata.MetadataInfo
 	XMLName xml.Name `xml:"ApprovalProcess"`
 	Xmlns   string   `xml:"xmlns,attr"`
-	Active  struct {
+	Active  *struct {
 		Text string `xml:",chardata"`
 	} `xml:"active"`
-	AllowRecall struct {
+	AllowRecall *struct {
 		Text string `xml:",chardata"`
 	} `xml:"allowRecall"`
 	AllowedSubmitters []struct {
@@ -39,7 +39,7 @@ type ApprovalProcess struct {
 		} `xml:"field"`
 	} `xml:"approvalPageFields"`
 	ApprovalStep []struct {
-		AllowDelegate struct {
+		AllowDelegate *struct {
 			Text string `xml:",chardata"`
 		} `xml:"allowDelegate"`
 		ApprovalActions *struct {
@@ -91,10 +91,10 @@ type ApprovalProcess struct {
 		IfCriteriaNotMet *struct {
 			Text string `xml:",chardata"`
 		} `xml:"ifCriteriaNotMet"`
-		Label struct {
+		Label *struct {
 			Text string `xml:",chardata"`
 		} `xml:"label"`
-		Name struct {
+		Name *struct {
 			Text string `xml:",chardata"`
 		} `xml:"name"`
 		RejectBehavior *struct {
@@ -113,13 +113,13 @@ type ApprovalProcess struct {
 			} `xml:"action"`
 		} `xml:"rejectionActions"`
 	} `xml:"approvalStep"`
-	Description struct {
+	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
 	EmailTemplate *struct {
 		Text string `xml:",chardata"`
 	} `xml:"emailTemplate"`
-	EnableMobileDeviceAccess struct {
+	EnableMobileDeviceAccess *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableMobileDeviceAccess"`
 	EntryCriteria *struct {
@@ -182,7 +182,7 @@ type ApprovalProcess struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
 	NextAutomatedApprover *struct {
-		UseApproverFieldOfRecordOwner struct {
+		UseApproverFieldOfRecordOwner *struct {
 			Text string `xml:",chardata"`
 		} `xml:"useApproverFieldOfRecordOwner"`
 		UserHierarchyField struct {
@@ -206,7 +206,7 @@ type ApprovalProcess struct {
 	RecordEditability struct {
 		Text string `xml:",chardata"`
 	} `xml:"recordEditability"`
-	ShowApprovalHistory struct {
+	ShowApprovalHistory *struct {
 		Text string `xml:",chardata"`
 	} `xml:"showApprovalHistory"`
 }
