@@ -20,7 +20,7 @@ type RemoteSiteSetting struct {
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
-	DisableProtocolSecurity struct {
+	DisableProtocolSecurity *struct {
 		Text string `xml:",chardata"`
 	} `xml:"disableProtocolSecurity"`
 	IsActive struct {

@@ -37,10 +37,10 @@ type ReportType struct {
 	BaseObject struct {
 		Text string `xml:",chardata"`
 	} `xml:"baseObject"`
-	Category struct {
+	Category *struct {
 		Text string `xml:",chardata"`
 	} `xml:"category"`
-	Deployed struct {
+	Deployed *struct {
 		Text string `xml:",chardata"`
 	} `xml:"deployed"`
 	Description *TextLiteral        `xml:"description"`

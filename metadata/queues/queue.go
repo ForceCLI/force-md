@@ -48,7 +48,7 @@ type Queue struct {
 	DoesIncludeBosses *struct {
 		Text string `xml:",chardata"`
 	} `xml:"doesIncludeBosses"`
-	DoesSendEmailToMembers struct {
+	DoesSendEmailToMembers *struct {
 		Text string `xml:",chardata"`
 	} `xml:"doesSendEmailToMembers"`
 	Email *string `xml:"email"`

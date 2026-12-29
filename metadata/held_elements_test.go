@@ -17,6 +17,8 @@ import (
 	"github.com/ForceCLI/force-md/metadata/permissionsetgroup"
 	"github.com/ForceCLI/force-md/metadata/platformEventSubscriberConfigs"
 	queues "github.com/ForceCLI/force-md/metadata/queues"
+	remoteSiteSettings "github.com/ForceCLI/force-md/metadata/remoteSiteSettings"
+	"github.com/ForceCLI/force-md/metadata/reportType"
 	"github.com/ForceCLI/force-md/metadata/skills"
 	tabs "github.com/ForceCLI/force-md/metadata/tabs"
 	"github.com/ForceCLI/force-md/writer"
@@ -170,7 +172,9 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 
 // An element a component may leave out is written only when its file has it.
 // These were written empty (<slack/>) for a file without them. An org
-// accepts a custom permission or a permission set group without a label.
+// accepts a custom permission or a permission set group without a label, a
+// queue without doesSendEmailToMembers, a report type without category or
+// deployed, and a remote site setting without disableProtocolSecurity.
 func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 	cases := []struct {
 		name    string
@@ -214,6 +218,30 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    `<permissionSets>Sales</permissionSets>`,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return permissionsetgroup.Open(p) },
 			element: "<label",
+		},
+		{
+			name: "Queue doesSendEmailToMembers", root: "Queue",
+			body:    `<name>Support</name><queueSobject><sobjectType>Case</sobjectType></queueSobject>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return queues.Open(p) },
+			element: "<doesSendEmailToMembers",
+		},
+		{
+			name: "ReportType category", root: "ReportType",
+			body:    `<baseObject>Account</baseObject><deployed>true</deployed><label>Accounts</label><sections><columns><field>Name</field><table>Account</table></columns><masterLabel>Accounts</masterLabel></sections>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return reportType.Open(p) },
+			element: "<category",
+		},
+		{
+			name: "ReportType deployed", root: "ReportType",
+			body:    `<baseObject>Account</baseObject><category>accounts</category><label>Accounts</label><sections><columns><field>Name</field><table>Account</table></columns><masterLabel>Accounts</masterLabel></sections>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return reportType.Open(p) },
+			element: "<deployed",
+		},
+		{
+			name: "RemoteSiteSetting disableProtocolSecurity", root: "RemoteSiteSetting",
+			body:    `<isActive>true</isActive><url>https://example.com</url>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return remoteSiteSettings.Open(p) },
+			element: "<disableProtocolSecurity",
 		},
 	}
 	for _, c := range cases {
