@@ -7,6 +7,7 @@ import (
 
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
+	"github.com/ForceCLI/force-md/metadata/share"
 	"github.com/ForceCLI/force-md/registry"
 )
 
@@ -20,17 +21,17 @@ type EmailFolder struct {
 	metadata.MetadataInfo
 	XMLName    xml.Name `xml:"EmailFolder"`
 	Xmlns      string   `xml:"xmlns,attr"`
-	AccessType struct {
+	AccessType *struct {
 		Text string `xml:",chardata"`
 	} `xml:"accessType"`
-	Name struct {
+	FolderShares []share.FolderShare `xml:"folderShares"`
+	Name         struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	PublicFolderAccess struct {
+	PublicFolderAccess *struct {
 		Text string `xml:",chardata"`
 	} `xml:"publicFolderAccess"`
-	SharedTo []struct {
-	} `xml:"sharedTo"`
+	SharedTo *share.SharedTo `xml:"sharedTo"`
 }
 
 func (c *EmailFolder) SetMetadata(m metadata.MetadataInfo) {

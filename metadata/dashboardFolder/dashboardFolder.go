@@ -7,6 +7,7 @@ import (
 
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
+	"github.com/ForceCLI/force-md/metadata/share"
 	"github.com/ForceCLI/force-md/registry"
 )
 
@@ -18,8 +19,11 @@ func init() {
 
 type DashboardFolder struct {
 	metadata.MetadataInfo
-	XMLName      xml.Name `xml:"DashboardFolder"`
-	Xmlns        string   `xml:"xmlns,attr"`
+	XMLName    xml.Name `xml:"DashboardFolder"`
+	Xmlns      string   `xml:"xmlns,attr"`
+	AccessType *struct {
+		Text string `xml:",chardata"`
+	} `xml:"accessType"`
 	FolderShares []struct {
 		AccessLevel struct {
 			Text string `xml:",chardata"`
@@ -34,6 +38,10 @@ type DashboardFolder struct {
 	Name struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
+	PublicFolderAccess *struct {
+		Text string `xml:",chardata"`
+	} `xml:"publicFolderAccess"`
+	SharedTo *share.SharedTo `xml:"sharedTo"`
 }
 
 func (c *DashboardFolder) SetMetadata(m metadata.MetadataInfo) {

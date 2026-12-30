@@ -11,14 +11,19 @@ import (
 	"github.com/ForceCLI/force-md/metadata/callCenters"
 	"github.com/ForceCLI/force-md/metadata/customPermissions"
 	"github.com/ForceCLI/force-md/metadata/custommetadata"
+	"github.com/ForceCLI/force-md/metadata/dashboardFolder"
 	dataSources "github.com/ForceCLI/force-md/metadata/dataSources"
+	"github.com/ForceCLI/force-md/metadata/documentFolder"
+	"github.com/ForceCLI/force-md/metadata/emailFolder"
 	externalCredentials "github.com/ForceCLI/force-md/metadata/externalCredentials"
 	"github.com/ForceCLI/force-md/metadata/lightningOutApps"
 	notificationtypes "github.com/ForceCLI/force-md/metadata/notificationtypes"
+	"github.com/ForceCLI/force-md/metadata/objects/listview"
 	"github.com/ForceCLI/force-md/metadata/permissionsetgroup"
 	"github.com/ForceCLI/force-md/metadata/platformEventSubscriberConfigs"
 	queues "github.com/ForceCLI/force-md/metadata/queues"
 	remoteSiteSettings "github.com/ForceCLI/force-md/metadata/remoteSiteSettings"
+	"github.com/ForceCLI/force-md/metadata/reportFolder"
 	"github.com/ForceCLI/force-md/metadata/reportType"
 	"github.com/ForceCLI/force-md/metadata/skills"
 	tabs "github.com/ForceCLI/force-md/metadata/tabs"
@@ -58,6 +63,36 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 			body:     `<description>About the record</description><label>Record</label><protected>false</protected>`,
 			open:     func(p string) (metadata.RegisterableMetadata, error) { return custommetadata.Open(p) },
 			elements: []string{"<description>About the record</description>"},
+		},
+		{
+			name: "ReportFolder", root: "ReportFolder",
+			body:     `<accessType>Shared</accessType><name>Reports</name><publicFolderAccess>ReadOnly</publicFolderAccess>` + folderSharedTo,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return reportFolder.Open(p) },
+			elements: append([]string{"<publicFolderAccess>ReadOnly</publicFolderAccess>"}, folderSharedToElements...),
+		},
+		{
+			name: "DashboardFolder", root: "DashboardFolder",
+			body:     `<accessType>Shared</accessType><name>Dashboards</name><publicFolderAccess>ReadWrite</publicFolderAccess>` + folderSharedTo,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return dashboardFolder.Open(p) },
+			elements: append([]string{"<accessType>Shared</accessType>", "<publicFolderAccess>ReadWrite</publicFolderAccess>"}, folderSharedToElements...),
+		},
+		{
+			name: "DocumentFolder", root: "DocumentFolder",
+			body:     `<accessType>Shared</accessType>` + folderShare + `<name>Documents</name>` + folderSharedTo,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return documentFolder.Open(p) },
+			elements: append([]string{"<accessLevel>View</accessLevel>", "<sharedToType>Group</sharedToType>"}, folderSharedToElements...),
+		},
+		{
+			name: "EmailFolder", root: "EmailFolder",
+			body:     `<accessType>Shared</accessType>` + folderShare + `<name>Templates</name>` + folderSharedTo,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return emailFolder.Open(p) },
+			elements: append([]string{"<accessLevel>View</accessLevel>", "<sharedToType>Group</sharedToType>"}, folderSharedToElements...),
+		},
+		{
+			name: "ListView", root: "ListView",
+			body:     `<fullName>Mine</fullName><filterScope>Everything</filterScope><label>Mine</label><sharedTo><allRestrictedEmployeeUsers></allRestrictedEmployeeUsers><roles>Sales</roles><rolesAndSubordinates>Support</rolesAndSubordinates></sharedTo>`,
+			open:     func(p string) (metadata.RegisterableMetadata, error) { return listview.Open(p) },
+			elements: []string{"<allRestrictedEmployeeUsers", "<roles>Sales</roles>", "<rolesAndSubordinates>Support</rolesAndSubordinates>"},
 		},
 		{
 			name: "Skill", root: "Skill",
@@ -171,12 +206,37 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 	}
 }
 
+// folderShare is a share of a document or email folder, and folderSharedTo
+// the sharedTo element of a folder with one of each kind of recipient the
+// WSDL's SharedTo type has. folderSharedToElements are the recipients as a
+// written file holds them.
+const (
+	folderShare    = `<folderShares><accessLevel>View</accessLevel><sharedTo>Everyone</sharedTo><sharedToType>Group</sharedToType></folderShares>`
+	folderSharedTo = `<sharedTo><allCustomerPortalUsers></allCustomerPortalUsers><allInternalUsers></allInternalUsers><allPartnerUsers></allPartnerUsers><allRestrictedEmployeeUsers></allRestrictedEmployeeUsers><channelProgramGroup>Cpg</channelProgramGroup><channelProgramGroups>Cpgs</channelProgramGroups><group>Grp</group><groups>Grps</groups><guestUser>Guest</guestUser><managerSubordinates>Mgr</managerSubordinates><managers>Mgrs</managers><portalRole>Pr</portalRole><portalRoleAndSubordinates>Prs</portalRoleAndSubordinates><queue>Q</queue><role>R</role><roleAndSubordinates>Rs</roleAndSubordinates><roleAndSubordinatesInternal>Rsi</roleAndSubordinatesInternal><roles>Roles</roles><rolesAndSubordinates>RolesSubs</rolesAndSubordinates><territories>Ts</territories><territoriesAndSubordinates>Tss</territoriesAndSubordinates><territory>T</territory><territoryAndSubordinates>Tas</territoryAndSubordinates></sharedTo>`
+)
+
+var folderSharedToElements = []string{
+	"<allCustomerPortalUsers", "<allInternalUsers", "<allPartnerUsers", "<allRestrictedEmployeeUsers",
+	"<channelProgramGroup>Cpg</channelProgramGroup>", "<channelProgramGroups>Cpgs</channelProgramGroups>",
+	"<group>Grp</group>", "<groups>Grps</groups>", "<guestUser>Guest</guestUser>",
+	"<managerSubordinates>Mgr</managerSubordinates>", "<managers>Mgrs</managers>",
+	"<portalRole>Pr</portalRole>", "<portalRoleAndSubordinates>Prs</portalRoleAndSubordinates>",
+	"<queue>Q</queue>", "<role>R</role>", "<roleAndSubordinates>Rs</roleAndSubordinates>",
+	"<roleAndSubordinatesInternal>Rsi</roleAndSubordinatesInternal>", "<roles>Roles</roles>",
+	"<rolesAndSubordinates>RolesSubs</rolesAndSubordinates>", "<territories>Ts</territories>",
+	"<territoriesAndSubordinates>Tss</territoriesAndSubordinates>", "<territory>T</territory>",
+	"<territoryAndSubordinates>Tas</territoryAndSubordinates>",
+}
+
 // An element a component may leave out is written only when its file has it.
 // These were written empty (<slack/>) for a file without them. An org
 // accepts a custom permission or a permission set group without a label, a
 // queue without doesSendEmailToMembers, a report type without category or
 // deployed, a remote site setting without disableProtocolSecurity, and an
-// approval process without the elements of approvalProcessBody's cases.
+// approval process without the elements of approvalProcessBody's cases. A
+// dashboard, document or email folder's accessType and an email folder's
+// publicFolderAccess were written empty as well, and an email folder's
+// sharedTo held no recipient.
 // approvalProcessBody is an approval process with the elements an org
 // requires and no other, whose step has an approver and nothing else.
 const approvalProcessBody = `<approvalStep><assignedApprover><approver><type>adhoc</type></approver></assignedApprover></approvalStep><label>Process</label><nextAutomatedApprover><userHierarchyField>Manager</userHierarchyField></nextAutomatedApprover><recordEditability>AdminOnly</recordEditability>`
@@ -296,6 +356,36 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    approvalProcessBody,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return approvalProcesses.Open(p) },
 			element: "<label/>",
+		},
+		{
+			name: "DashboardFolder accessType", root: "DashboardFolder",
+			body:    `<name>Dashboards</name>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return dashboardFolder.Open(p) },
+			element: "<accessType",
+		},
+		{
+			name: "DocumentFolder accessType", root: "DocumentFolder",
+			body:    `<name>Documents</name>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return documentFolder.Open(p) },
+			element: "<accessType",
+		},
+		{
+			name: "EmailFolder accessType", root: "EmailFolder",
+			body:    `<name>Templates</name>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return emailFolder.Open(p) },
+			element: "<accessType",
+		},
+		{
+			name: "EmailFolder publicFolderAccess", root: "EmailFolder",
+			body:    `<name>Templates</name>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return emailFolder.Open(p) },
+			element: "<publicFolderAccess",
+		},
+		{
+			name: "EmailFolder sharedTo", root: "EmailFolder",
+			body:    `<name>Templates</name>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return emailFolder.Open(p) },
+			element: "<sharedTo",
 		},
 		{
 			name: "RemoteSiteSetting disableProtocolSecurity", root: "RemoteSiteSetting",
