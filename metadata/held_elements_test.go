@@ -22,6 +22,7 @@ import (
 	"github.com/ForceCLI/force-md/metadata/permissionsetgroup"
 	"github.com/ForceCLI/force-md/metadata/platformEventSubscriberConfigs"
 	queues "github.com/ForceCLI/force-md/metadata/queues"
+	quickAction "github.com/ForceCLI/force-md/metadata/quickActions"
 	remoteSiteSettings "github.com/ForceCLI/force-md/metadata/remoteSiteSettings"
 	"github.com/ForceCLI/force-md/metadata/reportFolder"
 	"github.com/ForceCLI/force-md/metadata/reportType"
@@ -57,6 +58,16 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 			body:     `<isEnabled>true</isEnabled><isProtected>false</isProtected>`,
 			open:     func(p string) (metadata.RegisterableMetadata, error) { return lightningOutApps.Open(p) },
 			elements: []string{"<isProtected>false</isProtected>"},
+		},
+		{
+			name: "QuickAction", root: "QuickAction",
+			body: `<canvas>Canvas_App</canvas><flexiPage>Action_Page</flexiPage><isProtected>false</isProtected><label>Act</label><modalSize>Large</modalSize><optionsCreateFeedItem>false</optionsCreateFeedItem>` +
+				`<quickActionParameters><name>recordId</name><type>Input</type><value>Id</value></quickActionParameters>` +
+				`<quickActionSendEmailOptions><defaultEmailTemplateName>Letters/Welcome</defaultEmailTemplateName><ignoreDefaultEmailTemplateSubject>true</ignoreDefaultEmailTemplateSubject></quickActionSendEmailOptions><type>LightningWebComponent</type>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return quickAction.Open(p) },
+			elements: []string{"<canvas>Canvas_App</canvas>", "<flexiPage>Action_Page</flexiPage>", "<isProtected>false</isProtected>", "<modalSize>Large</modalSize>",
+				"<name>recordId</name>", "<type>Input</type>", "<value>Id</value>",
+				"<defaultEmailTemplateName>Letters/Welcome</defaultEmailTemplateName>", "<ignoreDefaultEmailTemplateSubject>true</ignoreDefaultEmailTemplateSubject>"},
 		},
 		{
 			name: "CustomMetadata", root: "CustomMetadata",
@@ -236,10 +247,15 @@ var folderSharedToElements = []string{
 // approval process without the elements of approvalProcessBody's cases. A
 // dashboard, document or email folder's accessType and an email folder's
 // publicFolderAccess were written empty as well, and an email folder's
-// sharedTo held no recipient.
+// sharedTo held no recipient. A quick action's layout item was written with
+// an empty emptySpace and uiBehavior when its file left them out.
 // approvalProcessBody is an approval process with the elements an org
 // requires and no other, whose step has an approver and nothing else.
 const approvalProcessBody = `<approvalStep><assignedApprover><approver><type>adhoc</type></approver></assignedApprover></approvalStep><label>Process</label><nextAutomatedApprover><userHierarchyField>Manager</userHierarchyField></nextAutomatedApprover><recordEditability>AdminOnly</recordEditability>`
+
+// quickActionBody is a quick action whose layout item names a field and
+// nothing else.
+const quickActionBody = `<optionsCreateFeedItem>false</optionsCreateFeedItem><quickActionLayout><layoutSectionStyle>TwoColumnsLeftToRight</layoutSectionStyle><quickActionLayoutColumns><quickActionLayoutItems><field>Subject</field></quickActionLayoutItems></quickActionLayoutColumns></quickActionLayout><targetObject>Task</targetObject><type>Create</type>`
 
 func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 	cases := []struct {
@@ -266,6 +282,18 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    `<masterLabel>Config</masterLabel><platformEventConsumer>OrderTrigger</platformEventConsumer>`,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return platformEventSubscriberConfigs.Open(p) },
 			element: "<batchSize",
+		},
+		{
+			name: "QuickAction emptySpace", root: "QuickAction",
+			body:    quickActionBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return quickAction.Open(p) },
+			element: "<emptySpace",
+		},
+		{
+			name: "QuickAction uiBehavior", root: "QuickAction",
+			body:    quickActionBody,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return quickAction.Open(p) },
+			element: "<uiBehavior",
 		},
 		{
 			name: "CustomPermission isLicensed", root: "CustomPermission",
