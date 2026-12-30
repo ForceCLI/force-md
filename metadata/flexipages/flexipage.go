@@ -20,14 +20,16 @@ type FlexiPage struct {
 	XMLName          xml.Name          `xml:"FlexiPage"`
 	Xmlns            string            `xml:"xmlns,attr"`
 	Description      *TextLiteral      `xml:"description"`
+	Events           []FlexiPageEvent  `xml:"events"`
 	FlexiPageRegions []FlexiPageRegion `xml:"flexiPageRegions"`
 	MasterLabel      TextLiteral       `xml:"masterLabel"`
 	ParentFlexiPage  *TextLiteral      `xml:"parentFlexiPage"`
 	// Salesforce spells the element platformActionlist, with a lowercase l,
 	// at every API version; a Layout's is platformActionList.
 	PlatformActionlist *PlatformActionList `xml:"platformActionlist"`
+	QuickActionList    *QuickActionList    `xml:"quickActionList"`
 	SobjectType        *TextLiteral        `xml:"sobjectType"`
-	Template           Template            `xml:"template"`
+	Template           *Template           `xml:"template"`
 	FlexiPageType      TextLiteral         `xml:"type"`
 }
 

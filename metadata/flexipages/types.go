@@ -17,17 +17,20 @@ type VisibilityRule struct {
 	Criteria      []VisibilityRuleCriteria `xml:"criteria"`
 }
 
+// ComponentInstancePropertyList is the list of values of a property.
+type ComponentInstancePropertyList struct {
+	ValueListItems []struct {
+		Value          TextLiteral     `xml:"value"`
+		VisibilityRule *VisibilityRule `xml:"visibilityRule"`
+	} `xml:"valueListItems"`
+}
+
 // ComponentInstanceProperty represents a component instance property
 type ComponentInstanceProperty struct {
-	Name      TextLiteral  `xml:"name"`
-	Type      *TextLiteral `xml:"type"`
-	ValueList *struct {
-		ValueListItems []struct {
-			Value          TextLiteral     `xml:"value"`
-			VisibilityRule *VisibilityRule `xml:"visibilityRule"`
-		} `xml:"valueListItems"`
-	} `xml:"valueList"`
-	Value *TextLiteral `xml:"value"`
+	Name      TextLiteral                    `xml:"name"`
+	Type      *TextLiteral                   `xml:"type"`
+	ValueList *ComponentInstancePropertyList `xml:"valueList"`
+	Value     *TextLiteral                   `xml:"value"`
 }
 
 // ComponentInstance represents a component instance
@@ -60,16 +63,22 @@ type ItemInstance struct {
 
 // FlexiPageRegion represents a region in a FlexiPage
 type FlexiPageRegion struct {
+	Appendable    *TextLiteral   `xml:"appendable"`
 	ItemInstances []ItemInstance `xml:"itemInstances"`
 	Mode          *TextLiteral   `xml:"mode"`
 	Name          TextLiteral    `xml:"name"`
+	Prependable   *TextLiteral   `xml:"prependable"`
+	Replaceable   *TextLiteral   `xml:"replaceable"`
 	Type          TextLiteral    `xml:"type"`
 }
 
-// TemplateProperty represents a template property
+// TemplateProperty represents a template property. A property holds a
+// value or a list of values.
 type TemplateProperty struct {
-	Name  TextLiteral `xml:"name"`
-	Value TextLiteral `xml:"value"`
+	Name      TextLiteral                    `xml:"name"`
+	Type      *TextLiteral                   `xml:"type"`
+	Value     *TextLiteral                   `xml:"value"`
+	ValueList *ComponentInstancePropertyList `xml:"valueList"`
 }
 
 // Template represents a FlexiPage template
@@ -92,4 +101,39 @@ type PlatformActionListItem struct {
 	ActionType TextLiteral  `xml:"actionType"`
 	SortOrder  TextLiteral  `xml:"sortOrder"`
 	Subtype    *TextLiteral `xml:"subtype"`
+}
+
+// QuickActionList is the list of quick actions of a page.
+type QuickActionList struct {
+	QuickActionListItems []QuickActionListItem `xml:"quickActionListItems"`
+}
+
+// QuickActionListItem is one quick action of a QuickActionList.
+type QuickActionListItem struct {
+	QuickActionName TextLiteral `xml:"quickActionName"`
+}
+
+// FlexiPageEvent connects an event of a component on the page to the
+// components that handle it.
+type FlexiPageEvent struct {
+	SourceName       TextLiteral               `xml:"sourceName"`
+	SourceProperties []FlexiPageEventNameValue `xml:"sourceProperties"`
+	SourceType       TextLiteral               `xml:"sourceType"`
+	Targets          []FlexiPageEventTarget    `xml:"targets"`
+}
+
+// FlexiPageEventTarget is a component that handles a FlexiPageEvent.
+type FlexiPageEventTarget struct {
+	Mappings   []FlexiPageEventNameValue `xml:"mappings"`
+	Method     *TextLiteral              `xml:"method"`
+	Name       TextLiteral               `xml:"name"`
+	Properties []FlexiPageEventNameValue `xml:"properties"`
+	Type       TextLiteral               `xml:"type"`
+}
+
+// FlexiPageEventNameValue is a source property, a target property or a
+// property mapping of a FlexiPageEvent: a name and a value.
+type FlexiPageEventNameValue struct {
+	Name  TextLiteral  `xml:"name"`
+	Value *TextLiteral `xml:"value"`
 }

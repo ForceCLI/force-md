@@ -16,6 +16,7 @@ import (
 	"github.com/ForceCLI/force-md/metadata/documentFolder"
 	"github.com/ForceCLI/force-md/metadata/emailFolder"
 	externalCredentials "github.com/ForceCLI/force-md/metadata/externalCredentials"
+	flexipage "github.com/ForceCLI/force-md/metadata/flexipages"
 	"github.com/ForceCLI/force-md/metadata/lightningOutApps"
 	notificationtypes "github.com/ForceCLI/force-md/metadata/notificationtypes"
 	"github.com/ForceCLI/force-md/metadata/objects/listview"
@@ -58,6 +59,19 @@ func TestStructuresKeepEveryElementOfTheirFiles(t *testing.T) {
 			body:     `<isEnabled>true</isEnabled><isProtected>false</isProtected>`,
 			open:     func(p string) (metadata.RegisterableMetadata, error) { return lightningOutApps.Open(p) },
 			elements: []string{"<isProtected>false</isProtected>"},
+		},
+		{
+			name: "FlexiPage", root: "FlexiPage",
+			body: `<events><sourceName>list</sourceName><sourceProperties><name>recordId</name><value>Id</value></sourceProperties><sourceType>Component</sourceType><targets><mappings><name>id</name><value>recordId</value></mappings><method>show</method><name>detail</name><properties><name>mode</name><value>view</value></properties><type>LwcServices</type></targets></events>` +
+				`<flexiPageRegions><appendable>enabled</appendable><name>main</name><prependable>enabled</prependable><replaceable>disabled</replaceable><type>Region</type></flexiPageRegions>` +
+				`<masterLabel>Page</masterLabel><quickActionList><quickActionListItems><quickActionName>NewTask</quickActionName></quickActionListItems></quickActionList>` +
+				`<template><name>flexipage:defaultAppHomeTemplate</name><properties><name>tabs</name><type>decorator</type><valueList><valueListItems><value>one</value></valueListItems></valueList></properties></template><type>AppPage</type>`,
+			open: func(p string) (metadata.RegisterableMetadata, error) { return flexipage.Open(p) },
+			elements: []string{
+				"<value>Id</value>", "<value>recordId</value>", "<method>show</method>", "<value>view</value>", "<sourceType>Component</sourceType>",
+				"<appendable>enabled</appendable>", "<prependable>enabled</prependable>", "<replaceable>disabled</replaceable>",
+				"<quickActionName>NewTask</quickActionName>", "<type>decorator</type>", "<value>one</value>",
+			},
 		},
 		{
 			name: "QuickAction", root: "QuickAction",
@@ -282,6 +296,18 @@ func TestStructuresLeaveOutTheOptionalElementsAFileLacks(t *testing.T) {
 			body:    `<masterLabel>Config</masterLabel><platformEventConsumer>OrderTrigger</platformEventConsumer>`,
 			open:    func(p string) (metadata.RegisterableMetadata, error) { return platformEventSubscriberConfigs.Open(p) },
 			element: "<batchSize",
+		},
+		{
+			name: "FlexiPage template", root: "FlexiPage",
+			body:    `<masterLabel>Page</masterLabel><type>AppPage</type>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return flexipage.Open(p) },
+			element: "<template",
+		},
+		{
+			name: "FlexiPage template property value", root: "FlexiPage",
+			body:    `<masterLabel>Page</masterLabel><template><name>flexipage:defaultAppHomeTemplate</name><properties><name>tabs</name><valueList><valueListItems><value>one</value></valueListItems></valueList></properties></template><type>AppPage</type>`,
+			open:    func(p string) (metadata.RegisterableMetadata, error) { return flexipage.Open(p) },
+			element: "<value/>",
 		},
 		{
 			name: "QuickAction emptySpace", root: "QuickAction",
