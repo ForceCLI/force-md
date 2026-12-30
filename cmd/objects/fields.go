@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"html"
 	"os"
-	"path"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -306,7 +306,7 @@ func listFields(file string, attributes field.Field) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	var filters []field.FieldFilter
 	requiredFilter := func(f field.Field) bool {
 		isRequired := alwaysRequired[f.FullName] || (f.Required != nil && f.Required.Text == "true")
@@ -384,7 +384,7 @@ func graphFields(file string, attributes field.Field, objectsOnly bool) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	var filters []field.FieldFilter
 	requiredFilter := func(f field.Field) bool {
 		isRequired := alwaysRequired[f.FullName] || (f.Required != nil && f.Required.Text == "true")
@@ -534,7 +534,7 @@ func tableFields(files []string, attributes field.Field) {
 			log.Warn("parsing object failed: " + err.Error())
 			return
 		}
-		objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+		objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 		fields = append(fields, field{object: objectName, fields: o.GetFields(filters...)})
 	}
 	table := tablewriter.NewWriter(os.Stdout)
@@ -580,7 +580,7 @@ func listPicklistOptions(file string, fieldName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldName = strings.TrimPrefix(fieldName, objectName+".")
 	options, err := o.ListPicklistOptions(fieldName)
 	if err != nil {
@@ -598,7 +598,7 @@ func updateField(file string, fieldUpdates field.Field) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldName = strings.ToLower(strings.TrimPrefix(fieldName, objectName+"."))
 	err = o.UpdateField(fieldName, fieldUpdates)
 	if err != nil {
@@ -618,7 +618,7 @@ func showField(file string, fieldName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldName = strings.ToLower(strings.TrimPrefix(fieldName, objectName+"."))
 	fields := o.GetFields(func(f field.Field) bool {
 		return strings.ToLower(f.FullName) == fieldName
@@ -647,7 +647,7 @@ func deleteField(file string, fieldName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldName = strings.TrimPrefix(fieldName, objectName+".")
 	err = o.DeleteField(fieldName)
 	if err != nil {
@@ -667,7 +667,7 @@ func cloneField(file string, sourceFieldName string, targetFieldName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	sourceFieldName = strings.TrimPrefix(sourceFieldName, objectName+".")
 	targetFieldName = strings.TrimPrefix(targetFieldName, objectName+".")
 	err = o.CloneField(sourceFieldName, targetFieldName)
@@ -708,7 +708,7 @@ func addPicklistValue(file string, fieldName string, picklistValue string, recor
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldName = strings.TrimPrefix(fieldName, objectName+".")
 	err = o.AddPicklistValue(fieldName, picklistValue, recordTypes)
 	if err != nil {

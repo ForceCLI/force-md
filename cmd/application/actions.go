@@ -3,7 +3,7 @@ package application
 import (
 	"fmt"
 	"os"
-	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/olekukonko/tablewriter"
@@ -204,7 +204,7 @@ func tableProfileActionOverrides(file string) {
 		log.Warn("parsing applications failed: " + err.Error())
 		return
 	}
-	applicationName := internal.TrimSuffixToEnd(path.Base(file), ".app")
+	applicationName := internal.TrimSuffixToEnd(filepath.Base(file), ".app")
 	var filters []application.ProfileActionOverrideFilter
 	switch action {
 	case Tab, View:

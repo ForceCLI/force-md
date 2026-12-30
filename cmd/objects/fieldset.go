@@ -2,7 +2,7 @@ package objects
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -60,7 +60,7 @@ func listFieldSets(file string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldSets := o.GetFieldSets()
 	for _, f := range fieldSets {
 		fmt.Printf("%s.%s\n", objectName, f.FullName)
@@ -73,7 +73,7 @@ func deleteFieldSet(file string, fieldSetName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	fieldSetName = strings.TrimPrefix(fieldSetName, objectName+".")
 	err = o.DeleteFieldSet(fieldSetName)
 	if err != nil {

@@ -2,7 +2,7 @@ package standardvalueset
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
@@ -28,7 +28,7 @@ func listValues(file string) {
 		log.Warn("parsing value set failed: " + err.Error())
 		return
 	}
-	valueSet := internal.TrimSuffixToEnd(path.Base(file), ".standardValueSet")
+	valueSet := internal.TrimSuffixToEnd(filepath.Base(file), ".standardValueSet")
 	rules := w.GetValues()
 	for _, r := range rules {
 		fmt.Printf("%s: %s\n", valueSet, r.FullName.Text)

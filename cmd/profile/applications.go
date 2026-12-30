@@ -4,7 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"os"
-	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/olekukonko/tablewriter"
@@ -243,7 +243,7 @@ func tableApplications(files []string, toApply profile.ApplicationVisibility) {
 			log.Warn("parsing profile failed: " + err.Error())
 			return
 		}
-		profileName := internal.TrimSuffixToEnd(path.Base(file), ".profile")
+		profileName := internal.TrimSuffixToEnd(filepath.Base(file), ".profile")
 		perms = append(perms, perm{apps: p.GetApplications(filters...), profile: profileName})
 	}
 	table := tablewriter.NewWriter(os.Stdout)

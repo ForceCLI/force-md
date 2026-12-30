@@ -3,7 +3,7 @@ package profile
 import (
 	"fmt"
 	"os"
-	"path"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -284,7 +284,7 @@ func tableRecordTypes(files []string, filter profile.RecordTypeVisibility) {
 			log.Warn("parsing profile failed: " + err.Error())
 			return
 		}
-		profileName := internal.TrimSuffixToEnd(path.Base(file), ".profile")
+		profileName := internal.TrimSuffixToEnd(filepath.Base(file), ".profile")
 		visibilities = append(visibilities, visibility{recordTypes: p.GetRecordTypeVisibility(filters...), profile: profileName})
 	}
 	table := tablewriter.NewWriter(os.Stdout)

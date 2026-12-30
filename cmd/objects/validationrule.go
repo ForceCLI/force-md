@@ -2,7 +2,7 @@ package objects
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -77,7 +77,7 @@ func deleteRule(file string, ruleName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	ruleName = strings.TrimPrefix(ruleName, objectName+".")
 	err = o.DeleteRule(ruleName)
 	if err != nil {
@@ -97,7 +97,7 @@ func listRules(file string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	rules := o.GetValidationRules()
 	for _, r := range rules {
 		fmt.Printf("%s.%s\n", objectName, r.FullName)

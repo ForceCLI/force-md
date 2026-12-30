@@ -2,7 +2,7 @@ package sharingrules
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -36,7 +36,7 @@ func listAllRules(file string, criteriaFieldFilter string) {
 		log.Warn("parsing sharing rules failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".sharingRules")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".sharingRules")
 
 	// List criteria-based rules
 	criteriaRules := w.GetCriteriaRules()

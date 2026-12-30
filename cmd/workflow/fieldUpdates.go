@@ -2,7 +2,7 @@ package workflow
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 
 	log "github.com/sirupsen/logrus"
 	"github.com/spf13/cobra"
@@ -37,7 +37,7 @@ func listFieldUpdates(file string) {
 		log.Warn("parsing workflow failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".workflow")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".workflow")
 	fieldUpdates := w.GetFieldUpdates()
 	for _, r := range fieldUpdates {
 		fmt.Printf("%s.%s\n", objectName, r.FullName.String())

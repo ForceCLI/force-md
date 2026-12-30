@@ -2,7 +2,7 @@ package objects
 
 import (
 	"os"
-	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/olekukonko/tablewriter"
@@ -84,7 +84,7 @@ func tableActionOverrides(file string) {
 		log.Warn("parsing applications failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	var filters []objects.ActionOverrideFilter
 	switch actionType {
 	case Default, Flexipage, LightningComponent, Scontrol, Standard, Visualforce:

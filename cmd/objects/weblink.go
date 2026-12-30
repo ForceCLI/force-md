@@ -2,7 +2,7 @@ package objects
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -63,7 +63,7 @@ func listWebLinks(file string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	webLinks := o.GetWebLinks()
 	for _, f := range webLinks {
 		// Apply URL filter if specified
@@ -82,7 +82,7 @@ func deleteWebLink(file string, webLinkName string) {
 		log.Warn("parsing object failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".object")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".object")
 	webLinkName = strings.TrimPrefix(webLinkName, objectName+".")
 	err = o.DeleteWebLink(webLinkName)
 	if err != nil {

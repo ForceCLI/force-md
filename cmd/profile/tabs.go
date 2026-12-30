@@ -3,7 +3,7 @@ package profile
 import (
 	"fmt"
 	"os"
-	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/olekukonko/tablewriter"
@@ -208,7 +208,7 @@ func tableTabPermissions(files []string) {
 			log.Warn("parsing profile failed: " + err.Error())
 			return
 		}
-		profileName := internal.TrimSuffixToEnd(path.Base(file), ".profile")
+		profileName := internal.TrimSuffixToEnd(filepath.Base(file), ".profile")
 		perms = append(perms, perm{tabs: p.GetTabs(filters...), profile: profileName})
 	}
 	table := tablewriter.NewWriter(os.Stdout)

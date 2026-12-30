@@ -2,7 +2,7 @@ package sharingrules
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -40,7 +40,7 @@ func deleteRule(file string, ruleName string, ruleType string) {
 		return
 	}
 
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".sharingRules")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".sharingRules")
 	ruleName = strings.TrimPrefix(ruleName, objectName+".")
 
 	deleted := false

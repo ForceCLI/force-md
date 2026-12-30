@@ -3,7 +3,7 @@ package profile
 import (
 	"fmt"
 	"os"
-	"path"
+	"path/filepath"
 	"strings"
 
 	"github.com/olekukonko/tablewriter"
@@ -302,7 +302,7 @@ func tableFieldPermissions(files []string, toApply permissionset.FieldPermission
 			log.Warn("parsing profile failed: " + err.Error())
 			return
 		}
-		profileName := internal.TrimSuffixToEnd(path.Base(file), ".profile")
+		profileName := internal.TrimSuffixToEnd(filepath.Base(file), ".profile")
 		perms = append(perms, perm{fields: p.GetFieldPermissions(filters...), profile: profileName})
 	}
 	table := tablewriter.NewWriter(os.Stdout)

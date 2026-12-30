@@ -2,7 +2,7 @@ package matchingrules
 
 import (
 	"fmt"
-	"path"
+	"path/filepath"
 	"strings"
 
 	log "github.com/sirupsen/logrus"
@@ -36,7 +36,7 @@ func listRules(file string) {
 		log.Warn("parsing matching rules failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".matchingRule")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".matchingRule")
 	rules := w.GetMatchingRules()
 	for _, r := range rules {
 		fmt.Printf("%s.%s\n", objectName, r.FullName.Text)
@@ -62,7 +62,7 @@ func deleteRule(file string, ruleName string) {
 		log.Warn("parsing matching rules failed: " + err.Error())
 		return
 	}
-	objectName := internal.TrimSuffixToEnd(path.Base(file), ".matchingRule")
+	objectName := internal.TrimSuffixToEnd(filepath.Base(file), ".matchingRule")
 	ruleName = strings.TrimPrefix(ruleName, objectName+".")
 	err = p.DeleteRule(ruleName)
 	if err != nil {
