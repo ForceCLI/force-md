@@ -18,8 +18,11 @@ func init() {
 // kept verbatim in the Schema field for the consumer to parse.
 type ExternalServiceRegistration struct {
 	metadata.MetadataInfo
-	XMLName     xml.Name `xml:"ExternalServiceRegistration"`
-	Xmlns       string   `xml:"xmlns,attr"`
+	XMLName             xml.Name `xml:"ExternalServiceRegistration"`
+	Xmlns               string   `xml:"xmlns,attr"`
+	CatalogedApiVersion *struct {
+		Text string `xml:",chardata"`
+	} `xml:"catalogedApiVersion"`
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
@@ -43,6 +46,15 @@ type ExternalServiceRegistration struct {
 			Text string `xml:",chardata"`
 		} `xml:"name"`
 	} `xml:"operations"`
+	ProviderAssetEndpoint *struct {
+		Text string `xml:",chardata"`
+	} `xml:"providerAssetEndpoint"`
+	RegistrationProvider *struct {
+		Text string `xml:",chardata"`
+	} `xml:"registrationProvider"`
+	RegistrationProviderAsset *struct {
+		Text string `xml:",chardata"`
+	} `xml:"registrationProviderAsset"`
 	RegistrationProviderType *struct {
 		Text string `xml:",chardata"`
 	} `xml:"registrationProviderType"`
@@ -52,6 +64,9 @@ type ExternalServiceRegistration struct {
 	Schema *struct {
 		Text string `xml:",chardata"`
 	} `xml:"schema"`
+	SchemaAbsoluteUrl *struct {
+		Text string `xml:",chardata"`
+	} `xml:"schemaAbsoluteUrl"`
 	SchemaType *struct {
 		Text string `xml:",chardata"`
 	} `xml:"schemaType"`
@@ -61,9 +76,15 @@ type ExternalServiceRegistration struct {
 	SchemaUploadFileName *struct {
 		Text string `xml:",chardata"`
 	} `xml:"schemaUploadFileName"`
+	SchemaUrl *struct {
+		Text string `xml:",chardata"`
+	} `xml:"schemaUrl"`
 	ServiceBinding *struct {
 		Text string `xml:",chardata"`
 	} `xml:"serviceBinding"`
+	ServiceDescriptor *struct {
+		Text string `xml:",chardata"`
+	} `xml:"serviceDescriptor"`
 	Status *struct {
 		Text string `xml:",chardata"`
 	} `xml:"status"`

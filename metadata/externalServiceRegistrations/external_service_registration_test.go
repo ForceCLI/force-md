@@ -6,6 +6,8 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ForceCLI/force-md/internal"
+	"github.com/ForceCLI/force-md/metadata"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -76,4 +78,46 @@ func TestOpenAcceptsMinimalRegistration(t *testing.T) {
 	assert.Nil(t, registration.RegistrationUrl)
 	assert.Nil(t, registration.Status)
 	assert.Empty(t, registration.Operations)
+}
+
+// Reading and writing a registration keeps every element of the type, and
+// the schema as an org writes it: quotes, apostrophes, ampersands, angle
+// brackets and line breaks included.
+func TestRegistrationRoundTripKeepsEveryElement(t *testing.T) {
+	content := `<?xml version="1.0" encoding="UTF-8"?>
+<ExternalServiceRegistration xmlns="http://soap.sforce.com/2006/04/metadata">
+    <catalogedApiVersion>1.0</catalogedApiVersion>
+    <description>Bank &amp; loans</description>
+    <label>Bank</label>
+    <namedCredential>BankNC</namedCredential>
+    <namedCredentialReference>BankNC</namedCredentialReference>
+    <operations>
+        <active>true</active>
+        <name>getCustomer</name>
+    </operations>
+    <providerAssetEndpoint>https://example.com/asset</providerAssetEndpoint>
+    <registrationProvider>Provider</registrationProvider>
+    <registrationProviderAsset>Asset</registrationProviderAsset>
+    <registrationProviderType>Custom</registrationProviderType>
+    <schema>{
+  &quot;openapi&quot;: &quot;3.0.3&quot;,
+  &quot;info&quot;: {&quot;title&quot;: &quot;Bank&quot;, &quot;description&quot;: &quot;Tom&apos;s &lt;bank&gt; &amp; loans&quot;, &quot;version&quot;: &quot;1.0&quot;},
+  &quot;paths&quot;: {}
+}</schema>
+    <schemaAbsoluteUrl>https://example.com/schema.json</schemaAbsoluteUrl>
+    <schemaType>OpenApi3</schemaType>
+    <schemaUploadFileExtension>json</schemaUploadFileExtension>
+    <schemaUploadFileName>bank</schemaUploadFileName>
+    <schemaUrl>/schema.json</schemaUrl>
+    <serviceBinding>{&quot;host&quot;:&quot;&quot;}</serviceBinding>
+    <serviceDescriptor>descriptor</serviceDescriptor>
+    <status>Complete</status>
+    <systemVersion>3</systemVersion>
+</ExternalServiceRegistration>
+`
+	var registration ExternalServiceRegistration
+	require.NoError(t, metadata.UnmarshalXml([]byte(content), &registration))
+	written, err := internal.Marshal(&registration)
+	require.NoError(t, err)
+	assert.Equal(t, content, string(written))
 }
