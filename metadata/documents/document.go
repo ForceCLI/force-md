@@ -30,10 +30,10 @@ type Document struct {
 	Keywords *struct {
 		Text string `xml:",chardata"`
 	} `xml:"keywords"`
-	Name struct {
+	Name *struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	Public struct {
+	Public *struct {
 		Text string `xml:",chardata"`
 	} `xml:"public"`
 	DocumentContent []byte `xml:"-"`
