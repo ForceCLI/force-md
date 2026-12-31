@@ -1,10 +1,29 @@
 package internal_test
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	. "github.com/ForceCLI/force-md/internal"
 )
+
+func TestWriteToFilePreservesFileOnMarshalError(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "metadata.xml")
+	if err := os.WriteFile(path, []byte("<original/>"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if err := WriteToFile(make(chan int), path); err == nil {
+		t.Fatal("expected an error marshalling a channel")
+	}
+	got, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if string(got) != "<original/>" {
+		t.Fatalf("file changed on marshal error: %q", got)
+	}
+}
 
 func TestSelfClosing(t *testing.T) {
 	tests := []struct {

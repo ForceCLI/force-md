@@ -73,8 +73,12 @@ func Marshal(t interface{}) ([]byte, error) {
 }
 
 func WriteToFile(t interface{}, fileName string) error {
+	b, err := Marshal(t)
+	if err != nil {
+		return errors.Wrap(err, "marshalling")
+	}
+
 	var f *os.File
-	var err error
 	if fileName == "-" {
 		f = os.Stdout
 	} else {
@@ -82,11 +86,7 @@ func WriteToFile(t interface{}, fileName string) error {
 		if err != nil {
 			return errors.Wrap(err, "opening file")
 		}
-	}
-	defer f.Close()
-	b, err := Marshal(t)
-	if err != nil {
-		return errors.Wrap(err, "marshalling")
+		defer f.Close()
 	}
 	if _, err = f.Write(b); err != nil {
 		return errors.Wrap(err, "writing xml")
