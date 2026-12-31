@@ -13,6 +13,7 @@ import (
 	_ "github.com/ForceCLI/force-md/metadata/brandingSets"
 	_ "github.com/ForceCLI/force-md/metadata/callCenters"
 	_ "github.com/ForceCLI/force-md/metadata/campaignInfluenceModels"
+	_ "github.com/ForceCLI/force-md/metadata/careBenefitVerifySettings"
 	_ "github.com/ForceCLI/force-md/metadata/classes"
 	_ "github.com/ForceCLI/force-md/metadata/communities"
 	_ "github.com/ForceCLI/force-md/metadata/components"
