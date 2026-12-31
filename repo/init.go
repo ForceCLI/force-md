@@ -3,6 +3,7 @@ package repo
 import (
 	_ "github.com/ForceCLI/force-md/metadata/accountForecastSettings"
 	_ "github.com/ForceCLI/force-md/metadata/acctMgrTargetSettings"
+	_ "github.com/ForceCLI/force-md/metadata/actionableListDefinitions"
 	_ "github.com/ForceCLI/force-md/metadata/analyticSnapshots"
 	_ "github.com/ForceCLI/force-md/metadata/appMenus"
 	_ "github.com/ForceCLI/force-md/metadata/application"
@@ -14,6 +15,8 @@ import (
 	_ "github.com/ForceCLI/force-md/metadata/callCenters"
 	_ "github.com/ForceCLI/force-md/metadata/campaignInfluenceModels"
 	_ "github.com/ForceCLI/force-md/metadata/careBenefitVerifySettings"
+	_ "github.com/ForceCLI/force-md/metadata/careLimitTypes"
+	_ "github.com/ForceCLI/force-md/metadata/careProviderAfflRoleConfigs"
 	_ "github.com/ForceCLI/force-md/metadata/classes"
 	_ "github.com/ForceCLI/force-md/metadata/communities"
 	_ "github.com/ForceCLI/force-md/metadata/components"
