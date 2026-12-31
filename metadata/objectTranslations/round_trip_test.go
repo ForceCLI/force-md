@@ -84,3 +84,44 @@ func TestDecomposeKeepsAllTranslationElements(t *testing.T) {
 		t.Errorf("field translation =\n%s\nwant\n%s", got, wantField)
 	}
 }
+
+// A translation keeps every element of the Metadata API's
+// CustomObjectTranslation: an object case value's possessive, a quick
+// action's aspect and the translations of standard fields.
+func TestObjectTranslationRoundTripKeepsEveryElement(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "Account-de.objectTranslation")
+	content := `<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <caseValues>
+        <article>Definite</article>
+        <caseType>Genitive</caseType>
+        <plural>false</plural>
+        <possessive>None</possessive>
+        <value>Accounts</value>
+    </caseValues>
+    <quickActions>
+        <aspect>Kurzbeschreibung</aspect>
+        <label>Anruf protokollieren</label>
+        <name>LogACall</name>
+    </quickActions>
+    <standardFields>
+        <label>Kontoname</label>
+        <name>Name</name>
+    </standardFields>
+</CustomObjectTranslation>
+`
+	if err := os.WriteFile(path, []byte(content), 0644); err != nil {
+		t.Fatal(err)
+	}
+	o, err := Open(path)
+	if err != nil {
+		t.Fatalf("Open: %v", err)
+	}
+	files, err := o.Files(metadata.MetadataFormat)
+	if err != nil {
+		t.Fatalf("Files: %v", err)
+	}
+	if got := string(files["objectTranslations/Account-de.objectTranslation"]); got != content {
+		t.Errorf("round trip changed the file:\n%s", got)
+	}
+}

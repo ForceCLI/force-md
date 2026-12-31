@@ -29,6 +29,7 @@ type CustomObjectTranslation struct {
 		Article          *TranslationText `xml:"article"`
 		CaseType         *TranslationText `xml:"caseType"`
 		Plural           *TranslationText `xml:"plural"`
+		Possessive       *TranslationText `xml:"possessive"`
 		PossessivePlural *TranslationText `xml:"possessivePlural"`
 		Value            *TranslationText `xml:"value"`
 	} `xml:"caseValues"`
@@ -47,13 +48,18 @@ type CustomObjectTranslation struct {
 	} `xml:"layouts"`
 	NameFieldLabel *TranslationText `xml:"nameFieldLabel"`
 	QuickActions   []struct {
-		Label TranslationText `xml:"label"`
-		Name  TranslationText `xml:"name"`
+		Aspect *TranslationText `xml:"aspect"`
+		Label  TranslationText  `xml:"label"`
+		Name   TranslationText  `xml:"name"`
 	} `xml:"quickActions"`
 	SharingReasons []struct {
 		Label TranslationText `xml:"label"`
 		Name  TranslationText `xml:"name"`
 	} `xml:"sharingReasons"`
+	StandardFields []struct {
+		Label TranslationText `xml:"label"`
+		Name  TranslationText `xml:"name"`
+	} `xml:"standardFields"`
 	StartsWith *TranslationText `xml:"startsWith"`
 	WebLinks   []struct {
 		Label TranslationText `xml:"label"`
