@@ -27,12 +27,13 @@ type Alert struct {
 	CcEmails []struct {
 		Text string `xml:",chardata"`
 	} `xml:"ccEmails"`
-	Description   *TextLiteral `xml:"description"`
-	Protected     *BooleanText `xml:"protected"`
-	Recipients    []Recipient  `xml:"recipients"`
-	SenderAddress *TextLiteral `xml:"senderAddress"`
-	SenderType    *TextLiteral `xml:"senderType"`
-	Template      *TextLiteral `xml:"template"`
+	Description           *TextLiteral `xml:"description"`
+	PromptTemplateVersion *TextLiteral `xml:"promptTemplateVersion"`
+	Protected             *BooleanText `xml:"protected"`
+	Recipients            []Recipient  `xml:"recipients"`
+	SenderAddress         *TextLiteral `xml:"senderAddress"`
+	SenderType            *TextLiteral `xml:"senderType"`
+	Template              *TextLiteral `xml:"template"`
 }
 
 type FieldUpdate struct {
@@ -49,6 +50,60 @@ type FieldUpdate struct {
 	Protected          *BooleanText `xml:"protected"`
 	ReevaluateOnChange *BooleanText `xml:"reevaluateOnChange"`
 	TargetObject       *TextLiteral `xml:"targetObject"`
+}
+
+type FlowActionParameter struct {
+	Name  TextLiteral  `xml:"name"`
+	Value *TextLiteral `xml:"value"`
+}
+
+type FlowAction struct {
+	FullName    TextLiteral           `xml:"fullName"`
+	Description *TextLiteral          `xml:"description"`
+	Flow        *TextLiteral          `xml:"flow"`
+	FlowInputs  []FlowActionParameter `xml:"flowInputs"`
+	Label       *TextLiteral          `xml:"label"`
+	Language    *TextLiteral          `xml:"language"`
+	Protected   *BooleanText          `xml:"protected"`
+}
+
+type FlowAutomation struct {
+	FullName                    TextLiteral  `xml:"fullName"`
+	ActiveOrLastInactiveVersion *TextLiteral `xml:"activeOrLastInactiveVersion"`
+	ActiveOrLatestVersion       *TextLiteral `xml:"activeOrLatestVersion"`
+	ActiveVersion               *TextLiteral `xml:"activeVersion"`
+	FireflyGuid                 *TextLiteral `xml:"fireflyGuid"`
+	IsFlowAccessEnabled         *BooleanText `xml:"isFlowAccessEnabled"`
+	LatestVersion               *TextLiteral `xml:"latestVersion"`
+	MasterLabel                 *TextLiteral `xml:"masterLabel"`
+	MigratedFrom                *TextLiteral `xml:"migratedFrom"`
+	ObjectType                  *TextLiteral `xml:"objectType"`
+}
+
+// KnowledgePublish is a knowledgePublishes element, and the send element of a
+// workflow has the same elements.
+type KnowledgePublish struct {
+	FullName    TextLiteral  `xml:"fullName"`
+	Action      *TextLiteral `xml:"action"`
+	Description *TextLiteral `xml:"description"`
+	Label       *TextLiteral `xml:"label"`
+	Language    *TextLiteral `xml:"language"`
+	Protected   *BooleanText `xml:"protected"`
+}
+
+type Notification struct {
+	FullName                  TextLiteral  `xml:"fullName"`
+	IsProtected               *BooleanText `xml:"isProtected"`
+	MasterLabel               *TextLiteral `xml:"masterLabel"`
+	NotificationType          *TextLiteral `xml:"notificationType"`
+	RefObjectApiName          *TextLiteral `xml:"refObjectApiName"`
+	RefObjectRecordApiName    *TextLiteral `xml:"refObjectRecordApiName"`
+	RefObjectRecordIdentifier *TextLiteral `xml:"refObjectRecordIdentifier"`
+	ReferenceObject           *TextLiteral `xml:"referenceObject"`
+	RelatedObjectApiRef       *TextLiteral `xml:"relatedObjectApiRef"`
+	Status                    *TextLiteral `xml:"status"`
+	TriggerEventType          *TextLiteral `xml:"triggerEventType"`
+	UsageType                 *TextLiteral `xml:"usageType"`
 }
 
 type Rule struct {
@@ -98,10 +153,10 @@ type OutboundMessage struct {
 	Description        *TextLiteral  `xml:"description"`
 	EndpointUrl        TextLiteral   `xml:"endpointUrl"`
 	Fields             []TextLiteral `xml:"fields"`
-	IncludeSessionId   TextLiteral   `xml:"includeSessionId"`
+	IncludeSessionId   *BooleanText  `xml:"includeSessionId"`
 	IntegrationUser    TextLiteral   `xml:"integrationUser"`
 	Name               TextLiteral   `xml:"name"`
-	Protected          TextLiteral   `xml:"protected"`
+	Protected          *BooleanText  `xml:"protected"`
 	UseDeadLetterQueue *TextLiteral  `xml:"useDeadLetterQueue"`
 }
 
@@ -114,20 +169,25 @@ type Task struct {
 	NotifyAssignee  TextLiteral  `xml:"notifyAssignee"`
 	OffsetFromField *TextLiteral `xml:"offsetFromField"`
 	Priority        TextLiteral  `xml:"priority"`
-	Protected       TextLiteral  `xml:"protected"`
+	Protected       *BooleanText `xml:"protected"`
 	Status          TextLiteral  `xml:"status"`
 	Subject         TextLiteral  `xml:"subject"`
 }
 
 type Workflow struct {
 	metadata.MetadataInfo
-	XMLName          xml.Name          `xml:"Workflow"`
-	Xmlns            string            `xml:"xmlns,attr"`
-	Alerts           []Alert           `xml:"alerts"`
-	FieldUpdates     []FieldUpdate     `xml:"fieldUpdates"`
-	OutboundMessages []OutboundMessage `xml:"outboundMessages"`
-	Rules            []Rule            `xml:"rules"`
-	Tasks            []Task            `xml:"tasks"`
+	XMLName            xml.Name           `xml:"Workflow"`
+	Xmlns              string             `xml:"xmlns,attr"`
+	Alerts             []Alert            `xml:"alerts"`
+	FieldUpdates       []FieldUpdate      `xml:"fieldUpdates"`
+	FlowActions        []FlowAction       `xml:"flowActions"`
+	FlowAutomation     []FlowAutomation   `xml:"flowAutomation"`
+	KnowledgePublishes []KnowledgePublish `xml:"knowledgePublishes"`
+	Notifications      []Notification     `xml:"notifications"`
+	OutboundMessages   []OutboundMessage  `xml:"outboundMessages"`
+	Rules              []Rule             `xml:"rules"`
+	Send               []KnowledgePublish `xml:"send"`
+	Tasks              []Task             `xml:"tasks"`
 }
 
 func (c *Workflow) SetMetadata(m metadata.MetadataInfo) {
