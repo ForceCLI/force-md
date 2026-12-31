@@ -26,33 +26,57 @@ type SlackApp struct {
 	XMLName xml.Name `xml:"SlackApp"`
 	Xmlns   string   `xml:"xmlns,attr"`
 
-	AppKey struct {
+	ApiVersion *struct {
 		Text string `xml:",chardata"`
-	} `xml:"appKey"`
-	AppToken struct {
+	} `xml:"apiVersion,omitempty"`
+	AppDisplayNameOverride *struct {
 		Text string `xml:",chardata"`
-	} `xml:"appToken"`
+	} `xml:"appDisplayNameOverride,omitempty"`
+	AppKey *struct {
+		Text string `xml:",chardata"`
+	} `xml:"appKey,omitempty"`
+	AppToken *struct {
+		Text string `xml:",chardata"`
+	} `xml:"appToken,omitempty"`
+	BotDisplayNameOverride *struct {
+		Text string `xml:",chardata"`
+	} `xml:"botDisplayNameOverride,omitempty"`
 	BotScopes *struct {
 		Text string `xml:",chardata"`
 	} `xml:"botScopes,omitempty"`
-	ClientKey struct {
+	ClientKey *struct {
 		Text string `xml:",chardata"`
-	} `xml:"clientKey"`
-	ClientSecret struct {
+	} `xml:"clientKey,omitempty"`
+	ClientSecret *struct {
 		Text string `xml:",chardata"`
-	} `xml:"clientSecret"`
+	} `xml:"clientSecret,omitempty"`
 	IsProtected *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isProtected,omitempty"`
-	MasterLabel struct {
+	LastSyncError *struct {
 		Text string `xml:",chardata"`
-	} `xml:"masterLabel"`
-	SigningSecret struct {
+	} `xml:"lastSyncError,omitempty"`
+	LastSyncTimestamp *struct {
 		Text string `xml:",chardata"`
-	} `xml:"signingSecret"`
+	} `xml:"lastSyncTimestamp,omitempty"`
+	MasterLabel *struct {
+		Text string `xml:",chardata"`
+	} `xml:"masterLabel,omitempty"`
+	SigningSecret *struct {
+		Text string `xml:",chardata"`
+	} `xml:"signingSecret,omitempty"`
+	SlackAppTemplateId *struct {
+		Text string `xml:",chardata"`
+	} `xml:"slackAppTemplateId,omitempty"`
+	SyncStatus *struct {
+		Text string `xml:",chardata"`
+	} `xml:"syncStatus,omitempty"`
 	UserScopes *struct {
 		Text string `xml:",chardata"`
 	} `xml:"userScopes,omitempty"`
+	VersionHash *struct {
+		Text string `xml:",chardata"`
+	} `xml:"versionHash,omitempty"`
 
 	AppDefinition []byte `xml:"-"`
 	SourcePath    string `xml:"-"`

@@ -28,12 +28,15 @@ type ViewDefinition struct {
 	ApiVersion *struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion,omitempty"`
+	Description *struct {
+		Text string `xml:",chardata"`
+	} `xml:"description,omitempty"`
 	IsProtected *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isProtected,omitempty"`
-	MasterLabel struct {
+	MasterLabel *struct {
 		Text string `xml:",chardata"`
-	} `xml:"masterLabel"`
+	} `xml:"masterLabel,omitempty"`
 	TargetType *struct {
 		Text string `xml:",chardata"`
 	} `xml:"targetType,omitempty"`
