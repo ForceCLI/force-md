@@ -4,8 +4,11 @@ import (
 	"bytes"
 	"encoding/xml"
 	"fmt"
+	"math/rand/v2"
 	"os"
+	"path/filepath"
 	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/pkg/errors"
@@ -72,26 +75,81 @@ func Marshal(t interface{}) ([]byte, error) {
 	return b.Bytes(), nil
 }
 
+// WriteToFile serializes t and writes it to fileName, or to stdout if fileName
+// is "-".  It does not close stdout.  See replaceFile for how it writes
+// fileName.
 func WriteToFile(t interface{}, fileName string) error {
-	var f *os.File
-	var err error
-	if fileName == "-" {
-		f = os.Stdout
-	} else {
-		f, err = os.Create(fileName)
-		if err != nil {
-			return errors.Wrap(err, "opening file")
-		}
-	}
-	defer f.Close()
 	b, err := Marshal(t)
 	if err != nil {
 		return errors.Wrap(err, "marshalling")
 	}
+	if fileName == "-" {
+		if _, err = os.Stdout.Write(b); err != nil {
+			return errors.Wrap(err, "writing xml")
+		}
+		return nil
+	}
+	return replaceFile(fileName, b)
+}
+
+// replaceFile writes b to a temporary file in fileName's directory and renames
+// it to fileName, so that fileName holds either its previous contents or all
+// of b, and never a partial write.  If fileName is a symlink, replaceFile
+// replaces the file it points to.  The new file keeps the permission bits of
+// the file it replaces; a file that did not exist gets 0666 less the umask, as
+// os.Create would give it.  replaceFile removes the temporary file if any step
+// fails.
+func replaceFile(fileName string, b []byte) (err error) {
+	if target, err := filepath.EvalSymlinks(fileName); err == nil {
+		fileName = target
+	}
+	perm := os.FileMode(0666)
+	info, statErr := os.Stat(fileName)
+	if statErr == nil {
+		perm = info.Mode().Perm()
+	}
+	f, err := createTemp(filepath.Dir(fileName), filepath.Base(fileName), perm)
+	if err != nil {
+		return errors.Wrap(err, "creating temporary file")
+	}
+	defer func() {
+		if err != nil {
+			f.Close()
+			os.Remove(f.Name())
+		}
+	}()
+	if statErr == nil {
+		// The umask applied by createTemp can clear bits that the existing
+		// file has.
+		if err = f.Chmod(perm); err != nil {
+			return errors.Wrap(err, "setting file mode")
+		}
+	}
 	if _, err = f.Write(b); err != nil {
 		return errors.Wrap(err, "writing xml")
 	}
+	if err = f.Close(); err != nil {
+		return errors.Wrap(err, "closing file")
+	}
+	if err = os.Rename(f.Name(), fileName); err != nil {
+		return errors.Wrap(err, "replacing file")
+	}
 	return nil
+}
+
+// createTemp creates a new file named .<base>.<random number>.tmp in dir with
+// permission bits perm less the umask.  The name does not end in the
+// metadata file's suffix, so commands that scan dir for metadata skip it.
+func createTemp(dir, base string, perm os.FileMode) (*os.File, error) {
+	for range 100 {
+		name := filepath.Join(dir, "."+base+"."+strconv.FormatUint(uint64(rand.Uint32()), 10)+".tmp")
+		f, err := os.OpenFile(name, os.O_RDWR|os.O_CREATE|os.O_EXCL, perm)
+		if os.IsExist(err) {
+			continue
+		}
+		return f, err
+	}
+	return nil, errors.Errorf("no unused temporary file name for %s in %s", base, dir)
 }
 
 func htmlEntities(b []byte) []byte {
