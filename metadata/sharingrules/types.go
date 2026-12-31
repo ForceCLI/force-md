@@ -48,34 +48,44 @@ type GuestUser struct {
 	Text string `xml:",chardata"`
 }
 
-// SharedTo represents who a rule shares to
-type SharedTo struct {
-	Group                       *Group               `xml:"group"`
-	Role                        *Role                `xml:"role"`
-	AllCustomerPortalUsers      *AllInternalUsers    `xml:"allCustomerPortalUsers"`
-	AllInternalUsers            *AllInternalUsers    `xml:"allInternalUsers"`
-	AllPartnerUsers             *AllInternalUsers    `xml:"allPartnerUsers"`
-	PortalRole                  *Role                `xml:"portalRole"`
-	PortalRoleAndSubordinates   *RoleAndSubordinates `xml:"portalRoleAndSubordinates"`
-	Queue                       *Queue               `xml:"queue"`
-	RoleAndSubordinates         *RoleAndSubordinates `xml:"roleAndSubordinates"`
-	RoleAndSubordinatesInternal *RoleAndSubordinates `xml:"roleAndSubordinatesInternal"`
-	GuestUser                   *GuestUser           `xml:"guestUser"`
+// Principal represents a principal named by its developer name: a group, a
+// role, a territory, a manager or a channel program group.
+type Principal struct {
+	Text string `xml:",chardata"`
 }
 
-// SharedFrom represents who a rule shares from
-type SharedFrom struct {
-	RoleAndSubordinates         *RoleAndSubordinates `xml:"roleAndSubordinates"`
-	RoleAndSubordinatesInternal *RoleAndSubordinates `xml:"roleAndSubordinatesInternal"`
-	Group                       *Group               `xml:"group"`
-	Queue                       *Queue               `xml:"queue"`
-	Role                        *Role                `xml:"role"`
-	PortalRole                  *Role                `xml:"portalRole"`
-	PortalRoleAndSubordinates   *RoleAndSubordinates `xml:"portalRoleAndSubordinates"`
+// SharedTo represents who a rule shares to, or who owns the records an owner
+// or territory rule shares. The elements are in the order of their names, as
+// Salesforce writes them.
+type SharedTo struct {
 	AllCustomerPortalUsers      *AllInternalUsers    `xml:"allCustomerPortalUsers"`
 	AllInternalUsers            *AllInternalUsers    `xml:"allInternalUsers"`
 	AllPartnerUsers             *AllInternalUsers    `xml:"allPartnerUsers"`
+	AllRestrictedEmployeeUsers  *AllInternalUsers    `xml:"allRestrictedEmployeeUsers"`
+	ChannelProgramGroup         *Principal           `xml:"channelProgramGroup"`
+	ChannelProgramGroups        *Principal           `xml:"channelProgramGroups"`
+	Group                       *Group               `xml:"group"`
+	Groups                      *Principal           `xml:"groups"`
+	GuestUser                   *GuestUser           `xml:"guestUser"`
+	ManagerSubordinates         *Principal           `xml:"managerSubordinates"`
+	Managers                    *Principal           `xml:"managers"`
+	PortalRole                  *Role                `xml:"portalRole"`
+	PortalRoleAndSubordinates   *RoleAndSubordinates `xml:"portalRoleAndSubordinates"`
+	Queue                       *Queue               `xml:"queue"`
+	Role                        *Role                `xml:"role"`
+	RoleAndSubordinates         *RoleAndSubordinates `xml:"roleAndSubordinates"`
+	RoleAndSubordinatesInternal *RoleAndSubordinates `xml:"roleAndSubordinatesInternal"`
+	Roles                       *Principal           `xml:"roles"`
+	RolesAndSubordinates        *Principal           `xml:"rolesAndSubordinates"`
+	Territories                 *Principal           `xml:"territories"`
+	TerritoriesAndSubordinates  *Principal           `xml:"territoriesAndSubordinates"`
+	Territory                   *Principal           `xml:"territory"`
+	TerritoryAndSubordinates    *Principal           `xml:"territoryAndSubordinates"`
 }
+
+// SharedFrom represents who owns the records an owner or territory rule
+// shares. The Metadata API gives it the type of SharedTo.
+type SharedFrom = SharedTo
 
 // BooleanFilter represents a boolean filter expression
 type BooleanFilter struct {
@@ -98,8 +108,11 @@ type Value struct {
 }
 
 // CriteriaItem represents a single criteria item in a rule
+// An item compares its field with a value, or with another field
+// (valueField).
 type CriteriaItem struct {
-	Field     Field     `xml:"field"`
-	Operation Operation `xml:"operation"`
-	Value     Value     `xml:"value"`
+	Field      Field     `xml:"field"`
+	Operation  Operation `xml:"operation"`
+	Value      *Value    `xml:"value"`
+	ValueField *Field    `xml:"valueField"`
 }

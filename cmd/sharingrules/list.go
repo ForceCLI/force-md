@@ -53,7 +53,16 @@ func listAllRules(file string, criteriaFieldFilter string) {
 		if len(r.CriteriaItems) > 0 {
 			var conditions []string
 			for _, item := range r.CriteriaItems {
-				conditions = append(conditions, fmt.Sprintf("%s %s %s", item.Field.Text, item.Operation.Text, item.Value.Text))
+				// An item compares its field with a value or with another
+				// field.
+				compared := ""
+				switch {
+				case item.Value != nil:
+					compared = item.Value.Text
+				case item.ValueField != nil:
+					compared = item.ValueField.Text
+				}
+				conditions = append(conditions, fmt.Sprintf("%s %s %s", item.Field.Text, item.Operation.Text, compared))
 			}
 			criteriaInfo = fmt.Sprintf(" [%s]", strings.Join(conditions, " AND "))
 		}

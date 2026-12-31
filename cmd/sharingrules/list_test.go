@@ -33,7 +33,7 @@ func TestListAllRules(t *testing.T) {
 					{
 						Field:     sharingrules.Field{Text: "CustomField__c"},
 						Operation: sharingrules.Operation{Text: "equals"},
-						Value:     sharingrules.Value{Text: "TestValue"},
+						Value:     &sharingrules.Value{Text: "TestValue"},
 					},
 				},
 			},
@@ -48,7 +48,7 @@ func TestListAllRules(t *testing.T) {
 					{
 						Field:     sharingrules.Field{Text: "AnotherField__c"},
 						Operation: sharingrules.Operation{Text: "contains"},
-						Value:     sharingrules.Value{Text: "Test"},
+						Value:     &sharingrules.Value{Text: "Test"},
 					},
 				},
 			},

@@ -43,23 +43,31 @@ type OwnerRule struct {
 type GuestRuleList []GuestRule
 
 type GuestRule struct {
-	FullName               string         `xml:"fullName"`
-	AccessLevel            AccessLevel    `xml:"accessLevel"`
-	Description            *Description   `xml:"description"`
-	Label                  Label          `xml:"label"`
-	SharedTo               SharedTo       `xml:"sharedTo"`
-	BooleanFilter          *BooleanFilter `xml:"booleanFilter"`
-	CriteriaItems          []CriteriaItem `xml:"criteriaItems"`
-	IncludeHVUOwnedRecords *TextLiteral   `xml:"includeHVUOwnedRecords"`
+	FullName               string           `xml:"fullName"`
+	AccessLevel            AccessLevel      `xml:"accessLevel"`
+	AccountSettings        *AccountSettings `xml:"accountSettings"`
+	Description            *Description     `xml:"description"`
+	Label                  Label            `xml:"label"`
+	SharedTo               SharedTo         `xml:"sharedTo"`
+	BooleanFilter          *BooleanFilter   `xml:"booleanFilter"`
+	CriteriaItems          []CriteriaItem   `xml:"criteriaItems"`
+	IncludeHVUOwnedRecords *TextLiteral     `xml:"includeHVUOwnedRecords"`
 }
+
+// TerritoryRule is a territory-based sharing rule, which has the elements of
+// an owner rule.
+type TerritoryRule = OwnerRule
+
+type TerritoryRuleList []TerritoryRule
 
 type SharingRules struct {
 	metadata.MetadataInfo
-	XMLName              xml.Name         `xml:"SharingRules"`
-	Xmlns                string           `xml:"xmlns,attr"`
-	SharingCriteriaRules CriteriaRuleList `xml:"sharingCriteriaRules"`
-	SharingGuestRules    GuestRuleList    `xml:"sharingGuestRules"`
-	SharingOwnerRules    OwnerRuleList    `xml:"sharingOwnerRules"`
+	XMLName               xml.Name          `xml:"SharingRules"`
+	Xmlns                 string            `xml:"xmlns,attr"`
+	SharingCriteriaRules  CriteriaRuleList  `xml:"sharingCriteriaRules"`
+	SharingGuestRules     GuestRuleList     `xml:"sharingGuestRules"`
+	SharingOwnerRules     OwnerRuleList     `xml:"sharingOwnerRules"`
+	SharingTerritoryRules TerritoryRuleList `xml:"sharingTerritoryRules"`
 }
 
 // KeepEmptyElements marks sharing rules as written with empty elements open,
