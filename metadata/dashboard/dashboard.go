@@ -18,6 +18,7 @@ func init() {
 	internal.TypeRegistry.Register(NAME, func(path string) (metadata.RegisterableMetadata, error) { return Open(path) })
 }
 
+// Dashboard holds the elements of the WSDL's Dashboard in its order.
 type Dashboard struct {
 	metadata.MetadataInfo
 	XMLName                 xml.Name     `xml:"Dashboard"`
@@ -48,18 +49,22 @@ type Dashboard struct {
 		NumberOfColumns TextLiteral `xml:"numberOfColumns"`
 		RowHeight       TextLiteral `xml:"rowHeight"`
 	} `xml:"dashboardGridLayout"`
-	DashboardType *TextLiteral      `xml:"dashboardType"`
-	Description   *TextLiteral      `xml:"description"`
-	IsGridLayout  *TextLiteral      `xml:"isGridLayout"`
-	LeftSection   *DashboardSection `xml:"leftSection"`
-	MiddleSection *DashboardSection `xml:"middleSection"`
-	Owner         *TextLiteral      `xml:"owner"`
-	RightSection  *DashboardSection `xml:"rightSection"`
-	RunningUser   *TextLiteral      `xml:"runningUser"`
-	TextColor     TextLiteral       `xml:"textColor"`
-	Title         TextLiteral       `xml:"title"`
-	TitleColor    TextLiteral       `xml:"titleColor"`
-	TitleSize     TextLiteral       `xml:"titleSize"`
+	DashboardResultRefreshedDate *TextLiteral      `xml:"dashboardResultRefreshedDate"`
+	DashboardResultRunningUser   *TextLiteral      `xml:"dashboardResultRunningUser"`
+	DashboardType                *TextLiteral      `xml:"dashboardType"`
+	Description                  *TextLiteral      `xml:"description"`
+	FolderName                   *TextLiteral      `xml:"folderName"`
+	IsGridLayout                 *TextLiteral      `xml:"isGridLayout"`
+	LeftSection                  *DashboardSection `xml:"leftSection"`
+	MiddleSection                *DashboardSection `xml:"middleSection"`
+	NumSubscriptions             *TextLiteral      `xml:"numSubscriptions"`
+	Owner                        *TextLiteral      `xml:"owner"`
+	RightSection                 *DashboardSection `xml:"rightSection"`
+	RunningUser                  *TextLiteral      `xml:"runningUser"`
+	TextColor                    TextLiteral       `xml:"textColor"`
+	Title                        TextLiteral       `xml:"title"`
+	TitleColor                   TextLiteral       `xml:"titleColor"`
+	TitleSize                    TextLiteral       `xml:"titleSize"`
 }
 
 // DashboardSection is a column of components in a dashboard that does not
@@ -83,9 +88,22 @@ type DashboardComponent struct {
 	} `xml:"chartSummary"`
 	ComponentChartTheme        *TextLiteral `xml:"componentChartTheme"`
 	ComponentType              TextLiteral  `xml:"componentType"`
-	DashboardComponentContents *struct {
-		RichTextContent TextLiteral `xml:"richTextContent"`
+	DashboardComponentContents []struct {
+		AdditionalInfo      *TextLiteral `xml:"additionalInfo"`
+		AltText             *TextLiteral `xml:"altText"`
+		ComponentParameters *TextLiteral `xml:"componentParameters"`
+		FileName            *TextLiteral `xml:"fileName"`
+		Fit                 *TextLiteral `xml:"fit"`
+		HorizontalAlignment *TextLiteral `xml:"horizontalAlignment"`
+		RichTextContent     *TextLiteral `xml:"richTextContent"`
+		Tooltip             *TextLiteral `xml:"tooltip"`
+		VerticalAlignment   *TextLiteral `xml:"verticalAlignment"`
 	} `xml:"dashboardComponentContents"`
+	DashboardDynamicValues []struct {
+		AdditionalInfo *TextLiteral `xml:"additionalInfo"`
+		FieldName      *TextLiteral `xml:"fieldName"`
+		IsDynamicUser  *TextLiteral `xml:"isDynamicUser"`
+	} `xml:"dashboardDynamicValues"`
 	DashboardFilterColumns []struct {
 		Column TextLiteral `xml:"column"`
 	} `xml:"dashboardFilterColumns"`
@@ -93,6 +111,7 @@ type DashboardComponent struct {
 		AggregateType    *TextLiteral `xml:"aggregateType"`
 		CalculatePercent *TextLiteral `xml:"calculatePercent"`
 		Column           TextLiteral  `xml:"column"`
+		DecimalPlaces    *TextLiteral `xml:"decimalPlaces"`
 		ShowSubTotal     *TextLiteral `xml:"showSubTotal"`
 		ShowTotal        *TextLiteral `xml:"showTotal"`
 		SortBy           *TextLiteral `xml:"sortBy"`
@@ -137,26 +156,30 @@ type DashboardComponent struct {
 			SortOrder                   *TextLiteral `xml:"sortOrder"`
 		} `xml:"groupingSorts"`
 	} `xml:"groupingSortProperties"`
-	Header               *TextLiteral `xml:"header"`
-	IndicatorBreakpoint1 *TextLiteral `xml:"indicatorBreakpoint1"`
-	IndicatorBreakpoint2 *TextLiteral `xml:"indicatorBreakpoint2"`
-	IndicatorHighColor   *TextLiteral `xml:"indicatorHighColor"`
-	IndicatorLowColor    *TextLiteral `xml:"indicatorLowColor"`
-	IndicatorMiddleColor *TextLiteral `xml:"indicatorMiddleColor"`
-	LegendPosition       *TextLiteral `xml:"legendPosition"`
-	MaxValuesDisplayed   *TextLiteral `xml:"maxValuesDisplayed"`
-	MetricLabel          *TextLiteral `xml:"metricLabel"`
-	Report               *string      `xml:"report"`
-	ShowPercentage       *TextLiteral `xml:"showPercentage"`
-	ShowPicturesOnCharts *TextLiteral `xml:"showPicturesOnCharts"`
-	ShowPicturesOnTables *TextLiteral `xml:"showPicturesOnTables"`
-	ShowRange            *TextLiteral `xml:"showRange"`
-	ShowTotal            *TextLiteral `xml:"showTotal"`
-	ShowValues           *TextLiteral `xml:"showValues"`
-	SortBy               *TextLiteral `xml:"sortBy"`
-	SortLegendValues     *TextLiteral `xml:"sortLegendValues"`
-	Title                *TextLiteral `xml:"title"`
-	UseReportChart       *TextLiteral `xml:"useReportChart"`
+	Header                 *TextLiteral `xml:"header"`
+	IndicatorBreakpoint1   *TextLiteral `xml:"indicatorBreakpoint1"`
+	IndicatorBreakpoint2   *TextLiteral `xml:"indicatorBreakpoint2"`
+	IndicatorHighColor     *TextLiteral `xml:"indicatorHighColor"`
+	IndicatorLowColor      *TextLiteral `xml:"indicatorLowColor"`
+	IndicatorMiddleColor   *TextLiteral `xml:"indicatorMiddleColor"`
+	LegendPosition         *TextLiteral `xml:"legendPosition"`
+	MaxValuesDisplayed     *TextLiteral `xml:"maxValuesDisplayed"`
+	MetricLabel            *TextLiteral `xml:"metricLabel"`
+	Page                   *TextLiteral `xml:"page"`
+	PageHeightInPixels     *TextLiteral `xml:"pageHeightInPixels"`
+	Report                 *string      `xml:"report"`
+	Scontrol               *TextLiteral `xml:"scontrol"`
+	ScontrolHeightInPixels *TextLiteral `xml:"scontrolHeightInPixels"`
+	ShowPercentage         *TextLiteral `xml:"showPercentage"`
+	ShowPicturesOnCharts   *TextLiteral `xml:"showPicturesOnCharts"`
+	ShowPicturesOnTables   *TextLiteral `xml:"showPicturesOnTables"`
+	ShowRange              *TextLiteral `xml:"showRange"`
+	ShowTotal              *TextLiteral `xml:"showTotal"`
+	ShowValues             *TextLiteral `xml:"showValues"`
+	SortBy                 *TextLiteral `xml:"sortBy"`
+	SortLegendValues       *TextLiteral `xml:"sortLegendValues"`
+	Title                  *TextLiteral `xml:"title"`
+	UseReportChart         *TextLiteral `xml:"useReportChart"`
 }
 
 func (c *Dashboard) SetMetadata(m metadata.MetadataInfo) {
