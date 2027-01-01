@@ -26,6 +26,11 @@ type EmailTemplate struct {
 	ApiVersion *struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion"`
+	AttachedDocuments []TextLiteral `xml:"attachedDocuments"`
+	Attachments       []struct {
+		Content TextLiteral `xml:"content"`
+		Name    TextLiteral `xml:"name"`
+	} `xml:"attachments"`
 	Available struct {
 		Text string `xml:",chardata"`
 	} `xml:"available"`
@@ -39,7 +44,9 @@ type EmailTemplate struct {
 	Name       struct {
 		Text string `xml:",chardata"`
 	} `xml:"name"`
-	RelatedEntityType *TextLiteral `xml:"relatedEntityType"`
+	PackageVersions   []PackageVersion `xml:"packageVersions"`
+	PageDevName       *TextLiteral     `xml:"pageDevName"`
+	RelatedEntityType *TextLiteral     `xml:"relatedEntityType"`
 	Style             struct {
 		Text string `xml:",chardata"`
 	} `xml:"style"`

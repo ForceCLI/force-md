@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -18,14 +19,17 @@ func init() {
 
 type DataWeaveResource struct {
 	metadata.MetadataInfo
-	XMLName    xml.Name `xml:"DataWeaveResource"`
-	Xmlns      string   `xml:"xmlns,attr"`
+	XMLName    xml.Name      `xml:"DataWeaveResource"`
+	Xmlns      string        `xml:"xmlns,attr"`
+	Xsi        string        `xml:"xmlns:xsi,attr,omitempty"`
+	Content    *NillableText `xml:"content"`
 	ApiVersion struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion"`
 	IsGlobal *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isGlobal"`
+	IsProtected *TextLiteral `xml:"isProtected"`
 
 	// Non-XML field to store the actual DataWeave code
 	SourceCode []byte `xml:"-"`

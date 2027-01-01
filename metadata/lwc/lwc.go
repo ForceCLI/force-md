@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -27,6 +28,9 @@ type LightningComponentBundle struct {
 	ApiVersion struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion"`
+	Capabilities *struct {
+		Capability []TextLiteral `xml:"capability"`
+	} `xml:"capabilities"`
 	Description *struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`

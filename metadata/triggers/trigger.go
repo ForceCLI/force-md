@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -23,18 +24,8 @@ type ApexTrigger struct {
 	ApiVersion struct {
 		Text string `xml:",chardata"`
 	} `xml:"apiVersion"`
-	PackageVersions []struct {
-		MajorNumber struct {
-			Text string `xml:",chardata"`
-		} `xml:"majorNumber"`
-		MinorNumber struct {
-			Text string `xml:",chardata"`
-		} `xml:"minorNumber"`
-		Namespace struct {
-			Text string `xml:",chardata"`
-		} `xml:"namespace"`
-	} `xml:"packageVersions"`
-	Status struct {
+	PackageVersions []PackageVersion `xml:"packageVersions"`
+	Status          struct {
 		Text string `xml:",chardata"`
 	} `xml:"status"`
 

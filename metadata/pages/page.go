@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -35,6 +36,7 @@ type ApexPage struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
+	PackageVersions []PackageVersion `xml:"packageVersions"`
 
 	// Non-XML fields
 	PageCode   []byte `xml:"-"` // The actual page code

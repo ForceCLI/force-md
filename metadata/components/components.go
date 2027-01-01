@@ -4,6 +4,7 @@ import (
 	"encoding/xml"
 	"fmt"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -29,6 +30,7 @@ type ApexComponent struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
+	PackageVersions []PackageVersion `xml:"packageVersions"`
 
 	// Non-XML fields
 	ComponentCode []byte `xml:"-"` // The actual component code

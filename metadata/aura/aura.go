@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/helpers"
@@ -31,6 +32,7 @@ type AuraDefinitionBundle struct {
 	MasterLabel *struct {
 		Text string `xml:",chardata"`
 	} `xml:"masterLabel"`
+	PackageVersions []PackageVersion `xml:"packageVersions"`
 
 	// Non-XML fields to store bundle files
 	BundleFiles map[string][]byte `xml:"-"` // filename -> content

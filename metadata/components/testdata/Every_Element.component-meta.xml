@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ApexComponent xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <description>Every element</description>
+    <label>Every Element</label>
+    <packageVersions>
+        <majorNumber>1</majorNumber>
+        <minorNumber>4</minorNumber>
+        <namespace>ns</namespace>
+        <packageId>0330b000000Aa1BAAS</packageId>
+    </packageVersions>
+</ApexComponent>

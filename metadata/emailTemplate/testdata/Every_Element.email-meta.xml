@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<EmailTemplate xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <attachedDocuments>Documents/Terms</attachedDocuments>
+    <attachments>
+        <content>SGVsbG8=</content>
+        <name>hello.txt</name>
+    </attachments>
+    <available>true</available>
+    <description>Every element</description>
+    <encodingKey>UTF-8</encodingKey>
+    <letterhead>Letterhead</letterhead>
+    <name>Every Element</name>
+    <packageVersions>
+        <majorNumber>1</majorNumber>
+        <minorNumber>4</minorNumber>
+        <namespace>ns</namespace>
+        <packageId>0330b000000Aa1BAAS</packageId>
+    </packageVersions>
+    <pageDevName>Every_Element_Page</pageDevName>
+    <relatedEntityType>Account</relatedEntityType>
+    <style>none</style>
+    <subject>Every element</subject>
+    <textOnly>Every element</textOnly>
+    <type>visualforce</type>
+    <uiType>Aloha</uiType>
+</EmailTemplate>
