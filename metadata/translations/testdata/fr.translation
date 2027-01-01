@@ -1,0 +1,754 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <customApplications>
+        <label><!-- Apps Probe --></label>
+        <name>Apps_Probe</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Project Tracker --></label>
+        <name>Project_Tracker</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Retrieve App --></label>
+        <name>Retrieve_App</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Retrieve Classic --></label>
+        <name>Retrieve_Classic</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- Supply Desk --></label>
+        <name>Supply_Desk</name>
+    </customApplications>
+    <customApplications>
+        <label><!-- UTAM Recipes --></label>
+        <name>UTAM_Recipes</name>
+    </customApplications>
+    <customLabels>
+        <label><!-- Filter that shows accounts beginning with any letter. --></label>
+        <name>All</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Another Test Label --></label>
+        <name>AnotherTestLabel</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Title of dialog that asks for confirmation for destructive action. --></label>
+        <name>Are_You_Sure</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Dashboard title --></label>
+        <name>Aura_Demo_Dashboard_Title</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- No projects message --></label>
+        <name>Aura_Demo_Empty_State</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Playground greeting --></label>
+        <name>Aura_Demo_Welcome</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Text for button that cancels event deletion when asked for confirmation. --></label>
+        <name>Cancel_Delete</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Cancel editing an event. --></label>
+        <name>Cancel_Editing</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Text for button that confirms that event should be deleted. --></label>
+        <name>Confirm_Delete</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label for date input. --></label>
+        <name>Date</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Text for button that deletes an event. --></label>
+        <name>Delete_Event</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Title shown when editing an event. --></label>
+        <name>Edit_Event</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Refers to a calendar event. --></label>
+        <name>Event</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Explanation that event will be permanently deleted if the user proceeds. --></label>
+        <name>Event_Will_Be_Deleted</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Error message when a required field has been left blank. --></label>
+        <name>Field_Required</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Error message when invalid date value has been entered. --></label>
+        <name>Invalid_Date</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Error message when invalid time value has been entered. --></label>
+        <name>Invalid_Time</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label whose value contains an undeclared HTML entity --></label>
+        <name>LabelWithHtmlEntity</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Indicates that a background request is in progress. --></label>
+        <name>Loading</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Flag label authored with mixed casing --></label>
+        <name>Mixed_case_flag</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Navigate to the next page of results. --></label>
+        <name>Next_Page</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Not --></label>
+        <name>Not</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Null --></label>
+        <name>Null</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Or --></label>
+        <name>Or</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Filter to show accounts beginning with a non-Latin letter. --></label>
+        <name>Other</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- The number of the current page of results, and the total number of pages. --></label>
+        <name>Page_Number_With_Page_Count</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Navigate to the previous page of results. --></label>
+        <name>Previous_Page</name>
+    </customLabels>
+    <customLabels>
+        <label>Bonjour</label>
+        <name>Retrieve_Defaults_Label</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Save a new event, or save changes to an existing event. --></label>
+        <name>Save_Event</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label for a search input to get accounts by a portion of the account name. --></label>
+        <name>Search</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label for list of previously selected accounts. --></label>
+        <name>Selected_Accounts</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Select field to use to sort list of accounts. --></label>
+        <name>Sort_by</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Static Test Label --></label>
+        <name>StaticTestLabel</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Promoted Success --></label>
+        <name>TC_PROMOTED_SUCCESS</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Rollback Success --></label>
+        <name>TC_ROLLBACK_SUCCESS</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Test Label For Constructor --></label>
+        <name>TestLabelForConstructor</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label for time input. --></label>
+        <name>Time</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Control to switch between ascending and descending sorting. --></label>
+        <name>Toggle_Sort_Direction</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Label merged into a Visualforce email template --></label>
+        <name>VfEmailTemplateLabel</name>
+    </customLabels>
+    <customLabels>
+        <label><!-- Lower label description --></label>
+        <name>aRetrieve_Lower_Label</name>
+    </customLabels>
+    <customTabs>
+        <label><!-- Account Scheduler --></label>
+        <name>Account_Scheduler</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Apps Probe LWC --></label>
+        <name>Apps_Probe_Lwc</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Aura Playground --></label>
+        <name>Aura_Playground</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Console Context Probe --></label>
+        <name>Console_Context_Probe</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Hello --></label>
+        <name>Hello</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Console --></label>
+        <name>Project_Console</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Dashboard --></label>
+        <name>Project_Dashboard</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Lightning Out --></label>
+        <name>Project_Lightning_Out</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Remoting --></label>
+        <name>Project_Remoting</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Report --></label>
+        <name>Project_Report</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Search --></label>
+        <name>Project_Search</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project UI API --></label>
+        <name>Project_UI_API</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Project Workspace --></label>
+        <name>Project_Workspace</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Request Lookup --></label>
+        <name>Request_Lookup</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Request Planner --></label>
+        <name>Request_Planner</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Tab Probe Available --></label>
+        <name>Tab_Probe_Available</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Tab Probe Default Off --></label>
+        <name>Tab_Probe_Default_Off</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Tab Probe No Setting --></label>
+        <name>Tab_Probe_No_Setting</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Tab Probe Visible --></label>
+        <name>Tab_Probe_Visible</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Visualforce Variable Names --></label>
+        <name>Visualforce_Variable_Names</name>
+    </customTabs>
+    <customTabs>
+        <label><!-- Wire --></label>
+        <name>Wire</name>
+    </customTabs>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <name>Evening_Choice</name>
+            </choices>
+            <choices>
+                <name>Morning_Choice</name>
+            </choices>
+            <choices>
+                <name>No_Choice</name>
+            </choices>
+            <choices>
+                <name>Yes_Choice</name>
+            </choices>
+            <screens>
+                <fields>
+                    <name>Summary</name>
+                </fields>
+                <name>Answers</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>On_Time</name>
+                </fields>
+                <fields>
+                    <name>Times</name>
+                </fields>
+                <fields>
+                    <name>Undamaged</name>
+                </fields>
+                <name>Questions</name>
+            </screens>
+        </flows>
+        <fullName>Delivery_Survey</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <customErrorMessages>
+                <developerName>Block_Negative</developerName>
+            </customErrorMessages>
+        </flows>
+        <fullName>FlowAfterSaveCustomErrorTestFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowLoopRejoinTestFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowObsoleteAutolaunchedTestFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowSortUnreadFieldFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAssetAsync</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAssetOps</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunched</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedChild</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedCreate</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedDates</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedElements</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedFault</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedLoop</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedParent</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedTypes</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedUser</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeAutolaunchedWait</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeBeforeSave</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeCreate</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeElement</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeEntry</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeFault</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeScheduled</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowTestProbeUpdate</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>FlowVersionViewDefaultModeFlow</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
+            <screens>
+                <fields>
+                    <name>Confirmation</name>
+                </fields>
+                <name>Done_Screen</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Item</name>
+                </fields>
+                <name>Item_Screen</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>Prompt</name>
+                </fields>
+                <fields>
+                    <name>Quantity</name>
+                </fields>
+                <name>Quantity_Screen</name>
+            </screens>
+        </flows>
+        <fullName>New_Supply_Request</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>Retrieve_Probe_Draft</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>sfdc_default_ReportExport_Protection_Flow</fullName>
+    </flowDefinitions>
+    <identityVerificationCustomFieldLabels>
+        <name>SampleAccountName</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SamplePhone</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SamplePostalCode</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SampleAccount</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SamplePhoneNumber</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SampleBirthdate</name>
+    </identityVerificationCustomFieldLabels>
+    <identityVerificationCustomFieldLabels>
+        <name>SampleDOB</name>
+    </identityVerificationCustomFieldLabels>
+    <quickActions>
+        <label><!-- LogACall --></label>
+        <name>LogACall</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewAccount --></label>
+        <name>NewAccount</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewCase --></label>
+        <name>NewCase</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewContact --></label>
+        <name>NewContact</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewEvent --></label>
+        <name>NewEvent</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewGroup --></label>
+        <name>NewGroup</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewLead --></label>
+        <name>NewLead</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewNote --></label>
+        <name>NewNote</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewOpportunity --></label>
+        <name>NewOpportunity</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- NewTask --></label>
+        <name>NewTask</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- Retrieve Log --></label>
+        <name>Retrieve_Log</name>
+    </quickActions>
+    <quickActions>
+        <label><!-- SendEmail --></label>
+        <name>SendEmail</name>
+    </quickActions>
+    <reportAggregateTranslations>
+        <name>FORMULA1</name>
+        <reportName>prm_lead_conversionSPLIT1796478715002</reportName>
+    </reportAggregateTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name xsi:nil="true"/>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name>Open Tasks per Project</name>
+    </reportChartTranslations>
+    <reportChartTranslations>
+        <name>Budget by Status</name>
+    </reportChartTranslations>
+    <reportTypes>
+        <description><!-- Partner Fund Requests and Partner Fund C --></description>
+        <label><!-- Partner Fund Requests and Partner Fund C --></label>
+        <name>MDF_Claim_Request_Crt</name>
+        <sections>
+            <label><!-- Partner Fund Claims --></label>
+            <name>Partner Fund Claims</name>
+        </sections>
+        <sections>
+            <label><!-- Partner Fund Requests --></label>
+            <name>Partner Fund Requests</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Projects with Tasks --></description>
+        <label><!-- Projects with Tasks --></label>
+        <name>Projects_with_Tasks</name>
+        <sections>
+            <label><!-- Projects --></label>
+            <name>Projects</name>
+        </sections>
+        <sections>
+            <label><!-- Tasks --></label>
+            <name>Tasks</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Retrieve Described --></description>
+        <label><!-- Retrieve Described --></label>
+        <name>Retrieve_Described</name>
+        <sections>
+            <columns>
+                <label><!-- Record Name --></label>
+                <name>Record Name</name>
+            </columns>
+            <label><!-- Described Section --></label>
+            <name>Described Section</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Retrieve More --></description>
+        <label><!-- Retrieve More --></label>
+        <name>Retrieve_More</name>
+        <sections>
+            <label><!-- Retrieve More --></label>
+            <name>Retrieve More</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Run Logs Spring &apos;24 --></description>
+        <label><!-- Orchestration Run Logs Spring &apos;24 --></label>
+        <name>flow_orchestration_log_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Run Log --></label>
+            <name>Orchestration Run Log</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Runs --></description>
+        <label><!-- Orchestration Runs --></label>
+        <name>flow_orchestration_run_crt</name>
+        <sections>
+            <label><!-- Orchestration Runs --></label>
+            <name>Orchestration Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Runs --></label>
+            <name>Orchestration Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Stage Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Stage Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_stage_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Stage Runs --></label>
+            <name>Orchestration Stage Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Step Runs Spring &apos;24 --></description>
+        <label><!-- Orchestration Step Runs Spring &apos;24 --></label>
+        <name>flow_orchestration_step_run_ootb_crt_two_four_eight</name>
+        <sections>
+            <label><!-- Orchestration Step Runs --></label>
+            <name>Orchestration Step Runs</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Orchestration Work Items Spring &apos;24 --></description>
+        <label><!-- Orchestration Work Items Spring &apos;24 --></label>
+        <name>flow_orchestration_work_item_ootb_crt_two_four_eight</name>
+        <sections>
+            <columns>
+                <label><!-- Orchestration Step Run: Label --></label>
+                <name>Orchestration Step Run: Label</name>
+            </columns>
+            <columns>
+                <label><!-- Orchestration Step Run: Name --></label>
+                <name>Orchestration Step Run: Name</name>
+            </columns>
+            <columns>
+                <label><!-- Orchestration Step Run: Status --></label>
+                <name>Orchestration Step Run: Status</name>
+            </columns>
+            <label><!-- Orchestration Step Runs --></label>
+            <name>Orchestration Step Runs</name>
+        </sections>
+        <sections>
+            <columns>
+                <label><!-- Assigned Group or Queue --></label>
+                <name>Assigned Group or Queue</name>
+            </columns>
+            <columns>
+                <label><!-- Assigned User --></label>
+                <name>Assigned User</name>
+            </columns>
+            <label><!-- Orchestration Work Items --></label>
+            <name>Orchestration Work Items</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Partner Fund Requests --></description>
+        <label><!-- Partner Fund Requests --></label>
+        <name>prm_partner_fund_request_crt</name>
+        <sections>
+            <label><!-- Partner Fund Requests --></label>
+            <name>Partner Fund Requests</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Partner Marketing Budgets --></description>
+        <label><!-- Partner Marketing Budgets --></label>
+        <name>prm_partner_marketing_budget_crt</name>
+        <sections>
+            <label><!-- Partner Marketing Budgets --></label>
+            <name>Partner Marketing Budgets</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Login History for Experience Cloud Site --></description>
+        <label><!-- Login History for Experience Cloud Site --></label>
+        <name>prm_total_portal_login_crt</name>
+        <sections>
+            <label><!-- Login History --></label>
+            <name>Login History</name>
+        </sections>
+        <sections>
+            <label><!-- Networks --></label>
+            <name>Networks</name>
+        </sections>
+        <sections>
+            <label><!-- Site Members --></label>
+            <name>Site Members</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- User Details --></description>
+        <label><!-- User Details --></label>
+        <name>prm_unique_portal_crt</name>
+        <sections>
+            <label><!-- Users --></label>
+            <name>Users</name>
+        </sections>
+    </reportTypes>
+    <reportTypes>
+        <description><!-- Screen Flows --></description>
+        <label><!-- Screen Flows --></label>
+        <name>screen_flows_prebuilt_crt</name>
+        <sections>
+            <label><!-- Flow Interview Log Entries --></label>
+            <name>Flow Interview Log Entries</name>
+        </sections>
+        <sections>
+            <label><!-- Flow Interview Logs --></label>
+            <name>Flow Interview Logs</name>
+        </sections>
+    </reportTypes>
+    <timelineObjectDefinitions>
+        <name>Billing_Timeline</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Enrollment_History</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Student_Activities</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Case_Enrollment_History</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Case_Student_Activities</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Alumni_Activities</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>HighTouchGivingAppTimeline</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Benefit_Disbursements_Timeline</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>GiftCommitmentTimeline</name>
+    </timelineObjectDefinitions>
+    <timelineObjectDefinitions>
+        <name>Financial_Account_Console_App</name>
+    </timelineObjectDefinitions>
+</Translations>

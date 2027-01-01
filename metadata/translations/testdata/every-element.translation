@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <aiCoachAgentScnrDefs>
+        <description>description 1 &amp; more</description>
+        <label>label 2 &amp; more</label>
+        <name>name 3 &amp; more</name>
+        <userGuidance>userGuidance 4 &amp; more</userGuidance>
+    </aiCoachAgentScnrDefs>
+    <botBlocks>
+        <botBlockVersions>
+            <botDialogs>
+                <botSteps>
+                    <botMessages>
+                        <message>message 5 &amp; more</message>
+                        <messageIdentifier>messageIdentifier 6 &amp; more</messageIdentifier>
+                    </botMessages>
+                    <botVariableOperation>
+                        <botMessages>
+                            <message>message 7 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 8 &amp; more</messageIdentifier>
+                        </botMessages>
+                        <botQuickReplyOptions>
+                            <literalValue>literalValue 9 &amp; more</literalValue>
+                            <quickReplyOptionIdentifier>quickReplyOptionIdentifier 10 &amp; more</quickReplyOptionIdentifier>
+                        </botQuickReplyOptions>
+                        <quickReplyOptionTemplate>quickReplyOptionTemplate 11 &amp; more</quickReplyOptionTemplate>
+                        <retryMessages>
+                            <message>message 12 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 13 &amp; more</messageIdentifier>
+                        </retryMessages>
+                        <successMessages>
+                            <message>message 14 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 15 &amp; more</messageIdentifier>
+                        </successMessages>
+                        <type>Set</type>
+                        <variableOperationIdentifier>variableOperationIdentifier 17 &amp; more</variableOperationIdentifier>
+                    </botVariableOperation>
+                    <stepIdentifier>stepIdentifier 18 &amp; more</stepIdentifier>
+                    <type>Navigation</type>
+                </botSteps>
+                <developerName>developerName 20 &amp; more</developerName>
+                <label><!-- Untranslated 21 --></label>
+            </botDialogs>
+            <fullName>fullName 22 &amp; more</fullName>
+        </botBlockVersions>
+        <fullName>fullName 23 &amp; more</fullName>
+    </botBlocks>
+    <botTemplates>
+        <botDialogs>
+            <botSteps>
+                <botMessages>
+                    <message>message 24 &amp; more</message>
+                    <messageIdentifier>messageIdentifier 25 &amp; more</messageIdentifier>
+                </botMessages>
+                <botVariableOperation>
+                    <botMessages>
+                        <message>message 26 &amp; more</message>
+                        <messageIdentifier>messageIdentifier 27 &amp; more</messageIdentifier>
+                    </botMessages>
+                    <botQuickReplyOptions>
+                        <literalValue>literalValue 28 &amp; more</literalValue>
+                        <quickReplyOptionIdentifier>quickReplyOptionIdentifier 29 &amp; more</quickReplyOptionIdentifier>
+                    </botQuickReplyOptions>
+                    <quickReplyOptionTemplate>quickReplyOptionTemplate 30 &amp; more</quickReplyOptionTemplate>
+                    <retryMessages>
+                        <message>message 31 &amp; more</message>
+                        <messageIdentifier>messageIdentifier 32 &amp; more</messageIdentifier>
+                    </retryMessages>
+                    <successMessages>
+                        <message>message 33 &amp; more</message>
+                        <messageIdentifier>messageIdentifier 34 &amp; more</messageIdentifier>
+                    </successMessages>
+                    <type>Set</type>
+                    <variableOperationIdentifier>variableOperationIdentifier 36 &amp; more</variableOperationIdentifier>
+                </botVariableOperation>
+                <stepIdentifier>stepIdentifier 37 &amp; more</stepIdentifier>
+                <type>Navigation</type>
+            </botSteps>
+            <developerName>developerName 39 &amp; more</developerName>
+            <label>label 40 &amp; more</label>
+        </botDialogs>
+        <fullName>fullName 41 &amp; more</fullName>
+    </botTemplates>
+    <bots>
+        <botVersions>
+            <botDialogs>
+                <botSteps>
+                    <botMessages>
+                        <message>message 42 &amp; more</message>
+                        <messageIdentifier>messageIdentifier 43 &amp; more</messageIdentifier>
+                    </botMessages>
+                    <botVariableOperation>
+                        <botMessages>
+                            <message>message 44 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 45 &amp; more</messageIdentifier>
+                        </botMessages>
+                        <botQuickReplyOptions>
+                            <literalValue>literalValue 46 &amp; more</literalValue>
+                            <quickReplyOptionIdentifier>quickReplyOptionIdentifier 47 &amp; more</quickReplyOptionIdentifier>
+                        </botQuickReplyOptions>
+                        <quickReplyOptionTemplate>quickReplyOptionTemplate 48 &amp; more</quickReplyOptionTemplate>
+                        <retryMessages>
+                            <message>message 49 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 50 &amp; more</messageIdentifier>
+                        </retryMessages>
+                        <successMessages>
+                            <message>message 51 &amp; more</message>
+                            <messageIdentifier>messageIdentifier 52 &amp; more</messageIdentifier>
+                        </successMessages>
+                        <type>Set</type>
+                        <variableOperationIdentifier>variableOperationIdentifier 54 &amp; more</variableOperationIdentifier>
+                    </botVariableOperation>
+                    <stepIdentifier>stepIdentifier 55 &amp; more</stepIdentifier>
+                    <type>Navigation</type>
+                </botSteps>
+                <developerName>developerName 57 &amp; more</developerName>
+                <label>label 58 &amp; more</label>
+            </botDialogs>
+            <fullName>fullName 59 &amp; more</fullName>
+        </botVersions>
+        <fullName>fullName 60 &amp; more</fullName>
+    </bots>
+    <contextDefinitions>
+        <description>description 61 &amp; more</description>
+        <label>label 62 &amp; more</label>
+        <name>name 63 &amp; more</name>
+    </contextDefinitions>
+    <conversationMessageDefinitions>
+        <constantValueTranslations>
+            <name>name 64 &amp; more</name>
+            <value>value 65 &amp; more</value>
+        </constantValueTranslations>
+        <label>label 66 &amp; more</label>
+        <name>name 67 &amp; more</name>
+    </conversationMessageDefinitions>
+    <customApplications>
+        <description>description 68 &amp; more</description>
+        <label><!-- Untranslated 69 --></label>
+        <name>name 70 &amp; more</name>
+    </customApplications>
+    <customDataTypeTranslations>
+        <components>
+            <developerSuffix>developerSuffix 71 &amp; more</developerSuffix>
+            <label>label 72 &amp; more</label>
+        </components>
+        <customDataTypeName>customDataTypeName 73 &amp; more</customDataTypeName>
+        <description>description 74 &amp; more</description>
+        <label><!-- Untranslated 75 --></label>
+    </customDataTypeTranslations>
+    <customLabels>
+        <label>label 76 &amp; more</label>
+        <name>name 77 &amp; more</name>
+    </customLabels>
+    <customPageWebLinks>
+        <label>label 78 &amp; more</label>
+        <name>name 79 &amp; more</name>
+    </customPageWebLinks>
+    <customTabs>
+        <label>label 80 &amp; more</label>
+        <name>name 81 &amp; more</name>
+    </customTabs>
+    <dashboardComponents>
+        <description>description 82 &amp; more</description>
+        <footer>footer 83 &amp; more</footer>
+        <label>label 84 &amp; more</label>
+        <name>name 85 &amp; more</name>
+    </dashboardComponents>
+    <dashboards>
+        <description>description 86 &amp; more</description>
+        <label><!-- Untranslated 87 --></label>
+        <name>name 88 &amp; more</name>
+    </dashboards>
+    <dataConnectors>
+        <attributes>
+            <errorMessage>errorMessage 89 &amp; more</errorMessage>
+            <infoMessage>infoMessage 90 &amp; more</infoMessage>
+            <inputLabel>inputLabel 91 &amp; more</inputLabel>
+            <label>label 92 &amp; more</label>
+            <name>name 93 &amp; more</name>
+            <options>
+                <label>label 94 &amp; more</label>
+                <name>name 95 &amp; more</name>
+            </options>
+        </attributes>
+        <description>description 96 &amp; more</description>
+        <errors>
+            <label><!-- Untranslated 97 --></label>
+            <name>name 98 &amp; more</name>
+        </errors>
+        <help>help 99 &amp; more</help>
+        <label>label 100 &amp; more</label>
+        <language>language 101 &amp; more</language>
+        <name>name 102 &amp; more</name>
+    </dataConnectors>
+    <desFieldTemplateMessages>
+        <description>description 103 &amp; more</description>
+        <label>label 104 &amp; more</label>
+        <name>name 105 &amp; more</name>
+        <templateMessage>templateMessage 106 &amp; more</templateMessage>
+    </desFieldTemplateMessages>
+    <flowDefinitions>
+        <flows>
+            <choices>
+                <choiceText>choiceText 107 &amp; more</choiceText>
+                <name>name 108 &amp; more</name>
+                <userInput>
+                    <promptText>promptText 109 &amp; more</promptText>
+                    <validationRule>
+                        <errorMessage>errorMessage 110 &amp; more</errorMessage>
+                    </validationRule>
+                </userInput>
+            </choices>
+            <customErrorMessages>
+                <developerName>developerName 111 &amp; more</developerName>
+                <errorMessage>errorMessage 112 &amp; more</errorMessage>
+                <field>field 113 &amp; more</field>
+            </customErrorMessages>
+            <fullName>fullName 114 &amp; more</fullName>
+            <label><!-- Untranslated 115 --></label>
+            <orchestrationStages>
+                <name>name 116 &amp; more</name>
+                <stageLabel>stageLabel 117 &amp; more</stageLabel>
+            </orchestrationStages>
+            <orchestrationSteps>
+                <name>name 118 &amp; more</name>
+                <stepLabel>stepLabel 119 &amp; more</stepLabel>
+            </orchestrationSteps>
+            <screens>
+                <backButtonLabel>backButtonLabel 120 &amp; more</backButtonLabel>
+                <fields>
+                    <fieldText>fieldText 121 &amp; more</fieldText>
+                    <helpText>helpText 122 &amp; more</helpText>
+                    <inputParameters>
+                        <name>name 123 &amp; more</name>
+                        <value>
+                            <complexValues>
+                                <customAspectKey>customAspectKey 124 &amp; more</customAspectKey>
+                                <value>value 125 &amp; more</value>
+                            </complexValues>
+                            <stringValue>stringValue 126 &amp; more</stringValue>
+                        </value>
+                    </inputParameters>
+                    <name>name 127 &amp; more</name>
+                    <validationRule>
+                        <errorMessage>errorMessage 128 &amp; more</errorMessage>
+                    </validationRule>
+                </fields>
+                <helpText>helpText 129 &amp; more</helpText>
+                <name>name 130 &amp; more</name>
+                <nextOrFinishButtonLabel>nextOrFinishButtonLabel 131 &amp; more</nextOrFinishButtonLabel>
+                <pauseButtonLabel>pauseButtonLabel 132 &amp; more</pauseButtonLabel>
+                <pausedText>pausedText 133 &amp; more</pausedText>
+            </screens>
+            <stages>
+                <label>label 134 &amp; more</label>
+                <name>name 135 &amp; more</name>
+            </stages>
+            <textTemplates>
+                <name>name 136 &amp; more</name>
+                <text>text 137 &amp; more</text>
+            </textTemplates>
+        </flows>
+        <fullName>fullName 138 &amp; more</fullName>
+        <label><!-- Untranslated 139 --></label>
+    </flowDefinitions>
+    <identityVerificationCustomFieldLabels>
+        <customFieldLabel>customFieldLabel 140 &amp; more</customFieldLabel>
+        <description>description 141 &amp; more</description>
+        <label>label 142 &amp; more</label>
+        <name>name 143 &amp; more</name>
+    </identityVerificationCustomFieldLabels>
+    <lifeSciConfigCategories>
+        <label>label 144 &amp; more</label>
+        <name>name 145 &amp; more</name>
+    </lifeSciConfigCategories>
+    <lifeSciConfigRecords>
+        <label>label 146 &amp; more</label>
+        <name>name 147 &amp; more</name>
+    </lifeSciConfigRecords>
+    <pipelineInspMetricConfigs>
+        <label>label 148 &amp; more</label>
+        <name>name 149 &amp; more</name>
+    </pipelineInspMetricConfigs>
+    <productSpecificationTypes>
+        <description>description 150 &amp; more</description>
+        <label><!-- Untranslated 151 --></label>
+        <name>name 152 &amp; more</name>
+    </productSpecificationTypes>
+    <prompts>
+        <description>description 153 &amp; more</description>
+        <label>label 154 &amp; more</label>
+        <name>name 155 &amp; more</name>
+        <promptVersions>
+            <actionButtonLabel>actionButtonLabel 156 &amp; more</actionButtonLabel>
+            <actionButtonLink>actionButtonLink 157 &amp; more</actionButtonLink>
+            <body>body 158 &amp; more</body>
+            <description>description 159 &amp; more</description>
+            <dismissButtonLabel>dismissButtonLabel 160 &amp; more</dismissButtonLabel>
+            <header>header 161 &amp; more</header>
+            <imageAltText>imageAltText 162 &amp; more</imageAltText>
+            <imageLink>imageLink 163 &amp; more</imageLink>
+            <label>label 164 &amp; more</label>
+            <name>name 165 &amp; more</name>
+            <stepNumber>166</stepNumber>
+            <title>title 167 &amp; more</title>
+            <videoLink>videoLink 168 &amp; more</videoLink>
+        </promptVersions>
+    </prompts>
+    <quickActions>
+        <aspect>aspect 169 &amp; more</aspect>
+        <label>label 170 &amp; more</label>
+        <name>name 171 &amp; more</name>
+    </quickActions>
+    <recordAlertCategories>
+        <description>description 172 &amp; more</description>
+        <label><!-- Untranslated 173 --></label>
+        <name>name 174 &amp; more</name>
+    </recordAlertCategories>
+    <recordAlertTemplates>
+        <description>description 175 &amp; more</description>
+        <label>label 176 &amp; more</label>
+        <name>name 177 &amp; more</name>
+        <subject>subject 178 &amp; more</subject>
+    </recordAlertTemplates>
+    <reportAggregateTranslations>
+        <label><!-- Untranslated 179 --></label>
+        <name>name 180 &amp; more</name>
+        <reportName>reportName 181 &amp; more</reportName>
+    </reportAggregateTranslations>
+    <reportBucketFieldTranslations>
+        <label>label 182 &amp; more</label>
+        <name>name 183 &amp; more</name>
+        <reportName>reportName 184 &amp; more</reportName>
+    </reportBucketFieldTranslations>
+    <reportChartTranslations>
+        <label><!-- Untranslated 185 --></label>
+        <name>name 186 &amp; more</name>
+    </reportChartTranslations>
+    <reportTypes>
+        <description>description 187 &amp; more</description>
+        <label>label 188 &amp; more</label>
+        <name>name 189 &amp; more</name>
+        <sections>
+            <columns>
+                <label>label 190 &amp; more</label>
+                <name>name 191 &amp; more</name>
+            </columns>
+            <label>label 192 &amp; more</label>
+            <name>name 193 &amp; more</name>
+        </sections>
+    </reportTypes>
+    <reports>
+        <description>description 194 &amp; more</description>
+        <label><!-- Untranslated 195 --></label>
+        <name>name 196 &amp; more</name>
+    </reports>
+    <scontrols>
+        <label><!-- Untranslated 197 --></label>
+        <name>name 198 &amp; more</name>
+    </scontrols>
+    <svcCatalogItemAttributes>
+        <label><!-- Untranslated 199 --></label>
+        <name>name 200 &amp; more</name>
+        <serviceProcessName>serviceProcessName 201 &amp; more</serviceProcessName>
+    </svcCatalogItemAttributes>
+    <svcCatalogItemGroups>
+        <groupName>groupName 202 &amp; more</groupName>
+        <name>name 203 &amp; more</name>
+        <serviceProcessName>serviceProcessName 204 &amp; more</serviceProcessName>
+    </svcCatalogItemGroups>
+    <timelineObjectDefinitions>
+        <label><!-- Untranslated 205 --></label>
+        <name>name 206 &amp; more</name>
+    </timelineObjectDefinitions>
+</Translations>
