@@ -19,6 +19,11 @@ func (p *PermissionSet) Tidy() {
 	p.UserPermissions.Tidy()
 	p.ExternalCredentialPrincipalAccesses.Tidy()
 	p.ExternalDataSourceAccesses.Tidy()
+	p.AgentAccesses.Tidy()
+	p.EmailRoutingAddressAccesses.Tidy()
+	p.GenComputingSummaryDefAccesses.Tidy()
+	p.ServicePresenceStatusAccesses.Tidy()
+	p.DataspaceScopes.Tidy()
 }
 
 func (op ObjectPermissionsList) Tidy() {
@@ -104,5 +109,35 @@ func (fp *FieldPermissionsList) Tidy() {
 func (up UserPermissionList) Tidy() {
 	sort.Slice(up, func(i, j int) bool {
 		return up[i].Name < up[j].Name
+	})
+}
+
+func (aa AgentAccessList) Tidy() {
+	sort.Slice(aa, func(i, j int) bool {
+		return aa[i].AgentName < aa[j].AgentName
+	})
+}
+
+func (ea EmailRoutingAddressAccessList) Tidy() {
+	sort.Slice(ea, func(i, j int) bool {
+		return ea[i].Name < ea[j].Name
+	})
+}
+
+func (ga GenComputingSummaryDefAccessList) Tidy() {
+	sort.Slice(ga, func(i, j int) bool {
+		return ga[i].ConfigName < ga[j].ConfigName
+	})
+}
+
+func (sa ServicePresenceStatusAccessList) Tidy() {
+	sort.Slice(sa, func(i, j int) bool {
+		return sa[i].ServicePresenceStatus < sa[j].ServicePresenceStatus
+	})
+}
+
+func (ds DataspaceScopeAccessList) Tidy() {
+	sort.Slice(ds, func(i, j int) bool {
+		return ds[i].DataspaceScope < ds[j].DataspaceScope
 	})
 }

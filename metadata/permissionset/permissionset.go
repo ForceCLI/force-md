@@ -133,27 +133,97 @@ type RecordTypeVisibility struct {
 
 type RecordTypeVisibilityList []RecordTypeVisibility
 
+type AgentAccess struct {
+	AgentName string      `xml:"agentName"`
+	Enabled   BooleanText `xml:"enabled"`
+}
+
+type AgentAccessList []AgentAccess
+
+type EmailRoutingAddressAccess struct {
+	Enabled BooleanText `xml:"enabled"`
+	Name    string      `xml:"name"`
+}
+
+type EmailRoutingAddressAccessList []EmailRoutingAddressAccess
+
+type GenComputingSummaryDefAccess struct {
+	ConfigName string      `xml:"configName"`
+	Enabled    BooleanText `xml:"enabled"`
+}
+
+type GenComputingSummaryDefAccessList []GenComputingSummaryDefAccess
+
+type ServicePresenceStatusAccess struct {
+	Enabled               BooleanText `xml:"enabled"`
+	ServicePresenceStatus string      `xml:"servicePresenceStatus"`
+}
+
+type ServicePresenceStatusAccessList []ServicePresenceStatusAccess
+
+// DataspaceScopeAccess is a permission set's access to a Data Cloud data
+// space. The WSDL leaves the type out; an org reads it.
+type DataspaceScopeAccess struct {
+	CustomizeActivationDefinitions            *BooleanText `xml:"customizeActivationDefinitions"`
+	CustomizeAllDefinitions                   *BooleanText `xml:"customizeAllDefinitions"`
+	CustomizeCalculatedInsightDefinitions     *BooleanText `xml:"customizeCalculatedInsightDefinitions"`
+	CustomizeDataActionDefinitions            *BooleanText `xml:"customizeDataActionDefinitions"`
+	CustomizeDataApplicationDefinitions       *BooleanText `xml:"customizeDataApplicationDefinitions"`
+	CustomizeDataObjSecondaryIndexDefinitions *BooleanText `xml:"customizeDataObjSecondaryIndexDefinitions"`
+	CustomizeDataShareDefinitions             *BooleanText `xml:"customizeDataShareDefinitions"`
+	CustomizeFTestDataspaceScopedDefinition   *BooleanText `xml:"customizeFTestDataspaceScopedDefinition"`
+	CustomizeIdentityResolutionDefinitions    *BooleanText `xml:"customizeIdentityResolutionDefinitions"`
+	CustomizeMLPredictionDefinitions          *BooleanText `xml:"customizeMLPredictionDefinitions"`
+	CustomizeSegmentationDefinitions          *BooleanText `xml:"customizeSegmentationDefinitions"`
+	CustomizeSemanticSearchDefinitions        *BooleanText `xml:"customizeSemanticSearchDefinitions"`
+	DataAccessLevel                           *TextLiteral `xml:"dataAccessLevel"`
+	DataspaceScope                            string       `xml:"dataspaceScope"`
+	ObjectAccessLevel                         *TextLiteral `xml:"objectAccessLevel"`
+	ViewActivationDefinitions                 *BooleanText `xml:"viewActivationDefinitions"`
+	ViewCalculatedInsightDefinitions          *BooleanText `xml:"viewCalculatedInsightDefinitions"`
+	ViewDataActionDefinitions                 *BooleanText `xml:"viewDataActionDefinitions"`
+	ViewDataApplicationDefinitions            *BooleanText `xml:"viewDataApplicationDefinitions"`
+	ViewDataObjSecondaryIndexDefinitions      *BooleanText `xml:"viewDataObjSecondaryIndexDefinitions"`
+	ViewDataShareDefinitions                  *BooleanText `xml:"viewDataShareDefinitions"`
+	ViewFTestDataspaceScopedDefinition        *BooleanText `xml:"viewFTestDataspaceScopedDefinition"`
+	ViewIdentityResolutionDefinitions         *BooleanText `xml:"viewIdentityResolutionDefinitions"`
+	ViewMLPredictionDefinitions               *BooleanText `xml:"viewMLPredictionDefinitions"`
+	ViewSegmentationDefinitions               *BooleanText `xml:"viewSegmentationDefinitions"`
+	ViewSemanticSearchDefinitions             *BooleanText `xml:"viewSemanticSearchDefinitions"`
+}
+
+type DataspaceScopeAccessList []DataspaceScopeAccess
+
+// PermissionSet holds the elements of the WSDL's PermissionSet in its order,
+// with two an org reads that the WSDL leaves out: dataspaceScopes, and
+// userLicense, which API versions 36.0 and earlier have.
 type PermissionSet struct {
 	metadata.MetadataInfo
 	XMLName                             xml.Name                              `xml:"PermissionSet"`
 	Xmlns                               string                                `xml:"xmlns,attr"`
+	AgentAccesses                       AgentAccessList                       `xml:"agentAccesses"`
 	ApplicationVisibilities             ApplicationVisibilityList             `xml:"applicationVisibilities"`
 	ClassAccesses                       ApexClassList                         `xml:"classAccesses"`
 	CustomMetadataTypeAccesses          CustomMetadataTypeList                `xml:"customMetadataTypeAccesses"`
 	CustomPermissions                   CustomPermissionList                  `xml:"customPermissions"`
 	CustomSettingAccesses               CustomSettingList                     `xml:"customSettingAccesses"`
+	DataspaceScopes                     DataspaceScopeAccessList              `xml:"dataspaceScopes"`
 	Description                         *Description                          `xml:"description"`
+	EmailRoutingAddressAccesses         EmailRoutingAddressAccessList         `xml:"emailRoutingAddressAccesses"`
 	ExternalCredentialPrincipalAccesses ExternalCredentialPrincipalAccessList `xml:"externalCredentialPrincipalAccesses"`
 	ExternalDataSourceAccesses          ExternalDataSourceAccessList          `xml:"externalDataSourceAccesses"`
 	FieldPermissions                    FieldPermissionsList                  `xml:"fieldPermissions"`
 	FlowAccesses                        FlowAccessList                        `xml:"flowAccesses"`
+	GenComputingSummaryDefAccesses      GenComputingSummaryDefAccessList      `xml:"genComputingSummaryDefAccesses"`
 	HasActivationRequired               BooleanText                           `xml:"hasActivationRequired"`
 	Label                               string                                `xml:"label"`
 	License                             *License                              `xml:"license"`
 	ObjectPermissions                   ObjectPermissionsList                 `xml:"objectPermissions"`
 	PageAccesses                        PageAccessList                        `xml:"pageAccesses"`
 	RecordTypeVisibilities              RecordTypeVisibilityList              `xml:"recordTypeVisibilities"`
+	ServicePresenceStatusAccesses       ServicePresenceStatusAccessList       `xml:"servicePresenceStatusAccesses"`
 	TabSettings                         TabSettingsList                       `xml:"tabSettings"`
+	UserLicense                         *TextLiteral                          `xml:"userLicense"`
 	UserPermissions                     UserPermissionList                    `xml:"userPermissions"`
 }
 

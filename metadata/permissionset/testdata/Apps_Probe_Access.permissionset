@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <applicationVisibilities>
+        <application>Apps_Probe</application>
+        <visible>true</visible>
+    </applicationVisibilities>
+    <description>Grants the UI API apps probe</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Apps Probe Access</label>
+    <tabSettings>
+        <tab>Apps_Probe_Lwc</tab>
+        <visibility>Visible</visibility>
+    </tabSettings>
+</PermissionSet>
