@@ -1,312 +1,77 @@
 package layout
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
 )
 
 func TestDeleteField(t *testing.T) {
-	// Create a test layout with field instances in various places
-	testLayout := &Layout{
-		Xmlns: "http://soap.sforce.com/2006/04/metadata",
-		LayoutSections: []struct {
-			CustomLabel struct {
-				Text string `xml:",chardata"`
-			} `xml:"customLabel"`
-			DetailHeading struct {
-				Text string `xml:",chardata"`
-			} `xml:"detailHeading"`
-			EditHeading struct {
-				Text string `xml:",chardata"`
-			} `xml:"editHeading"`
-			Label *struct {
-				Text string `xml:",chardata"`
-			} `xml:"label"`
-			LayoutColumns []struct {
-				LayoutItems []struct {
-					Behavior *struct {
-						Text string `xml:",chardata"`
-					} `xml:"behavior"`
-					Field *struct {
-						Text string `xml:",chardata"`
-					} `xml:"field"`
-					CustomLink *struct {
-						Text string `xml:",chardata"`
-					} `xml:"customLink"`
-					EmptySpace *struct {
-						Text string `xml:",chardata"`
-					} `xml:"emptySpace"`
-					Height *struct {
-						Text string `xml:",chardata"`
-					} `xml:"height"`
-					Page *struct {
-						Text string `xml:",chardata"`
-					} `xml:"page"`
-					ShowLabel *struct {
-						Text string `xml:",chardata"`
-					} `xml:"showLabel"`
-					ShowScrollbars *struct {
-						Text string `xml:",chardata"`
-					} `xml:"showScrollbars"`
-					Width *struct {
-						Text string `xml:",chardata"`
-					} `xml:"width"`
-				} `xml:"layoutItems"`
-			} `xml:"layoutColumns"`
-			Style struct {
-				Text string `xml:",chardata"`
-			} `xml:"style"`
-		}{
-			{
-				CustomLabel: struct {
-					Text string `xml:",chardata"`
-				}{Text: "true"},
-				DetailHeading: struct {
-					Text string `xml:",chardata"`
-				}{Text: "false"},
-				EditHeading: struct {
-					Text string `xml:",chardata"`
-				}{Text: "true"},
-				Label: &struct {
-					Text string `xml:",chardata"`
-				}{Text: "Information"},
-				LayoutColumns: []struct {
-					LayoutItems []struct {
-						Behavior *struct {
-							Text string `xml:",chardata"`
-						} `xml:"behavior"`
-						Field *struct {
-							Text string `xml:",chardata"`
-						} `xml:"field"`
-						CustomLink *struct {
-							Text string `xml:",chardata"`
-						} `xml:"customLink"`
-						EmptySpace *struct {
-							Text string `xml:",chardata"`
-						} `xml:"emptySpace"`
-						Height *struct {
-							Text string `xml:",chardata"`
-						} `xml:"height"`
-						Page *struct {
-							Text string `xml:",chardata"`
-						} `xml:"page"`
-						ShowLabel *struct {
-							Text string `xml:",chardata"`
-						} `xml:"showLabel"`
-						ShowScrollbars *struct {
-							Text string `xml:",chardata"`
-						} `xml:"showScrollbars"`
-						Width *struct {
-							Text string `xml:",chardata"`
-						} `xml:"width"`
-					} `xml:"layoutItems"`
-				}{
-					{
-						LayoutItems: []struct {
-							Behavior *struct {
-								Text string `xml:",chardata"`
-							} `xml:"behavior"`
-							Field *struct {
-								Text string `xml:",chardata"`
-							} `xml:"field"`
-							CustomLink *struct {
-								Text string `xml:",chardata"`
-							} `xml:"customLink"`
-							EmptySpace *struct {
-								Text string `xml:",chardata"`
-							} `xml:"emptySpace"`
-							Height *struct {
-								Text string `xml:",chardata"`
-							} `xml:"height"`
-							Page *struct {
-								Text string `xml:",chardata"`
-							} `xml:"page"`
-							ShowLabel *struct {
-								Text string `xml:",chardata"`
-							} `xml:"showLabel"`
-							ShowScrollbars *struct {
-								Text string `xml:",chardata"`
-							} `xml:"showScrollbars"`
-							Width *struct {
-								Text string `xml:",chardata"`
-							} `xml:"width"`
-						}{
-							{
-								Field: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "Account.Name"},
-								Behavior: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "Required"},
-							},
-							{
-								Field: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "TestField__c"},
-								Behavior: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "Edit"},
-							},
-						},
-					},
-					{
-						LayoutItems: []struct {
-							Behavior *struct {
-								Text string `xml:",chardata"`
-							} `xml:"behavior"`
-							Field *struct {
-								Text string `xml:",chardata"`
-							} `xml:"field"`
-							CustomLink *struct {
-								Text string `xml:",chardata"`
-							} `xml:"customLink"`
-							EmptySpace *struct {
-								Text string `xml:",chardata"`
-							} `xml:"emptySpace"`
-							Height *struct {
-								Text string `xml:",chardata"`
-							} `xml:"height"`
-							Page *struct {
-								Text string `xml:",chardata"`
-							} `xml:"page"`
-							ShowLabel *struct {
-								Text string `xml:",chardata"`
-							} `xml:"showLabel"`
-							ShowScrollbars *struct {
-								Text string `xml:",chardata"`
-							} `xml:"showScrollbars"`
-							Width *struct {
-								Text string `xml:",chardata"`
-							} `xml:"width"`
-						}{
-							{
-								Field: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "Account.Type"},
-								Behavior: &struct {
-									Text string `xml:",chardata"`
-								}{Text: "Edit"},
-							},
-						},
-					},
-				},
-				Style: struct {
-					Text string `xml:",chardata"`
-				}{Text: "TwoColumnsTopToBottom"},
-			},
-		},
-		MultilineLayoutFields: []struct {
-			Text string `xml:",chardata"`
-		}{
-			{Text: "TestField__c"},
-			{Text: "Description"},
-		},
-		MiniLayout: &struct {
-			Fields []struct {
-				Text string `xml:",chardata"`
-			} `xml:"fields"`
-		}{
-			Fields: []struct {
-				Text string `xml:",chardata"`
-			}{
-				{Text: "Account.Name"},
-				{Text: "TestField__c"},
-			},
-		},
-		RelatedLists: []struct {
-			CustomButtons []struct {
-				Text string `xml:",chardata"`
-			} `xml:"customButtons"`
-			ExcludeButtons []struct {
-				Text string `xml:",chardata"`
-			} `xml:"excludeButtons"`
-			Fields []struct {
-				Text string `xml:",chardata"`
-			} `xml:"fields"`
-			RelatedList struct {
-				Text string `xml:",chardata"`
-			} `xml:"relatedList"`
-			SortField *struct {
-				Text string `xml:",chardata"`
-			} `xml:"sortField"`
-			SortOrder *struct {
-				Text string `xml:",chardata"`
-			} `xml:"sortOrder"`
-		}{
-			{
-				RelatedList: struct {
-					Text string `xml:",chardata"`
-				}{Text: "Contacts"},
-				Fields: []struct {
-					Text string `xml:",chardata"`
-				}{
-					{Text: "FULL_NAME"},
-					{Text: "TestField__c"},
-					{Text: "CONTACT.EMAIL"},
-				},
-			},
-		},
-		SummaryLayout: &struct {
-			MasterLabel struct {
-				Text string `xml:",chardata"`
-			} `xml:"masterLabel"`
-			SizeX struct {
-				Text string `xml:",chardata"`
-			} `xml:"sizeX"`
-			SizeY struct {
-				Text string `xml:",chardata"`
-			} `xml:"sizeY"`
-			SummaryLayoutItems []struct {
-				Field struct {
-					Text string `xml:",chardata"`
-				} `xml:"field"`
-				PosX struct {
-					Text string `xml:",chardata"`
-				} `xml:"posX"`
-				PosY struct {
-					Text string `xml:",chardata"`
-				} `xml:"posY"`
-			} `xml:"summaryLayoutItems"`
-			SummaryLayoutStyle struct {
-				Text string `xml:",chardata"`
-			} `xml:"summaryLayoutStyle"`
-		}{
-			SummaryLayoutItems: []struct {
-				Field struct {
-					Text string `xml:",chardata"`
-				} `xml:"field"`
-				PosX struct {
-					Text string `xml:",chardata"`
-				} `xml:"posX"`
-				PosY struct {
-					Text string `xml:",chardata"`
-				} `xml:"posY"`
-			}{
-				{
-					Field: struct {
-						Text string `xml:",chardata"`
-					}{Text: "Account.Name"},
-					PosX: struct {
-						Text string `xml:",chardata"`
-					}{Text: "0"},
-					PosY: struct {
-						Text string `xml:",chardata"`
-					}{Text: "0"},
-				},
-				{
-					Field: struct {
-						Text string `xml:",chardata"`
-					}{Text: "TestField__c"},
-					PosX: struct {
-						Text string `xml:",chardata"`
-					}{Text: "1"},
-					PosY: struct {
-						Text string `xml:",chardata"`
-					}{Text: "0"},
-				},
-			},
-		},
+	// A layout with the field in a section, the multiline fields, the mini
+	// layout, a related list and the summary layout.
+	path := filepath.Join(t.TempDir(), "Account-Test Layout.layout")
+	if err := os.WriteFile(path, []byte(`<?xml version="1.0" encoding="UTF-8"?>
+<Layout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>false</detailHeading>
+        <editHeading>true</editHeading>
+        <label>Information</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Required</behavior>
+                <field>Account.Name</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>TestField__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Edit</behavior>
+                <field>Account.Type</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsTopToBottom</style>
+    </layoutSections>
+    <miniLayout>
+        <fields>Account.Name</fields>
+        <fields>TestField__c</fields>
+    </miniLayout>
+    <multilineLayoutFields>TestField__c</multilineLayoutFields>
+    <multilineLayoutFields>Description</multilineLayoutFields>
+    <relatedLists>
+        <fields>FULL_NAME</fields>
+        <fields>TestField__c</fields>
+        <fields>CONTACT.EMAIL</fields>
+        <relatedList>Contacts</relatedList>
+    </relatedLists>
+    <summaryLayout>
+        <masterLabel></masterLabel>
+        <sizeX></sizeX>
+        <sizeY></sizeY>
+        <summaryLayoutItems>
+            <field>Account.Name</field>
+            <posX>0</posX>
+            <posY>0</posY>
+        </summaryLayoutItems>
+        <summaryLayoutItems>
+            <field>TestField__c</field>
+            <posX>1</posX>
+            <posY>0</posY>
+        </summaryLayoutItems>
+        <summaryLayoutStyle></summaryLayoutStyle>
+    </summaryLayout>
+</Layout>
+`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	testLayout, err := Open(path)
+	if err != nil {
+		t.Fatalf("Open: %v", err)
 	}
 
 	t.Run("delete_existing_field_from_all_locations", func(t *testing.T) {
@@ -362,7 +127,7 @@ func TestDeleteField(t *testing.T) {
 		fieldFoundInSummary := false
 		if testLayout.SummaryLayout != nil {
 			for _, item := range testLayout.SummaryLayout.SummaryLayoutItems {
-				if item.Field.Text == "TestField__c" {
+				if item.Field != nil && item.Field.Text == "TestField__c" {
 					fieldFoundInSummary = true
 				}
 			}
