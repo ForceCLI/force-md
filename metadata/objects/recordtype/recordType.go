@@ -31,10 +31,7 @@ type Picklist struct {
 
 type PicklistList []Picklist
 
-type ValueSetOption struct {
-	FullName string      `xml:"fullName"`
-	Default  BooleanText `xml:"default"`
-}
+type ValueSetOption = PicklistValue
 
 type ValueSetOptionList []ValueSetOption
 

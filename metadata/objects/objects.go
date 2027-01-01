@@ -52,6 +52,8 @@ type CustomObject struct {
 		Text string `xml:",chardata"`
 	} `xml:"compactLayoutAssignment"`
 	CompactLayouts []compactlayout.CompactLayout `xml:"compactLayouts"`
+	// CustomHelp is the s-control that serves the object's help page.
+	CustomHelp     *TextLiteral `xml:"customHelp"`
 	CustomHelpPage *struct {
 		Text string `xml:",chardata"`
 	} `xml:"customHelpPage"`
@@ -75,6 +77,7 @@ type CustomObject struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableBulkApi"`
 	EnableChangeDataCapture *BooleanText `xml:"enableChangeDataCapture"`
+	EnableDataTranslation   *BooleanText `xml:"enableDataTranslation"`
 	EnableDivisions         *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableDivisions"`
@@ -90,7 +93,8 @@ type CustomObject struct {
 	EnableLicensing *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableLicensing"`
-	EnableReports *struct {
+	EnablePublishStatusTracking *BooleanText `xml:"enablePublishStatusTracking"`
+	EnableReports               *struct {
 		Text string `xml:",chardata"`
 	} `xml:"enableReports"`
 	EnableSearch *struct {
@@ -122,35 +126,22 @@ type CustomObject struct {
 	} `xml:"externalSharingModel"`
 	FieldSets []fieldset.FieldSet `xml:"fieldSets"`
 	Fields    FieldList           `xml:"fields"`
-	Indexes   IndexList           `xml:"indexes"`
-	Label     *struct {
+	// Gender and Household are elements of a person object.
+	Gender                 *TextLiteral            `xml:"gender"`
+	HistoryRetentionPolicy *HistoryRetentionPolicy `xml:"historyRetentionPolicy"`
+	Household              *BooleanText            `xml:"household"`
+	Indexes                IndexList               `xml:"indexes"`
+	Label                  *struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
-	ListViews ListViewList `xml:"listViews"`
+	ListViews              ListViewList           `xml:"listViews"`
+	MarketingObjectIndexes []MarketingObjectIndex `xml:"marketingObjectIndexes"`
 	// MktDataLakeAttributes is present on Data Cloud Data Lake Objects
 	// (__dll); MktDataModelAttributes on Data Model Objects (__dlm).
 	MktDataLakeAttributes  *MktDataLakeAttributes  `xml:"mktDataLakeAttributes"`
 	MktDataModelAttributes *MktDataModelAttributes `xml:"mktDataModelAttributes"`
-	NameField              *struct {
-		DisplayFormat *struct {
-			Text string `xml:",chardata"`
-		} `xml:"displayFormat"`
-		EncryptionScheme *TextLiteral `xml:"encryptionScheme"`
-		Label            struct {
-			Text string `xml:",chardata"`
-		} `xml:"label"`
-		// StartingNumber is an auto-number Name field's first number.
-		StartingNumber   *IntegerText `xml:"startingNumber"`
-		TrackFeedHistory *struct {
-			Text string `xml:",chardata"`
-		} `xml:"trackFeedHistory"`
-		TrackHistory *struct {
-			Text string `xml:",chardata"`
-		} `xml:"trackHistory"`
-		Type struct {
-			Text string `xml:",chardata"`
-		} `xml:"type"`
-	} `xml:"nameField"`
+	// NameField is the object's Name field, a CustomField with no fullName.
+	NameField    *field.Field  `xml:"nameField"`
 	NamedFilters []NamedFilter `xml:"namedFilters"`
 	PluralLabel  *struct {
 		Text string `xml:",chardata"`
@@ -206,8 +197,9 @@ type CustomObject struct {
 	SharingModel *struct {
 		Text string `xml:",chardata"`
 	} `xml:"sharingModel"`
-	SharingReasons []sharingreason.SharingReason `xml:"sharingReasons"`
-	StartsWith     *struct {
+	SharingReasons        []sharingreason.SharingReason `xml:"sharingReasons"`
+	SharingRecalculations []SharingRecalculation        `xml:"sharingRecalculations"`
+	StartsWith            *struct {
 		Text string `xml:",chardata"`
 	} `xml:"startsWith"`
 	ValidationRules validationrule.ValidationRuleList `xml:"validationRules"`
@@ -215,6 +207,30 @@ type CustomObject struct {
 		Text string `xml:",chardata"`
 	} `xml:"visibility"`
 	WebLinks []weblink.WebLink `xml:"webLinks"`
+}
+
+// KeepEmptyElements marks objects as written with empty text elements open,
+// as Salesforce writes a list view's <allInternalUsers></allInternalUsers>.
+func (c *CustomObject) KeepEmptyElements() {}
+
+// SelfClosedElements lists the elements of an object whose WSDL type is a
+// complex type, which Salesforce writes self-closed when they are empty, as
+// it writes <searchLayouts/>. fields and value are left out: a compact
+// layout's fields and a filter's value are text elements.
+func (c *CustomObject) SelfClosedElements() []string {
+	return []string{
+		"actionOverrides", "articleTypeChannelDisplay", "articleTypeTemplates",
+		"availableFields", "businessProcesses", "compactLayouts",
+		"displayedFields", "fieldSets", "filterItems", "filters",
+		"historyRetentionPolicy", "indexes", "listViews", "lookupFilter",
+		"marketingObjectIndexes", "mktDataLakeAttributes",
+		"mktDataLakeFieldAttributes", "mktDataModelAttributes",
+		"mktDataModelFieldAttributes", "nameField", "picklistValues",
+		"profileSearchLayouts", "recordTypes", "searchLayouts", "sharedTo",
+		"sharingReasons", "sharingRecalculations", "summaryFilterItems",
+		"validationRules", "valueSet", "valueSetDefinition", "valueSettings",
+		"values", "webLinks",
+	}
 }
 
 func (c *CustomObject) SetMetadata(m metadata.MetadataInfo) {
@@ -492,7 +508,9 @@ type MktDataModelAttributes struct {
 	DataSpaceName *struct {
 		Text string `xml:",chardata"`
 	} `xml:"dataSpaceName"`
-	IsEnabled *struct {
+	DataSpacePrefix *TextLiteral `xml:"dataSpacePrefix"`
+	Description     *TextLiteral `xml:"description"`
+	IsEnabled       *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isEnabled"`
 	IsSegmentable *struct {
@@ -513,4 +531,30 @@ type MktDataModelAttributes struct {
 	ObjectCategory *struct {
 		Text string `xml:",chardata"`
 	} `xml:"objectCategory"`
+	ReferenceEntityGroup       *TextLiteral `xml:"referenceEntityGroup"`
+	ReferenceEntityName        *TextLiteral `xml:"referenceEntityName"`
+	ReferenceEntitySubjectArea *TextLiteral `xml:"referenceEntitySubjectArea"`
+}
+
+type HistoryRetentionPolicy struct {
+	ArchiveAfterMonths    *IntegerText `xml:"archiveAfterMonths"`
+	ArchiveRetentionYears *IntegerText `xml:"archiveRetentionYears"`
+	Description           *TextLiteral `xml:"description"`
+}
+
+type MarketingObjectIndex struct {
+	Fields    []MarketingObjectIndexField `xml:"fields"`
+	IsPrimary *BooleanText                `xml:"isPrimary"`
+	IsUnique  *BooleanText                `xml:"isUnique"`
+	Label     *TextLiteral                `xml:"label"`
+}
+
+type MarketingObjectIndexField struct {
+	Name          *TextLiteral `xml:"name"`
+	Ordinal       *IntegerText `xml:"ordinal"`
+	SortDirection *TextLiteral `xml:"sortDirection"`
+}
+
+type SharingRecalculation struct {
+	ClassName TextLiteral `xml:"className"`
 }

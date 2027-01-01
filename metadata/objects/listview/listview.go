@@ -3,6 +3,7 @@ package listview
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/objects/split"
@@ -32,6 +33,7 @@ type ListView struct {
 	Columns []struct {
 		Text string `xml:",chardata"`
 	} `xml:"columns"`
+	Division    *TextLiteral `xml:"division"`
 	FilterScope struct {
 		Text string `xml:",chardata"`
 	} `xml:"filterScope"`
@@ -49,13 +51,13 @@ type ListView struct {
 	Label struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
+	Language *struct {
+		Text string `xml:",chardata"`
+	} `xml:"language"`
 	Queue *struct {
 		Text string `xml:",chardata"`
 	} `xml:"queue"`
 	SharedTo *SharedTo `xml:"sharedTo"`
-	Language *struct {
-		Text string `xml:",chardata"`
-	} `xml:"language"`
 }
 
 func (c *ListViewMetadata) SetMetadata(m metadata.MetadataInfo) {

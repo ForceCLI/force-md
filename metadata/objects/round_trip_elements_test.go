@@ -5,7 +5,6 @@ import (
 	"os"
 	"path/filepath"
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/ForceCLI/force-md/internal"
@@ -52,11 +51,11 @@ func TestObjectElementsRoundTrip(t *testing.T) {
             <controllingField>Type__c</controllingField>
             <picklistValues>
                 <fullName>Closed Won</fullName>
-                <closed>true</closed>
                 <color>#00FF00</color>
+                <default>false</default>
+                <closed>true</closed>
                 <controllingFieldValues>Sale</controllingFieldValues>
                 <controllingFieldValues>Renewal</controllingFieldValues>
-                <default>false</default>
                 <forecastCategory>Closed</forecastCategory>
                 <probability>100</probability>
                 <won>true</won>
@@ -118,9 +117,7 @@ func TestObjectElementsRoundTrip(t *testing.T) {
     </webLinks>
 </CustomObject>
 `
-	// Empty elements are written self-closing.
-	want := strings.Replace(content, "<allPartnerUsers></allPartnerUsers>", "<allPartnerUsers/>", 1)
-	if got := roundTrip(t, "Widget__c.object", content); got != want {
+	if got := roundTrip(t, "Widget__c.object", content); got != content {
 		t.Errorf("round trip changed the object:\n%s", got)
 	}
 }

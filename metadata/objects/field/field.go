@@ -39,13 +39,16 @@ type ValueSetValue struct {
 }
 
 type Field struct {
-	FullName          string       `xml:"fullName"`
-	BusinessOwnerUser *TextLiteral `xml:"businessOwnerUser"`
-	BusinessStatus    *TextLiteral `xml:"businessStatus"`
-	CaseSensitive     *struct {
+	// FullName is empty for an object's nameField, which has none.
+	FullName           string       `xml:"fullName,omitempty"`
+	BusinessOwnerGroup *TextLiteral `xml:"businessOwnerGroup"`
+	BusinessOwnerUser  *TextLiteral `xml:"businessOwnerUser"`
+	BusinessStatus     *TextLiteral `xml:"businessStatus"`
+	CaseSensitive      *struct {
 		Text string `xml:",chardata"`
 	} `xml:"caseSensitive"`
 	ComplianceGroup  *TextLiteral `xml:"complianceGroup"`
+	CustomDataType   *TextLiteral `xml:"customDataType"`
 	DefaultValue     *TextLiteral `xml:"defaultValue"`
 	DeleteConstraint *struct {
 		Text string `xml:",chardata"`
@@ -58,7 +61,9 @@ type Field struct {
 	DisplayLocationInDecimal *struct {
 		Text string `xml:",chardata"`
 	} `xml:"displayLocationInDecimal"`
+	ElementType      *TextLiteral `xml:"elementType"`
 	EncryptionScheme *TextLiteral `xml:"encryptionScheme"`
+	EscapeMarkup     *BooleanText `xml:"escapeMarkup"`
 	// ExternalDeveloperName is an external object field's name in the
 	// external system.
 	ExternalDeveloperName *TextLiteral `xml:"externalDeveloperName"`
@@ -75,19 +80,21 @@ type Field struct {
 	} `xml:"formulaTreatBlanksAs"`
 	// GlobalPicklist names the global value set of a picklist field in API
 	// versions before 38.0, which replaced it with valueSet.
-	GlobalPicklist      *TextLiteral `xml:"globalPicklist"`
-	InlineHelpText      *TextLiteral `xml:"inlineHelpText"`
-	IsAIPredictionField *BooleanText `xml:"isAIPredictionField"`
-	IsFilteringDisabled *BooleanText `xml:"isFilteringDisabled"`
-	IsNameField         *BooleanText `xml:"isNameField"`
-	IsSortingDisabled   *BooleanText `xml:"isSortingDisabled"`
-	Label               *TextLiteral `xml:"label"`
-	Length              *IntegerText `xml:"length"`
-	LookupFilter        *struct {
+	GlobalPicklist        *TextLiteral `xml:"globalPicklist"`
+	InlineHelpText        *TextLiteral `xml:"inlineHelpText"`
+	IsAIPredictionField   *BooleanText `xml:"isAIPredictionField"`
+	IsConvertLeadDisabled *BooleanText `xml:"isConvertLeadDisabled"`
+	IsFilteringDisabled   *BooleanText `xml:"isFilteringDisabled"`
+	IsNameField           *BooleanText `xml:"isNameField"`
+	IsSortingDisabled     *BooleanText `xml:"isSortingDisabled"`
+	Label                 *TextLiteral `xml:"label"`
+	Length                *IntegerText `xml:"length"`
+	LookupFilter          *struct {
 		Active struct {
 			Text string `xml:",chardata"`
 		} `xml:"active"`
 		BooleanFilter *TextLiteral `xml:"booleanFilter"`
+		Description   *TextLiteral `xml:"description"`
 		ErrorMessage  *TextLiteral `xml:"errorMessage"`
 		FilterItems   []struct {
 			Field struct {
@@ -119,15 +126,17 @@ type Field struct {
 	MktDataModelFieldAttributes *MktDataModelFieldAttributes `xml:"mktDataModelFieldAttributes"`
 	// Picklist holds a picklist field's values in API versions before 38.0,
 	// which replaced it with valueSet.
-	Picklist  *Picklist    `xml:"picklist"`
-	Precision *IntegerText `xml:"precision"`
+	Picklist             *Picklist    `xml:"picklist"`
+	PopulateExistingRows *BooleanText `xml:"populateExistingRows"`
+	Precision            *IntegerText `xml:"precision"`
 	// ReadOnlyProxy marks an external object field whose value the external
 	// system supplies.
-	ReadOnlyProxy     *BooleanText `xml:"readOnlyProxy"`
-	ReferenceTo       *TextLiteral `xml:"referenceTo"`
-	RelationshipLabel *TextLiteral `xml:"relationshipLabel"`
-	RelationshipName  *TextLiteral `xml:"relationshipName"`
-	RelationshipOrder *struct {
+	ReadOnlyProxy        *BooleanText `xml:"readOnlyProxy"`
+	ReferenceTargetField *TextLiteral `xml:"referenceTargetField"`
+	ReferenceTo          *TextLiteral `xml:"referenceTo"`
+	RelationshipLabel    *TextLiteral `xml:"relationshipLabel"`
+	RelationshipName     *TextLiteral `xml:"relationshipName"`
+	RelationshipOrder    *struct {
 		Text string `xml:",chardata"`
 	} `xml:"relationshipOrder"`
 	ReparentableMasterDetail *struct {
@@ -139,6 +148,7 @@ type Field struct {
 	SecurityClassification *TextLiteral `xml:"securityClassification"`
 	// StartingNumber is an auto-number field's first number.
 	StartingNumber  *IntegerText `xml:"startingNumber"`
+	StripMarkup     *BooleanText `xml:"stripMarkup"`
 	SummarizedField *struct {
 		Text string `xml:",chardata"`
 	} `xml:"summarizedField"`
@@ -149,9 +159,10 @@ type Field struct {
 		Operation struct {
 			Text string `xml:",chardata"`
 		} `xml:"operation"`
-		Value struct {
+		Value *struct {
 			Text string `xml:",chardata"`
 		} `xml:"value"`
+		ValueField *TextLiteral `xml:"valueField"`
 	} `xml:"summaryFilterItems"`
 	SummaryForeignKey *struct {
 		Text string `xml:",chardata"`
@@ -164,6 +175,7 @@ type Field struct {
 	} `xml:"trackFeedHistory"`
 	TrackHistory  *BooleanText `xml:"trackHistory"`
 	TrackTrending *BooleanText `xml:"trackTrending"`
+	TranslateData *BooleanText `xml:"translateData"`
 	Type          *TextLiteral `xml:"type"`
 	Unique        *BooleanText `xml:"unique"`
 	ValueSet      *struct {
@@ -215,6 +227,7 @@ func Open(path string) (*CustomField, error) {
 }
 
 type MktDataLakeFieldAttributes struct {
+	DateFormat             *TextLiteral `xml:"dateFormat"`
 	DefinitionCreationType *struct {
 		Text string `xml:",chardata"`
 	} `xml:"definitionCreationType"`
@@ -230,7 +243,9 @@ type MktDataLakeFieldAttributes struct {
 	IsRecordModified *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isRecordModified"`
-	PrimaryIndexOrder *struct {
+	KeyQualifierName           *TextLiteral `xml:"keyQualifierName"`
+	MktDatalakeSrcKeyQualifier *TextLiteral `xml:"mktDatalakeSrcKeyQualifier"`
+	PrimaryIndexOrder          *struct {
 		Text string `xml:",chardata"`
 	} `xml:"primaryIndexOrder"`
 	UsageTag *struct {
@@ -248,10 +263,12 @@ type MktDataModelFieldAttributes struct {
 	IsDynamicLookup *struct {
 		Text string `xml:",chardata"`
 	} `xml:"isDynamicLookup"`
-	LabelOverride *struct {
+	KeyQualifierName *TextLiteral `xml:"keyQualifierName"`
+	LabelOverride    *struct {
 		Text string `xml:",chardata"`
 	} `xml:"labelOverride"`
-	MasterLabel *struct {
+	MappingAlertType *TextLiteral `xml:"mappingAlertType"`
+	MasterLabel      *struct {
 		Text string `xml:",chardata"`
 	} `xml:"masterLabel"`
 	PrimaryIndexOrder *struct {

@@ -3,6 +3,7 @@ package fieldset
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/objects/split"
@@ -22,35 +23,29 @@ type FieldSetMetadata struct {
 }
 
 type FieldSet struct {
-	FullName        string `xml:"fullName"`
-	AvailableFields []struct {
-		Field struct {
-			Text string `xml:",chardata"`
-		} `xml:"field"`
-		IsFieldManaged *struct {
-			Text string `xml:",chardata"`
-		} `xml:"isFieldManaged"`
-		IsRequired *struct {
-			Text string `xml:",chardata"`
-		} `xml:"isRequired"`
-	} `xml:"availableFields"`
-	Description struct {
+	FullName        string         `xml:"fullName"`
+	AvailableFields []FieldSetItem `xml:"availableFields"`
+	Description     struct {
 		Text string `xml:",chardata"`
 	} `xml:"description"`
-	DisplayedFields []struct {
-		Field struct {
-			Text string `xml:",chardata"`
-		} `xml:"field"`
-		IsFieldManaged *struct {
-			Text string `xml:",chardata"`
-		} `xml:"isFieldManaged"`
-		IsRequired *struct {
-			Text string `xml:",chardata"`
-		} `xml:"isRequired"`
-	} `xml:"displayedFields"`
-	Label struct {
+	DisplayedFields []FieldSetItem `xml:"displayedFields"`
+	Label           struct {
 		Text string `xml:",chardata"`
 	} `xml:"label"`
+}
+
+// FieldSetItem is a field a field set displays or makes available.
+type FieldSetItem struct {
+	AlternativeDisplayFormat *TextLiteral `xml:"alternativeDisplayFormat"`
+	Field                    struct {
+		Text string `xml:",chardata"`
+	} `xml:"field"`
+	IsFieldManaged *struct {
+		Text string `xml:",chardata"`
+	} `xml:"isFieldManaged"`
+	IsRequired *struct {
+		Text string `xml:",chardata"`
+	} `xml:"isRequired"`
 }
 
 func (c *FieldSetMetadata) SetMetadata(m metadata.MetadataInfo) {

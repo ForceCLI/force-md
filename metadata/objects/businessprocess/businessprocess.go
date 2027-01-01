@@ -3,6 +3,7 @@ package businessprocess
 import (
 	"encoding/xml"
 
+	. "github.com/ForceCLI/force-md/general"
 	"github.com/ForceCLI/force-md/internal"
 	"github.com/ForceCLI/force-md/metadata"
 	"github.com/ForceCLI/force-md/metadata/objects/split"
@@ -31,14 +32,7 @@ type BusinessProcess struct {
 	IsActive struct {
 		Text string `xml:",chardata"`
 	} `xml:"isActive"`
-	Values []struct {
-		FullName struct {
-			Text string `xml:",chardata"`
-		} `xml:"fullName"`
-		Default struct {
-			Text string `xml:",chardata"`
-		} `xml:"default"`
-	} `xml:"values"`
+	Values []PicklistValue `xml:"values"`
 }
 
 func (c *BusinessProcessMetadata) SetMetadata(m metadata.MetadataInfo) {

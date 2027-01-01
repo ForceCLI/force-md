@@ -182,7 +182,8 @@ func (o *CustomObject) AddFieldPicklistValue(fieldName string, recordType string
 		if strings.ToLower(f.FullName) != strings.ToLower(recordType) {
 			continue
 		}
-		option := rt.ValueSetOption{FullName: picklistValue, Default: FalseText}
+		notDefault := FalseText
+		option := rt.ValueSetOption{FullName: picklistValue, Default: &notDefault}
 		for j, p := range f.PicklistValues {
 			if strings.ToLower(p.Picklist) != strings.ToLower(fieldName) {
 				continue
