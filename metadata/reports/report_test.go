@@ -10,59 +10,61 @@ import (
 func TestDeleteField(t *testing.T) {
 	// Create a test report with field references in multiple places
 	testReport := &Report{
-		Xmlns:      "http://soap.sforce.com/2006/04/metadata",
-		Name:       *NewTextLiteral("TestReport"),
-		Format:     *NewTextLiteral("Tabular"),
-		ReportType: *NewTextLiteral("AccountList"),
-		Columns: []ReportColumn{
-			{
-				Field: *NewTextLiteral("ACCOUNT.NAME"),
-			},
-			{
-				Field: *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
-			},
-			{
-				Field: *NewTextLiteral("ACCOUNT.TYPE"),
-			},
-		},
-		GroupingsAcross: []ReportGroupingAcross{
-			{
-				Field:     *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
-				SortOrder: *NewTextLiteral("Asc"),
-			},
-			{
-				Field:     *NewTextLiteral("ACCOUNT.TYPE"),
-				SortOrder: *NewTextLiteral("Asc"),
-			},
-		},
-		GroupingsDown: []ReportGroupingDown{
-			{
-				Field:     *NewTextLiteral("AnotherField__c"),
-				SortOrder: *NewTextLiteral("Asc"),
-			},
-		},
-		Filter: &ReportFilter{
-			CriteriaItems: []ReportFilterCriteriaItem{
+		Xmlns: "http://soap.sforce.com/2006/04/metadata",
+		ReportElements: ReportElements{
+			Name:       *NewTextLiteral("TestReport"),
+			Format:     *NewTextLiteral("Tabular"),
+			ReportType: *NewTextLiteral("AccountList"),
+			Columns: []ReportColumn{
 				{
-					Column:   *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
-					Operator: *NewTextLiteral("equals"),
-					Value:    *NewTextLiteral("TestValue"),
+					Field: *NewTextLiteral("ACCOUNT.NAME"),
 				},
 				{
-					Column:   *NewTextLiteral("ACCOUNT.NAME"),
-					Operator: *NewTextLiteral("notEqual"),
-					Value:    *NewTextLiteral(""),
+					Field: *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
+				},
+				{
+					Field: *NewTextLiteral("ACCOUNT.TYPE"),
 				},
 			},
-		},
-		Buckets: []ReportBucket{
-			{
-				DeveloperName:    *NewTextLiteral("TestBucket"),
-				SourceColumnName: *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
+			GroupingsAcross: []ReportGroupingAcross{
+				{
+					Field:     *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
+					SortOrder: *NewTextLiteral("Asc"),
+				},
+				{
+					Field:     *NewTextLiteral("ACCOUNT.TYPE"),
+					SortOrder: *NewTextLiteral("Asc"),
+				},
 			},
-			{
-				DeveloperName:    *NewTextLiteral("AnotherBucket"),
-				SourceColumnName: *NewTextLiteral("ACCOUNT.TYPE"),
+			GroupingsDown: []ReportGroupingDown{
+				{
+					Field:     *NewTextLiteral("AnotherField__c"),
+					SortOrder: *NewTextLiteral("Asc"),
+				},
+			},
+			Filter: &ReportFilter{
+				CriteriaItems: []ReportFilterCriteriaItem{
+					{
+						Column:   *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
+						Operator: *NewTextLiteral("equals"),
+						Value:    *NewTextLiteral("TestValue"),
+					},
+					{
+						Column:   *NewTextLiteral("ACCOUNT.NAME"),
+						Operator: *NewTextLiteral("notEqual"),
+						Value:    *NewTextLiteral(""),
+					},
+				},
+			},
+			Buckets: []ReportBucket{
+				{
+					DeveloperName:    *NewTextLiteral("TestBucket"),
+					SourceColumnName: *NewTextLiteral("CRC_Inquiry__c$TestField__c"),
+				},
+				{
+					DeveloperName:    *NewTextLiteral("AnotherBucket"),
+					SourceColumnName: *NewTextLiteral("ACCOUNT.TYPE"),
+				},
 			},
 		},
 	}
@@ -158,7 +160,7 @@ func TestDeleteField(t *testing.T) {
 
 	t.Run("delete_field_with_object_prefix", func(t *testing.T) {
 		// Create a report with object-prefixed field
-		report := &Report{
+		report := &Report{ReportElements: ReportElements{
 			Columns: []ReportColumn{
 				{
 					Field: *NewTextLiteral("Account.Name"),
@@ -167,7 +169,7 @@ func TestDeleteField(t *testing.T) {
 					Field: *NewTextLiteral("CustomObject__c$CustomField__c"),
 				},
 			},
-		}
+		}}
 
 		// Delete using just the field name (without object prefix)
 		err := report.DeleteField("CustomField__c")
